@@ -35,7 +35,7 @@
 </div></div>
 <script>
 const $=id=>document.getElementById(id);let ROLES=[];
-async function call(p,m="GET",b){const r=await fetch(p,{method:m,headers:{"content-type":"application/json"},body:m==="GET"?undefined:JSON.stringify(b||{})});const j=await r.json();if(!r.ok)throw new Error(j.error||"Gagal");return j}
+async function call(p,m="GET",b){const r=await fetch(p,{method:m,headers:{"content-type":"application/json"},body:m==="GET"?undefined:JSON.stringify(b||{})});const t=await r.text();let j;try{j=JSON.parse(t)}catch{throw new Error("Server API tidak merespons dengan benar (HTTP "+r.status+"). Pastikan file api/index.js dan vercel.json sudah terunggah, lalu Redeploy.")}if(!r.ok)throw new Error(j.error||"Gagal");return j}
 const say=(id,t,ok)=>{$(id).className="msg "+(ok?"ok":"err");$(id).textContent=t};
 function fill(me){const c=me.config;ROLES=me.roles;
  $("annOn").checked=c.announcement.enabled;$("annTxt").value=c.announcement.text;$("welcome").value=c.game.welcome;
@@ -53,4 +53,5 @@ $("conn").onclick=async()=>{try{const r=await call("/api/anak/connect","POST",{u
 $("pub").onclick=async()=>{const b=$("pub");b.disabled=true;try{await call("/api/anak/publish","POST",{config:read()});say("pmsg","Terkirim. Game menerapkan dalam Â±2 menit.",1)}catch(e){say("pmsg",e.message)}b.disabled=false};
 call("/api/anak/me").then(()=>enter()).catch(()=>{});
 </script></body></html>
+
 

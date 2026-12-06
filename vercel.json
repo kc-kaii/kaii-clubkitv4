@@ -1,5 +1,8 @@
 {
-  "rewrites": [{ "source": "/induk", "destination": "/induk.html" }],
+  "rewrites": [
+    { "source": "/induk", "destination": "/induk.html" },
+    { "source": "/api/:path*", "destination": "/api/index?p=:path*" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
