@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kaii Panel</title><link rel="stylesheet" href="/style.css"></head><body>
 <div class="wrap">
@@ -14,7 +14,7 @@
   <div class="card"><h2>Hubungkan game</h2>
     <div class="grid"><div><label>Universe ID</label><input id="uid" inputmode="numeric" placeholder="contoh 123456789"></div>
     <div><label>Open Cloud API Key</label><input id="api" type="password" autocomplete="off" placeholder="kosongkan jika tidak diganti"></div></div>
-    <div class="hint">Buat API key di create.roblox.com â†’ Open Cloud â†’ API Keys, izin <b>DataStore â†’ Entry Write</b> untuk game ini. Key disimpan terenkripsi di server panel dan tidak pernah ditampilkan lagi.</div>
+    <div class="hint">Buat API key di create.roblox.com → Open Cloud → API Keys, izin <b>DataStore → Entry Write</b> untuk game ini. Key disimpan terenkripsi di server panel dan tidak pernah ditampilkan lagi.</div>
     <div class="row" style="margin-top:10px"><button id="conn" class="ghost">Simpan koneksi</button></div><div id="cmsg" class="msg"></div></div>
 
   <div class="card"><h2>Pengumuman</h2>
@@ -27,10 +27,10 @@
     <div><label>Link Sociabuzz</label><input id="soc" placeholder="https://sociabuzz.com/namamu/donate"></div></div></div>
 
   <div class="card"><h2>Staff &amp; Role</h2>
-    <p class="hint" style="margin:0 0 6px">Satu username Roblox per baris. Hanya huruf, angka, garis bawah (3â€“20 karakter).</p>
+    <p class="hint" style="margin:0 0 6px">Satu username Roblox per baris. Hanya huruf, angka, garis bawah (3–20 karakter).</p>
     <div id="roles" class="grid"></div></div>
 
-  <div class="row"><button id="save" class="ghost">Simpan draf</button><span class="hint">Draf tersimpan di panel; tekan â€œKirim ke gameâ€ agar berlaku di game.</span></div>
+  <div class="row"><button id="save" class="ghost">Simpan draf</button><span class="hint">Draf tersimpan di panel; tekan “Kirim ke game” agar berlaku di game.</span></div>
   <div id="smsg" class="msg"></div>
 </div></div>
 <script>
@@ -50,7 +50,7 @@ $("go").onclick=async()=>{try{await call("/api/anak/login","POST",{key:$("key").
 $("key").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
 $("save").onclick=async()=>{try{fill({...await call("/api/anak/me"),config:(await call("/api/anak/config","PUT",{config:read()})).config});say("smsg","Draf tersimpan.",1)}catch(e){say("smsg",e.message)}};
 $("conn").onclick=async()=>{try{const r=await call("/api/anak/connect","POST",{universeId:$("uid").value,apiKey:$("api").value});$("api").value="";$("st").textContent=r.connected?"Game terhubung":"Belum terhubung";$("st").className="tag "+(r.connected?"ok":"");say("cmsg","Koneksi tersimpan.",1)}catch(e){say("cmsg",e.message)}};
-$("pub").onclick=async()=>{const b=$("pub");b.disabled=true;try{await call("/api/anak/publish","POST",{config:read()});say("pmsg","Terkirim. Game menerapkan dalam Â±2 menit.",1)}catch(e){say("pmsg",e.message)}b.disabled=false};
+$("pub").onclick=async()=>{const b=$("pub");b.disabled=true;try{await call("/api/anak/publish","POST",{config:read()});say("pmsg","Terkirim. Game menerapkan dalam ±2 menit.",1)}catch(e){say("pmsg",e.message)}b.disabled=false};
 call("/api/anak/me").then(()=>enter()).catch(()=>{});
 </script></body></html>
 

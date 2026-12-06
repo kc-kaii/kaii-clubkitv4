@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kaii Panel Induk</title><link rel="stylesheet" href="/style.css"></head><body>
 <div class="wrap">
 <div id="login" class="login card">
-  <h1>Kaii <b>Induk</b></h1><p class="hint">Panel pembuat system â€” kelola key pembeli.</p>
+  <h1>Kaii <b>Induk</b></h1><p class="hint">Panel pembuat system — kelola key pembeli.</p>
   <label>Kata sandi induk</label><input id="pw" type="password" autocomplete="current-password">
   <div class="row" style="margin-top:12px"><button id="go">Masuk</button></div><div id="lmsg" class="msg"></div>
 </div>
@@ -13,7 +13,7 @@
     <p class="hint" style="margin:0 0 8px">1 key = 1 pembeli = 1 game. Key otomatis terkunci ke game pertama yang dihubungkan pembeli.</p>
     <div class="row"><input id="label" placeholder="Nama pembeli / catatan" maxlength="60"><button id="mk">Generate key</button></div>
     <div id="newbox" class="hidden" style="margin-top:12px;padding:12px;border:1px dashed var(--gold);border-radius:10px">
-      <div class="hint" style="margin:0 0 4px">Key baru â€” kirim ke pembeli:</div>
+      <div class="hint" style="margin:0 0 4px">Key baru — kirim ke pembeli:</div>
       <div class="row"><div id="newkey" class="key" style="flex:1 1 240px"></div><button id="cpnew" class="ghost">Salin key</button></div>
     </div>
     <div id="mmsg" class="msg"></div></div>
@@ -24,7 +24,7 @@ const $=id=>document.getElementById(id);
 async function call(p,m="GET",b){const r=await fetch(p,{method:m,headers:{"content-type":"application/json"},body:m==="GET"?undefined:JSON.stringify(b||{})});const t=await r.text();let j;try{j=JSON.parse(t)}catch{throw new Error("Server API tidak merespons dengan benar (HTTP "+r.status+"). Pastikan file api/index.js dan vercel.json sudah terunggah, lalu Redeploy.")}if(!r.ok)throw new Error(j.error||"Gagal");return j}
 async function copy(text,btn){
   try{await navigator.clipboard.writeText(text)}catch{const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}
-  const old=btn.textContent;btn.textContent="Tersalin âœ“";setTimeout(()=>btn.textContent=old,1400)}
+  const old=btn.textContent;btn.textContent="Tersalin ✓";setTimeout(()=>btn.textContent=old,1400)}
 function btn(text,cls,fn){const b=document.createElement("button");b.textContent=text;b.className=cls;b.onclick=fn;return b}
 async function load(){const ks=await call("/api/induk/keys");
  $("list").innerHTML=ks.length?"":'<p class="hint">Belum ada key.</p>';
@@ -32,7 +32,7 @@ async function load(){const ks=await call("/api/induk/keys");
   const left=document.createElement("div");
   const key=document.createElement("div");key.className="key";key.textContent=k.key;
   const info=document.createElement("div");info.className="hint";
-  info.textContent=k.label+" â€¢ dibuat "+new Date(k.created).toLocaleDateString("id-ID")+(k.universeId?" â€¢ terkunci ke Universe "+k.universeId:"")+(k.lastPublish?" â€¢ publish terakhir "+new Date(k.lastPublish).toLocaleString("id-ID"):"");
+  info.textContent=k.label+" • dibuat "+new Date(k.created).toLocaleDateString("id-ID")+(k.universeId?" • terkunci ke Universe "+k.universeId:"")+(k.lastPublish?" • publish terakhir "+new Date(k.lastPublish).toLocaleString("id-ID"):"");
   left.append(key,info);
   const right=document.createElement("div");right.className="row";right.style.flex="0 0 auto";
   const tag=document.createElement("span");tag.className="tag "+(k.revoked?"bad":"ok");tag.textContent=k.revoked?"Nonaktif":"Aktif";
