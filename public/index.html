@@ -1,57 +1,340 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kaii Panel</title><link rel="stylesheet" href="/style.css"></head><body>
-<div class="wrap">
-<div id="login" class="login card">
-  <h1>Kaii <b>Panel</b></h1><p class="hint">Masuk dengan key yang kamu terima dari penjual system (1 key untuk 1 game).</p>
-  <label>Key</label><input id="key" placeholder="KAII-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off">
-  <div class="row" style="margin-top:12px"><button id="go">Masuk</button></div><div id="lmsg" class="msg"></div>
+<html lang="id" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Kaii Panel</title>
+<link rel="stylesheet" href="/panel.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="loginwrap">
+  <div class="logincard">
+    <div class="brand" style="padding:0 0 14px"><span class="logo">K</span><div><b>Kaii Panel</b><small>Pengaturan system</small></div></div>
+    <h1>Masuk</h1>
+    <p>Pakai key yang kamu terima dari penjual system (1 key untuk 1 game).</p>
+    <label class="l">Key</label>
+    <input id="key" class="mono" placeholder="KAII-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" spellcheck="false">
+    <div style="margin-top:14px"><button id="go" class="btn gold">Masuk</button></div>
+    <div id="lmsg" class="hint bad" style="min-height:18px"></div>
+  </div>
 </div>
-<div id="app" class="hidden">
-  <div class="top"><h1>Kaii <b>Panel</b></h1><div class="row" style="flex:0 0 auto"><span id="st" class="tag"></span><button id="pub">Kirim ke game</button></div></div>
-  <div id="pmsg" class="msg"></div>
 
-  <div class="card"><h2>Hubungkan game</h2>
-    <div class="grid"><div><label>Universe ID</label><input id="uid" inputmode="numeric" placeholder="contoh 123456789"></div>
-    <div><label>Open Cloud API Key</label><input id="api" type="password" autocomplete="off" placeholder="kosongkan jika tidak diganti"></div></div>
-    <div class="hint">Buat API key di create.roblox.com → Open Cloud → API Keys, izin <b>DataStore → Entry Write</b> untuk game ini. Key disimpan terenkripsi di server panel dan tidak pernah ditampilkan lagi.</div>
-    <div class="row" style="margin-top:10px"><button id="conn" class="ghost">Simpan koneksi</button></div><div id="cmsg" class="msg"></div></div>
+<!-- APLIKASI -->
+<div id="app" class="shell hidden">
+  <aside class="side">
+    <div class="brand"><span class="logo">K</span><div><b>Kaii Panel</b><small>Pengaturan system</small></div></div>
+    <div class="navlabel">UTAMA</div>
+    <button class="nav on" data-page="beranda"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Beranda</span></button>
+    <div class="navlabel">PENGATURAN</div>
+    <button class="nav" data-page="game"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="12" r="1"/><circle cx="18.5" cy="14.5" r="1"/></svg><span>Game</span></button>
+    <button class="nav" data-page="pengumuman"><svg viewBox="0 0 24 24"><path d="M4 10v4l12 5V5L4 10z"/><path d="M18 9a4 4 0 010 6"/></svg><span>Pengumuman</span><i class="dot hidden" data-dot="pengumuman"></i></button>
+    <button class="nav" data-page="donate"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5C9.5 8.5 10.5 8 12 8s2.5.6 2.5 1.6S13.5 11 12 11.4s-2.5.6-2.5 1.8S10.5 15 12 15s2.5-.5 2.5-1.5"/></svg><span>Donate Cash</span><i class="dot hidden" data-dot="donate"></i></button>
+    <button class="nav" data-page="staff"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></svg><span>Staff &amp; Role</span><i class="dot hidden" data-dot="staff"></i></button>
+    <button class="nav" data-page="efek"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6L21 10l-5 4.5L17.5 21 12 17.5 6.5 21 8 14.5 3 10l6.5-1z"/></svg><span>Efek Donasi</span><i class="dot hidden" data-dot="efek"></i></button>
+    <button class="nav" data-page="vip"><svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg><span>VIP &amp; Title</span><i class="dot hidden" data-dot="vip"></i></button>
+    <button class="nav" data-page="tampilan"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Tampilan</span><i class="dot hidden" data-dot="tampilan"></i></button>
+    <div class="navlabel">SERVER</div>
+    <button class="nav" data-page="server"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 4v4h-4"/></svg><span>Restart Server</span></button>
+    <div class="sidefoot">
+      <div class="who" id="who"></div>
+      <button class="nav" id="logout"><svg viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg><span>Keluar</span></button>
+    </div>
+  </aside>
 
-  <div class="card"><h2>Pengumuman</h2>
-    <label><input id="annOn" type="checkbox" style="width:auto;margin-right:8px">Aktifkan pengumuman</label>
-    <textarea id="annTxt" maxlength="200" placeholder="Teks pengumuman (maks 200 huruf)"></textarea>
-    <label>Pesan sambutan pemain</label><input id="welcome" maxlength="120"></div>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="crumb">Panel › <b id="crumb">Beranda</b></div>
+        <h1 id="ptitle">Panel kamu</h1>
+        <p id="psub">Status koneksi dan langkah awal.</p>
+      </div>
+      <div class="actions">
+        <span id="st" class="pill">Memuat…</span>
+        <button id="pub" class="btn gold"><svg viewBox="0 0 24 24"><path d="M5 12l14-7-5 14-2-6-7-1z"/></svg>Kirim ke game</button>
+      </div>
+    </header>
 
-  <div class="card"><h2>Donate Cash</h2>
-    <div class="grid"><div><label>Link Saweria</label><input id="saw" placeholder="https://saweria.co/namamu"></div>
-    <div><label>Link Sociabuzz</label><input id="soc" placeholder="https://sociabuzz.com/namamu/donate"></div></div></div>
+    <!-- BERANDA -->
+    <section class="page" data-section="beranda">
+      <div class="card hl">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><div><h2>Mulai cepat</h2><p>Ikuti 3 langkah ini supaya pengaturan sampai ke game.</p></div></div>
+        <div class="steps">
+          <div class="step" id="s1"><span class="n">1</span><div><b>Hubungkan game</b><span>Isi Universe ID dan API key Open Cloud.</span></div><button class="btn" data-go="game">Buka</button></div>
+          <div class="step" id="s2"><span class="n">2</span><div><b>Atur pengaturan</b><span>Pengumuman, link Donate Cash, dan staff.</span></div><button class="btn" data-go="pengumuman">Buka</button></div>
+          <div class="step" id="s3"><span class="n">3</span><div><b>Kirim ke game</b><span>Tekan “Kirim ke game”. Game menerapkan dalam ±2 menit.</span></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4"/></svg></div><div><h2>Status</h2><p>Ringkasan akun kamu.</p></div></div>
+        <div class="stats">
+          <div class="stat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4"/></svg></div><div><small>Game</small><b id="stGame">—</b></div></div>
+          <div class="stat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l14-7-5 14-2-6-7-1z"/></svg></div><div><small>Terakhir dikirim</small><b id="stPub">Belum pernah</b></div></div>
+          <div class="stat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><div><small>Pemilik key</small><b id="stLabel">—</b></div></div>
+        </div>
+      </div>
+    </section>
 
-  <div class="card"><h2>Staff &amp; Role</h2>
-    <p class="hint" style="margin:0 0 6px">Satu username Roblox per baris. Hanya huruf, angka, garis bawah (3–20 karakter).</p>
-    <div id="roles" class="grid"></div></div>
+    <!-- GAME -->
+    <section class="page hidden" data-section="game">
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3A4 4 0 0011 18.7l1-1"/></svg></div><div><h2>Hubungkan game</h2><p>Key ini terkunci ke 1 game. Untuk pindah game, minta penjual mereset.</p></div></div>
+        <div class="grid2">
+          <div><label class="l">Universe ID</label><input id="uid" inputmode="numeric" placeholder="contoh 10355628793"></div>
+          <div><label class="l">Open Cloud API Key</label><input id="api" type="password" autocomplete="new-password" placeholder="kosongkan jika tidak diganti"></div>
+        </div>
+        <div class="hint">API key disimpan terenkripsi di server panel dan tidak pernah ditampilkan lagi.</div>
+        <div style="margin-top:14px"><button id="conn" class="btn gold">Simpan koneksi</button></div>
+        <details>
+          <summary>Cara membuat API key</summary>
+          <div class="dbody"><ol>
+            <li>Buka <code>create.roblox.com</code> → <b>Open Cloud → API Keys → Create API Key</b>.</li>
+            <li>Access Permissions: pilih <code>universe-datastores</code> → game kamu.</li>
+            <li>Operasi: <code>objects:read</code>, <code>objects:create</code>, <code>objects:update</code>, dan <code>control:create</code>.</li>
+            <li>Security → Accepted IP Addresses: <code>0.0.0.0/0</code>.</li>
+            <li><b>Save &amp; Generate Key</b>, salin key-nya, tempel di kolom di atas.</li>
+          </ol></div>
+        </details>
+      </div>
+    </section>
 
-  <div class="row"><button id="save" class="ghost">Simpan draf</button><span class="hint">Draf tersimpan di panel; tekan “Kirim ke game” agar berlaku di game.</span></div>
-  <div id="smsg" class="msg"></div>
-</div></div>
+    <!-- PENGUMUMAN -->
+    <section class="page hidden" data-section="pengumuman">
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 10v4l12 5V5L4 10z"/><path d="M18 9a4 4 0 010 6"/></svg></div><div><h2>Pengumuman</h2><p>Pesan yang bisa tampil untuk pemain.</p></div>
+          <label class="sw"><input type="checkbox" id="annOn"><i></i></label></div>
+        <label class="l">Teks pengumuman <span class="cnt" id="annCnt">0/200</span></label>
+        <textarea id="annTxt" maxlength="200" placeholder="Contoh: Event donasi malam ini jam 19.00!"></textarea>
+        <label class="l">Pesan sambutan pemain <span class="cnt" id="welCnt">0/120</span></label>
+        <input id="welcome" maxlength="120" placeholder="Contoh: Selamat datang di Kaii Club!">
+      </div>
+    </section>
+
+    <!-- DONATE CASH -->
+    <section class="page hidden" data-section="donate">
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/></svg></div><div><h2>Donate Cash</h2><p>Link yang tampil di menu Donate → CASH.</p></div></div>
+        <div class="grid2">
+          <div><label class="l">Link Saweria</label><input id="saw" placeholder="https://saweria.co/namamu"><div class="hint" id="sawH"></div></div>
+          <div><label class="l">Link SociaBuzz</label><input id="soc" placeholder="https://sociabuzz.com/namamu/donate"><div class="hint" id="socH"></div></div>
+        </div>
+        <div class="hint" style="margin-top:12px">Link harus diawali <code>https://</code>. Kosongkan kalau tidak dipakai.</div>
+      </div>
+    </section>
+
+    <!-- STAFF -->
+    <section class="page hidden" data-section="staff">
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"/></svg></div><div><h2>Staff &amp; Role</h2><p>Satu username Roblox per baris (huruf, angka, garis bawah; 3–20 karakter). Staff bawaan kit tidak dihapus.</p></div></div>
+        <div id="roles" class="grid3"></div>
+      </div>
+    </section>
+    <!-- EFEK DONASI -->
+    <section class="page hidden" data-section="efek">
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6L21 10l-5 4.5L17.5 21 12 17.5 6.5 21 8 14.5 3 10l6.5-1z"/></svg></div><div><h2>Efek donasi</h2><p>Atur efek yang muncul menurut jumlah Robux. Maksimal 0 = tanpa batas.</p></div></div>
+        <div id="efekList" class="grid3"></div>
+      </div>
+    </section>
+
+    <!-- VIP & TITLE -->
+    <section class="page hidden" data-section="vip">
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg></div><div><h2>Gamepass VIP &amp; VVIP</h2><p>ID gamepass dari create.roblox.com. Kosong/0 = tidak diubah.</p></div></div>
+        <div class="grid2">
+          <div><label class="l">ID Gamepass VIP</label><input id="pVip" inputmode="numeric" placeholder="contoh 123456789"></div>
+          <div><label class="l">ID Gamepass VVIP</label><input id="pVvip" inputmode="numeric" placeholder="contoh 987654321"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg></div><div><h2>Title Shop</h2><p>Title yang dijual (harga dalam Robux, maks 40).</p></div></div>
+        <div id="shopList" class="tlist"></div>
+        <button class="btn" id="shopAdd" style="margin-top:12px">+ Tambah title</button>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7c-2-4-6-4-6-1.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z"/></svg></div><div><h2>Free Title</h2><p>Title gratis untuk semua pemain.</p></div></div>
+        <div id="freeList" class="tlist"></div>
+        <button class="btn" id="freeAdd" style="margin-top:12px">+ Tambah title</button>
+      </div>
+    </section>
+
+    <!-- TAMPILAN -->
+    <section class="page hidden" data-section="tampilan">
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div><div><h2>Credit map</h2><p>Teks credit yang tampil di map.</p></div></div>
+        <label class="l">Teks credit <span class="cnt" id="crCnt">0/160</span></label>
+        <input id="credit" maxlength="160" placeholder="Contoh: Map by Kaii Studio">
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div><h2>Background layar</h2><p>ID gambar (Decal/Image) dari create.roblox.com. Kosong/0 = bawaan.</p></div></div>
+        <div class="grid2">
+          <div><label class="l">Background LiveScreen</label><input id="bgLive" inputmode="numeric" placeholder="ID gambar"></div>
+          <div><label class="l">Background ScreenDonor</label><input id="bgDonor" inputmode="numeric" placeholder="ID gambar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVER -->
+    <section class="page hidden" data-section="server">
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 4v4h-4"/></svg></div><div><h2>Restart semua server</h2><p>Pemain diberi peringatan 30 detik, lalu dipindah ke server baru.</p></div></div>
+        <label class="l">Ketik <code>RESTART</code> untuk konfirmasi</label>
+        <input id="rsConfirm" placeholder="RESTART" autocomplete="off">
+        <div style="margin-top:14px"><button id="rsGo" class="btn gold">Restart server</button></div>
+        <details>
+          <summary>Izin tambahan API key</summary>
+          <div class="dbody">Di API key, tambahkan <code>universe-messaging-service</code> → game kamu → operasi <code>publish</code>. Game harus sudah dipublish dengan script terbaru.</div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div id="savebar" class="savebar"><div class="in">
+    <span class="msg">Ada perubahan yang belum disimpan</span>
+    <button id="undo" class="btn">Batalkan</button>
+    <button id="save" class="btn gold"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Simpan perubahan</button>
+  </div></div>
+</div>
+<div id="toasts"></div>
+
 <script>
-const $=id=>document.getElementById(id);let ROLES=[];
-async function call(p,m="GET",b){const r=await fetch(p,{method:m,headers:{"content-type":"application/json"},body:m==="GET"?undefined:JSON.stringify(b||{})});const t=await r.text();let j;try{j=JSON.parse(t)}catch{throw new Error("Server API tidak merespons dengan benar (HTTP "+r.status+"). Pastikan file api/index.js dan vercel.json sudah terunggah, lalu Redeploy.")}if(!r.ok)throw new Error(j.error||"Gagal");return j}
-const say=(id,t,ok)=>{$(id).className="msg "+(ok?"ok":"err");$(id).textContent=t};
-function fill(me){const c=me.config;ROLES=me.roles;
- $("annOn").checked=c.announcement.enabled;$("annTxt").value=c.announcement.text;$("welcome").value=c.game.welcome;
- $("saw").value=c.donateCash.saweria;$("soc").value=c.donateCash.sociabuzz;$("uid").value=me.universeId;
- $("st").textContent=me.connected?"Game terhubung":"Belum terhubung";$("st").className="tag "+(me.connected?"ok":"");
- $("roles").innerHTML="";ROLES.forEach(r=>{const d=document.createElement("div");const l=document.createElement("label");l.textContent=r;
-  const t=document.createElement("textarea");t.dataset.role=r;t.value=(c.staff[r]||[]).join("\n");d.append(l,t);$("roles").appendChild(d)})}
-function read(){const staff={};document.querySelectorAll("[data-role]").forEach(t=>staff[t.dataset.role]=t.value.split(/\s*\n\s*/).filter(Boolean));
- return{announcement:{enabled:$("annOn").checked,text:$("annTxt").value},staff,donateCash:{saweria:$("saw").value,sociabuzz:$("soc").value},game:{welcome:$("welcome").value}}}
-async function enter(){const me=await call("/api/anak/me");$("login").classList.add("hidden");$("app").classList.remove("hidden");fill(me)}
-$("go").onclick=async()=>{try{await call("/api/anak/login","POST",{key:$("key").value});await enter()}catch(e){say("lmsg",e.message)}};
+const $=id=>document.getElementById(id);
+const PAGES={
+  beranda:["Beranda","Panel kamu","Status koneksi dan langkah awal."],
+  game:["Game","Hubungkan game","Universe ID dan API key Open Cloud."],
+  pengumuman:["Pengumuman","Pengumuman","Pesan untuk pemain di game."],
+  donate:["Donate Cash","Donate Cash","Link Saweria dan SociaBuzz di menu Donate."],
+  staff:["Staff & Role","Staff & Role","Daftar username Roblox untuk tiap role."],
+  efek:["Efek Donasi","Efek donasi","Rentang Robux untuk tiap efek."],
+  vip:["VIP & Title","VIP, Title Shop & Free Title","Gamepass dan daftar title."],
+  tampilan:["Tampilan","Credit & background","Credit map dan gambar layar."],
+  server:["Restart Server","Restart server","Restart semua server game."]
+};
+const FX_LABEL={Effect1:"Efek 1",Effect2:"Efek 2",Effect3:"Efek 3",Nuke:"Nuke",Smite:"Smite",BlackHole:"Black Hole"};
+const num=v=>{const n=Math.floor(Number(v));return Number.isFinite(n)&&n>0?n:0};
+function titleRow(list,t,withPrice,onDel){
+  const r=document.createElement("div");r.className="trow";
+  const c=document.createElement("input");c.type="color";c.value=t.color||"#FFC242";c.dataset.f="color";
+  const n=document.createElement("input");n.placeholder="Nama title";n.maxLength=24;n.value=t.name||"";n.dataset.f="name";
+  r.append(c,n);
+  if(withPrice){const p=document.createElement("input");p.placeholder="Harga R$";p.inputMode="numeric";p.value=t.price||"";p.dataset.f="price";r.append(p)}
+  const x=document.createElement("button");x.className="btn x";x.type="button";x.textContent="✕";x.onclick=()=>{r.remove();emptyNote(list);refresh()};
+  r.append(x);return r}
+function emptyNote(list){
+  let e=list.querySelector(".empty");
+  if(!list.querySelector(".trow")){if(!e){e=document.createElement("div");e.className="empty";e.textContent="Belum ada title.";list.appendChild(e)}}
+  else if(e)e.remove()}
+function fillTitles(list,arr,withPrice){list.innerHTML="";arr.forEach(t=>list.appendChild(titleRow(list,t,withPrice)));emptyNote(list)}
+function readTitles(list,withPrice){
+  return [...list.querySelectorAll(".trow")].map(r=>{const o={name:r.querySelector('[data-f=name]').value.trim(),color:r.querySelector('[data-f=color]').value.toUpperCase()};
+    if(withPrice)o.price=num(r.querySelector('[data-f=price]').value);return o}).filter(t=>t.name)}
+function addTitle(list,withPrice){
+  if(list.querySelectorAll(".trow").length>=40)return toast("Maksimal 40 title.",1);
+  const e=list.querySelector(".empty");if(e)e.remove();
+  const r=titleRow(list,{color:"#FFC242"},withPrice);list.appendChild(r);r.querySelector('[data-f=name]').focus();refresh()}
+function buildEfek(c){
+  $("efekList").innerHTML="";
+  Object.keys(FX_LABEL).forEach(k=>{const e=c.effects[k];const d=document.createElement("div");d.className="fx";d.dataset.fx=k;
+    d.innerHTML='<div class="rh"><b></b><label class="sw"><input type="checkbox" data-f="on"><i></i></label></div><div class="two"><div><label class="l">Min R$</label><input data-f="min" inputmode="numeric"></div><div><label class="l">Maks R$ (0 = ∞)</label><input data-f="max" inputmode="numeric"></div></div>';
+    d.querySelector("b").textContent=FX_LABEL[k];d.querySelector('[data-f=on]').checked=e.enabled;d.querySelector('[data-f=min]').value=e.min;d.querySelector('[data-f=max]').value=e.max;
+    $("efekList").appendChild(d)})}
+function readEfek(){const o={};document.querySelectorAll("[data-fx]").forEach(d=>o[d.dataset.fx]={enabled:d.querySelector('[data-f=on]').checked,min:num(d.querySelector('[data-f=min]').value),max:num(d.querySelector('[data-f=max]').value)});return o}
+$("shopAdd").onclick=()=>addTitle($("shopList"),true);
+$("freeAdd").onclick=()=>addTitle($("freeList"),false);
+$("freeList").classList.add("free");
+$("rsGo").onclick=async()=>{const b=$("rsGo");
+  if($("rsConfirm").value.trim().toUpperCase()!=="RESTART")return toast("Ketik RESTART dulu.",1);
+  if(!confirm("Semua server game akan di-restart dan pemain dipindahkan. Lanjutkan?"))return;
+  b.disabled=true;try{await call("/api/anak/restart","POST",{confirm:$("rsConfirm").value});$("rsConfirm").value="";toast("Perintah restart terkirim. Server restart dalam ±30 detik.")}catch(e){toast(e.message,1)}b.disabled=false};
+let me=null, savedStr="", ROLES=[];
+
+async function call(p,m="GET",b){
+  const r=await fetch(p,{method:m,headers:{"content-type":"application/json"},body:m==="GET"?undefined:JSON.stringify(b||{})});
+  const t=await r.text();let j;
+  try{j=JSON.parse(t)}catch{throw new Error("Server API tidak merespons dengan benar (HTTP "+r.status+"). Pastikan file api/index.js dan vercel.json sudah terunggah, lalu Redeploy.")}
+  if(!r.ok)throw new Error(j.error||"Gagal");return j}
+function toast(text,err){const d=document.createElement("div");d.className="toast"+(err?" err":"");d.textContent=text;$("toasts").appendChild(d);setTimeout(()=>d.remove(),err?7000:3200)}
+
+/* navigasi */
+function go(page){
+  if(!PAGES[page])page="beranda";
+  document.querySelectorAll("[data-section]").forEach(s=>s.classList.toggle("hidden",s.dataset.section!==page));
+  document.querySelectorAll(".nav[data-page]").forEach(n=>n.classList.toggle("on",n.dataset.page===page));
+  const [c,t,s]=PAGES[page];$("crumb").textContent=c;$("ptitle").textContent=t;$("psub").textContent=s;
+  if(location.hash!=="#"+page)history.replaceState(null,"","#"+page);
+  window.scrollTo(0,0)}
+document.querySelectorAll(".nav[data-page]").forEach(n=>n.onclick=()=>go(n.dataset.page));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* data form */
+function read(){
+  const staff={};document.querySelectorAll("[data-role]").forEach(t=>staff[t.dataset.role]=t.value.split(/\s*\n\s*/).filter(Boolean));
+  return{announcement:{enabled:$("annOn").checked,text:$("annTxt").value},staff,donateCash:{saweria:$("saw").value.trim(),sociabuzz:$("soc").value.trim()},game:{welcome:$("welcome").value},
+  effects:readEfek(),passes:{vip:num($("pVip").value),vvip:num($("pVvip").value)},
+  titles:{shop:readTitles($("shopList"),true),free:readTitles($("freeList"),false)},
+  credits:{text:$("credit").value},screens:{liveScreen:num($("bgLive").value),screenDonor:num($("bgDonor").value)}}}
+function fillConfig(c){
+  buildEfek(c);$("pVip").value=c.passes.vip||"";$("pVvip").value=c.passes.vvip||"";
+  fillTitles($("shopList"),c.titles.shop,true);fillTitles($("freeList"),c.titles.free,false);
+  $("credit").value=c.credits.text;$("bgLive").value=c.screens.liveScreen||"";$("bgDonor").value=c.screens.screenDonor||"";
+  $("annOn").checked=c.announcement.enabled;$("annTxt").value=c.announcement.text;$("welcome").value=c.game.welcome;
+  $("saw").value=c.donateCash.saweria;$("soc").value=c.donateCash.sociabuzz;
+  document.querySelectorAll("[data-role]").forEach(t=>t.value=(c.staff[t.dataset.role]||[]).join("\n"));
+  savedStr=JSON.stringify(read());refresh()}
+function buildRoles(){
+  $("roles").innerHTML="";
+  ROLES.forEach(r=>{const d=document.createElement("div");d.className="role";
+    d.innerHTML='<div class="rh"><b></b><span class="chip">0</span></div>';d.querySelector("b").textContent=r;
+    const t=document.createElement("textarea");t.dataset.role=r;t.placeholder="username1\nusername2";t.oninput=refresh;d.appendChild(t);$("roles").appendChild(d)})}
+
+/* status tampilan */
+const okUrl=v=>!v||/^https:\/\/\S+\.\S+/.test(v);
+function refresh(){
+  const cur=read(),dirty=JSON.stringify(cur)!==savedStr;
+  $("savebar").classList.toggle("show",dirty);
+  $("annCnt").textContent=$("annTxt").value.length+"/200";$("welCnt").textContent=$("welcome").value.length+"/120";
+  [["saw","sawH"],["soc","socH"]].forEach(([i,h])=>{const v=$(i).value.trim(),ok=okUrl(v);$(i).classList.toggle("bad",!ok);$(h).textContent=ok?"":"Harus diawali https://";$(h).className="hint"+(ok?"":" bad")});
+  document.querySelectorAll(".role").forEach(r=>{const n=r.querySelector("textarea").value.split(/\s*\n\s*/).filter(Boolean).length;r.querySelector(".chip").textContent=n+" staff"});
+  // titik penanda di menu
+  let base={};try{base=JSON.parse(savedStr)}catch{}
+  const ch=k=>JSON.stringify(cur[k])!==JSON.stringify(base[k]);
+  const dots={pengumuman:JSON.stringify([cur.announcement,cur.game])!==JSON.stringify([base.announcement,base.game]),donate:ch("donateCash"),staff:ch("staff"),efek:ch("effects"),vip:JSON.stringify([cur.passes,cur.titles])!==JSON.stringify([base.passes,base.titles]),tampilan:JSON.stringify([cur.credits,cur.screens])!==JSON.stringify([base.credits,base.screens])};
+  $("crCnt").textContent=$("credit").value.length+"/160";
+  Object.entries(dots).forEach(([k,v])=>document.querySelector('[data-dot="'+k+'"]').classList.toggle("hidden",!v))}
+document.addEventListener("input",e=>{if(e.target.closest("#app"))refresh()});
+document.addEventListener("change",e=>{if(e.target.closest("#app"))refresh()});
+
+function fmt(ts){return ts?new Date(ts).toLocaleString("id-ID",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"Belum pernah"}
+function paintMe(){
+  const c=me.connected;
+  $("st").textContent=c?"Game terhubung":"Belum terhubung";$("st").className="pill "+(c?"ok":"warn");
+  $("stGame").textContent=c?"Terhubung":"Belum terhubung";$("stPub").textContent=fmt(me.lastPublish);$("stLabel").textContent=me.label||"—";
+  $("who").textContent=me.key;$("uid").value=me.universeId||"";
+  $("s1").classList.toggle("done",c);$("s2").classList.toggle("done",!!me.lastPublish);$("s3").classList.toggle("done",!!me.lastPublish)}
+
+/* aksi */
+async function saveConfig(){
+  const r=await call("/api/anak/config","PUT",{config:read()});fillConfig(r.config);return r}
+$("save").onclick=async()=>{const b=$("save");b.disabled=true;try{await saveConfig();toast("Perubahan tersimpan.")}catch(e){toast(e.message,1)}b.disabled=false};
+$("undo").onclick=()=>{try{fillConfig(JSON.parse(savedStr));toast("Perubahan dibatalkan.")}catch(e){}};
+$("conn").onclick=async()=>{const b=$("conn");b.disabled=true;try{me={...me,...await call("/api/anak/connect","POST",{universeId:$("uid").value,apiKey:$("api").value})};$("api").value="";paintMe();toast("Koneksi tersimpan.")}catch(e){toast(e.message,1)}b.disabled=false};
+$("pub").onclick=async()=>{const b=$("pub");b.disabled=true;
+  try{
+    if(JSON.stringify(read())!==savedStr)await saveConfig();
+    const r=await call("/api/anak/publish","POST",{});me.lastPublish=r.at;paintMe();toast("Terkirim! Game menerapkan dalam ±2 menit.")
+  }catch(e){toast(e.message,1)}b.disabled=false};
+$("logout").onclick=async()=>{try{await call("/api/logout","POST")}catch{}location.href="/"};
+window.addEventListener("beforeunload",e=>{if(me&&JSON.stringify(read())!==savedStr){e.preventDefault();e.returnValue=""}});
+
+async function enter(){
+  me=await call("/api/anak/me");ROLES=me.roles;
+  $("login").classList.add("hidden");$("app").classList.remove("hidden");
+  buildRoles();fillConfig(me.config);paintMe();go((location.hash||"#beranda").slice(1))}
+$("go").onclick=async()=>{try{await call("/api/anak/login","POST",{key:$("key").value});await enter()}catch(e){$("lmsg").textContent=e.message}};
 $("key").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
-$("save").onclick=async()=>{try{fill({...await call("/api/anak/me"),config:(await call("/api/anak/config","PUT",{config:read()})).config});say("smsg","Draf tersimpan.",1)}catch(e){say("smsg",e.message)}};
-$("conn").onclick=async()=>{try{const r=await call("/api/anak/connect","POST",{universeId:$("uid").value,apiKey:$("api").value});$("api").value="";$("st").textContent=r.connected?"Game terhubung":"Belum terhubung";$("st").className="tag "+(r.connected?"ok":"");say("cmsg","Koneksi tersimpan.",1)}catch(e){say("cmsg",e.message)}};
-$("pub").onclick=async()=>{const b=$("pub");b.disabled=true;try{await call("/api/anak/publish","POST",{config:read()});say("pmsg","Terkirim. Game menerapkan dalam ±2 menit.",1)}catch(e){say("pmsg",e.message)}b.disabled=false};
 call("/api/anak/me").then(()=>enter()).catch(()=>{});
-</script></body></html>
-
-
+</script>
+</body>
+</html>
