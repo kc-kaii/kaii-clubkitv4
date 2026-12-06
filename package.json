@@ -1,0 +1,8 @@
+{
+  "name": "kaii-web-panel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Panel web untuk mengatur KaiiCLUBKIT (induk & anak)",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,26 @@
+# Kaii Web Panel (GitHub + Vercel)
+
+- **Induk** (`/induk`): pembuat system — buat dan nonaktifkan key pembeli.
+- **Anak** (`/`): pembeli login dengan key, atur config, tekan "Kirim ke game".
+
+## Struktur
+- `public/` tampilan (index.html = anak, induk.html = induk)
+- `api/[...slug].js` semua endpoint API (fungsi Vercel)
+- `lib/core.js` logika, `lib/store.js` penyimpanan (Upstash Redis di Vercel, file JSON di lokal)
+- `server.js` hanya untuk mencoba di komputer sendiri (`node server.js`)
+
+## Coba di komputer
+`node server.js` → http://localhost:3000 (induk: /induk). Kata sandi induk lokal ada di `data/master.txt`.
+
+## Deploy ke Vercel
+1. Buat repo **Private** di GitHub, unggah isi folder ini (folder `data/` otomatis diabaikan oleh `.gitignore`).
+2. vercel.com → Add New → Project → pilih repo → Deploy (Framework: Other, tanpa build command).
+3. Project → **Storage** → Create/Connect **Upstash Redis** (Marketplace) → hubungkan ke project. Variabel `KV_REST_API_URL` dan `KV_REST_API_TOKEN` terisi otomatis.
+4. Project → Settings → **Environment Variables**, tambah:
+   - `KAII_MASTER` = kata sandi induk pilihan Anda
+   - `KAII_SECRET` = teks acak minimal 32 karakter (jangan diganti setelah dipakai, kalau diganti API key pembeli tersimpan tidak bisa dibaca lagi)
+5. **Redeploy** (Deployments → ⋯ → Redeploy). Buka `https://nama-project.vercel.app/induk`.
+
+## Game
+Script `ServerScriptService.Kaii_Server.KaiiWebConfig` membaca DataStore `KaiiWebConfig` key `config` tiap 2 menit.
+Pembeli membuat API key Open Cloud dengan izin DataStore → Entry Write untuk game-nya sendiri.

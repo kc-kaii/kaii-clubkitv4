@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaii Panel</title><link rel="stylesheet" href="/style.css"></head><body>
+<div class="wrap">
+<div id="login" class="login card">
+  <h1>Kaii <b>Panel</b></h1><p class="hint">Masuk dengan key dari pembuat system.</p>
+  <label>Key</label><input id="key" placeholder="KAII-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off">
+  <div class="row" style="margin-top:12px"><button id="go">Masuk</button></div><div id="lmsg" class="msg"></div>
+</div>
+<div id="app" class="hidden">
+  <div class="top"><h1>Kaii <b>Panel</b></h1><div class="row" style="flex:0 0 auto"><span id="st" class="tag"></span><button id="pub">Kirim ke game</button></div></div>
+  <div id="pmsg" class="msg"></div>
+
+  <div class="card"><h2>Hubungkan game</h2>
+    <div class="grid"><div><label>Universe ID</label><input id="uid" inputmode="numeric" placeholder="contoh 123456789"></div>
+    <div><label>Open Cloud API Key</label><input id="api" type="password" autocomplete="off" placeholder="kosongkan jika tidak diganti"></div></div>
+    <div class="hint">Buat API key di create.roblox.com → Open Cloud → API Keys, izin <b>DataStore → Entry Write</b> untuk game ini. Key disimpan terenkripsi di server panel dan tidak pernah ditampilkan lagi.</div>
+    <div class="row" style="margin-top:10px"><button id="conn" class="ghost">Simpan koneksi</button></div><div id="cmsg" class="msg"></div></div>
+
+  <div class="card"><h2>Pengumuman</h2>
+    <label><input id="annOn" type="checkbox" style="width:auto;margin-right:8px">Aktifkan pengumuman</label>
+    <textarea id="annTxt" maxlength="200" placeholder="Teks pengumuman (maks 200 huruf)"></textarea>
+    <label>Pesan sambutan pemain</label><input id="welcome" maxlength="120"></div>
+
+  <div class="card"><h2>Donate Cash</h2>
+    <div class="grid"><div><label>Link Saweria</label><input id="saw" placeholder="https://saweria.co/namamu"></div>
+    <div><label>Link Sociabuzz</label><input id="soc" placeholder="https://sociabuzz.com/namamu/donate"></div></div></div>
+
+  <div class="card"><h2>Staff &amp; Role</h2>
+    <p class="hint" style="margin:0 0 6px">Satu username Roblox per baris. Hanya huruf, angka, garis bawah (3–20 karakter).</p>
+    <div id="roles" class="grid"></div></div>
+
+  <div class="row"><button id="save" class="ghost">Simpan draf</button><span class="hint">Draf tersimpan di panel; tekan “Kirim ke game” agar berlaku di game.</span></div>
+  <div id="smsg" class="msg"></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);let ROLES=[];
+async function call(p,m="GET",b){const r=await fetch(p,{method:m,headers:{"content-type":"application/json"},body:m==="GET"?undefined:JSON.stringify(b||{})});const j=await r.json();if(!r.ok)throw new Error(j.error||"Gagal");return j}
+const say=(id,t,ok)=>{$(id).className="msg "+(ok?"ok":"err");$(id).textContent=t};
+function fill(me){const c=me.config;ROLES=me.roles;
+ $("annOn").checked=c.announcement.enabled;$("annTxt").value=c.announcement.text;$("welcome").value=c.game.welcome;
+ $("saw").value=c.donateCash.saweria;$("soc").value=c.donateCash.sociabuzz;$("uid").value=me.universeId;
+ $("st").textContent=me.connected?"Game terhubung":"Belum terhubung";$("st").className="tag "+(me.connected?"ok":"");
+ $("roles").innerHTML="";ROLES.forEach(r=>{const d=document.createElement("div");const l=document.createElement("label");l.textContent=r;
+  const t=document.createElement("textarea");t.dataset.role=r;t.value=(c.staff[r]||[]).join("\n");d.append(l,t);$("roles").appendChild(d)})}
+function read(){const staff={};document.querySelectorAll("[data-role]").forEach(t=>staff[t.dataset.role]=t.value.split(/\s*\n\s*/).filter(Boolean));
+ return{announcement:{enabled:$("annOn").checked,text:$("annTxt").value},staff,donateCash:{saweria:$("saw").value,sociabuzz:$("soc").value},game:{welcome:$("welcome").value}}}
+async function enter(){const me=await call("/api/anak/me");$("login").classList.add("hidden");$("app").classList.remove("hidden");fill(me)}
+$("go").onclick=async()=>{try{await call("/api/anak/login","POST",{key:$("key").value});await enter()}catch(e){say("lmsg",e.message)}};
+$("key").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
+$("save").onclick=async()=>{try{fill({...await call("/api/anak/me"),config:(await call("/api/anak/config","PUT",{config:read()})).config});say("smsg","Draf tersimpan.",1)}catch(e){say("smsg",e.message)}};
+$("conn").onclick=async()=>{try{const r=await call("/api/anak/connect","POST",{universeId:$("uid").value,apiKey:$("api").value});$("api").value="";$("st").textContent=r.connected?"Game terhubung":"Belum terhubung";$("st").className="tag "+(r.connected?"ok":"");say("cmsg","Koneksi tersimpan.",1)}catch(e){say("cmsg",e.message)}};
+$("pub").onclick=async()=>{const b=$("pub");b.disabled=true;try{await call("/api/anak/publish","POST",{config:read()});say("pmsg","Terkirim. Game menerapkan dalam ±2 menit.",1)}catch(e){say("pmsg",e.message)}b.disabled=false};
+call("/api/anak/me").then(()=>enter()).catch(()=>{});
+</script></body></html>

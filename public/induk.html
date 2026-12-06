@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaii Panel Induk</title><link rel="stylesheet" href="/style.css"></head><body>
+<div class="wrap">
+<div id="login" class="login card">
+  <h1>Kaii <b>Induk</b></h1><p class="hint">Panel pembuat system — kelola key pembeli.</p>
+  <label>Kata sandi induk</label><input id="pw" type="password" autocomplete="current-password">
+  <div class="row" style="margin-top:12px"><button id="go">Masuk</button></div><div id="lmsg" class="msg"></div>
+</div>
+<div id="app" class="hidden">
+  <div class="top"><h1>Kaii <b>Induk</b></h1><span class="tag">Pembuat system</span></div>
+  <div class="card"><h2>Buat key pembeli</h2>
+    <div class="row"><input id="label" placeholder="Nama pembeli / catatan" maxlength="60"><button id="mk">Buat key</button></div>
+    <div id="newkey" class="msg"></div></div>
+  <div class="card"><h2>Daftar key</h2><div id="list"></div></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+async function call(p,m="GET",b){const r=await fetch(p,{method:m,headers:{"content-type":"application/json"},body:m==="GET"?undefined:JSON.stringify(b||{})});const j=await r.json();if(!r.ok)throw new Error(j.error||"Gagal");return j}
+async function load(){const ks=await call("/api/induk/keys");
+ $("list").innerHTML=ks.length?"":'<p class="hint">Belum ada key.</p>';
+ ks.sort((a,b)=>b.created-a.created).forEach(k=>{const d=document.createElement("div");d.className="item";
+  d.innerHTML=`<div><div class="key"></div><div class="hint"></div></div><div class="row" style="flex:0 0 auto"><span class="tag ${k.revoked?"bad":"ok"}">${k.revoked?"Nonaktif":"Aktif"}</span><span class="tag">${k.connected?"Game terhubung":"Belum terhubung"}</span><button class="${k.revoked?"ghost":"danger"}"></button></div>`;
+  d.querySelector(".key").textContent=k.key;
+  d.querySelector(".hint").textContent=k.label+" • dibuat "+new Date(k.created).toLocaleDateString("id-ID")+(k.lastPublish?" • publish terakhir "+new Date(k.lastPublish).toLocaleString("id-ID"):"");
+  const b=d.querySelector("button");b.textContent=k.revoked?"Aktifkan":"Nonaktifkan";
+  b.onclick=async()=>{await call("/api/induk/revoke","POST",{key:k.key,revoked:!k.revoked});load()};
+  $("list").appendChild(d)})}
+function show(){$("login").classList.add("hidden");$("app").classList.remove("hidden");load()}
+$("go").onclick=async()=>{try{await call("/api/induk/login","POST",{password:$("pw").value});show()}catch(e){$("lmsg").className="msg err";$("lmsg").textContent=e.message}};
+$("pw").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
+$("mk").onclick=async()=>{try{const k=await call("/api/induk/keys","POST",{label:$("label").value});$("label").value="";$("newkey").className="msg ok";$("newkey").textContent="Key baru: "+k.key+" — kirim ke pembeli.";load()}catch(e){$("newkey").className="msg err";$("newkey").textContent=e.message}};
+call("/api/induk/keys").then(show).catch(()=>{});
+</script></body></html>
