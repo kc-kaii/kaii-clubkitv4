@@ -181,7 +181,6 @@
           <div><label class="l">Pemilik di Roblox</label><select id="aType"><option value="user">User ID</option><option value="group">Group ID</option></select></div>
           <div><label class="l">ID pemilik</label><input id="aCid" inputmode="numeric" placeholder="User ID / Group ID pemilik game"></div>
           <div><label class="l">Playlist di game</label><select id="aPlaylist"></select></div>
-          <div><label class="l">Speed putar di game (0,25–2)</label><input id="aSpeed" type="number" min="0.25" max="2" step="0.05" value="1"><div class="hint">Hanya mengatur kecepatan putar lagu di game. File audio tidak diubah.</div></div>
         </div>
         <audio id="aPrev" class="aprev hidden" controls preload="metadata"></audio>
         <div id="aInfo" class="hint"></div>
@@ -338,7 +337,7 @@ $("aGo").onclick=async()=>{let f=$("aFile").files[0];const b=$("aGo");
     for(let k=0;k<40;k++){prog("Menunggu moderasi Roblox… ("+(k+1)+")");await new Promise(z=>setTimeout(z,3000));r=await call("/api/anak/audio/status/"+encodeURIComponent(o.operationId));if(r.done)break}
     if(!r||!r.done){prog("");return toast("Masih diproses Roblox. Cek lagi nanti di Creator Dashboard.",1)}
     if(r.error){prog("");return toast(r.error,1)}
-    addTrack({id:r.assetId,name:title,playlist:$("aPlaylist").value,speed:Math.round(Math.min(2,Math.max(0.25,Number($("aSpeed").value)||1))*100)/100});$("aFile").value="";$("aTitle").value="";$("aFile").onchange();
+    addTrack({id:r.assetId,name:title,playlist:$("aPlaylist").value,speed:1});$("aFile").value="";$("aTitle").value="";$("aFile").onchange();
     prog("");toast("Audio disetujui (ID "+r.assetId+"). Sudah masuk daftar — tekan Simpan lalu Kirim ke game.")
   }catch(e){prog("");toast(e.message,1)}b.disabled=false};
 const fmtSize=n=>n?(n>=1048576?(n/1048576).toFixed(2)+" MB":Math.ceil(n/1024)+" KB"):"";
