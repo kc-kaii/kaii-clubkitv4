@@ -17,6 +17,21 @@
       <div class="row"><div id="newkey" class="key" style="flex:1 1 240px"></div><button id="cpnew" class="ghost">Salin key</button></div>
     </div>
     <div id="mmsg" class="msg"></div></div>
+  <div class="card"><h2>Maintenance panel pembeli</h2>
+    <p class="hint" style="margin:0 0 8px">Saat aktif, pembeli masih bisa login dan melihat panel, tetapi tidak bisa menyimpan, mengirim ke game, atau restart server.</p>
+    <div class="row"><span id="mtag" class="tag">Mati</span><input id="mmsgTxt" maxlength="200" placeholder="Pesan untuk pembeli (opsional)" style="flex:1 1 260px"><button id="mtog" class="ghost">Aktifkan maintenance</button></div>
+    <div id="mstat" class="msg"></div></div>
+  <div class="card"><h2>File update (UPD)</h2>
+    <p class="hint" style="margin:0 0 8px">File yang diunggah bisa diunduh semua pembeli di menu "Update" panel mereka. Maks 4 MB per file; untuk file lebih besar isi link unduhan (https).</p>
+    <div class="grid">
+      <div><label>File</label><input id="ufile" type="file"></div>
+      <div><label>Atau link unduhan (https)</label><input id="ulink" placeholder="https://..."></div>
+      <div><label>Versi</label><input id="uver" maxlength="30" placeholder="contoh v4.1"></div>
+    </div>
+    <label>Catatan update</label><textarea id="unotes" maxlength="600" placeholder="Apa yang baru di versi ini"></textarea>
+    <div class="row" style="margin-top:10px"><button id="uup">Unggah update</button><div id="uprog" class="hint" style="margin:0"></div></div>
+    <div id="umsg" class="msg"></div>
+    <div id="ulist" style="margin-top:6px"></div></div>
   <div class="card"><h2>Daftar key</h2><div id="list"></div></div>
 </div></div>
 <script>
@@ -42,7 +57,31 @@ async function load(){const ks=await call("/api/induk/keys");
    ...(k.universeId?[btn("Reset game","ghost",async()=>{if(confirm("Reset koneksi game untuk key ini? Pembeli harus menghubungkan ulang (bisa ke game lain)."))try{await call("/api/induk/reset","POST",{key:k.key});load()}catch(e){alert(e.message)}})]:[]),
    btn(k.revoked?"Aktifkan":"Nonaktifkan",k.revoked?"ghost":"danger",async()=>{await call("/api/induk/revoke","POST",{key:k.key,revoked:!k.revoked});load()}));
   d.append(left,right);$("list").appendChild(d)})}
-function show(){$("login").classList.add("hidden");$("app").classList.remove("hidden");load()}
+/* maintenance */
+async function loadMaint(){const m=await call("/api/induk/maint");$("mtag").textContent=m.on?"AKTIF":"Mati";$("mtag").className="tag "+(m.on?"bad":"ok");$("mtog").textContent=m.on?"Matikan maintenance":"Aktifkan maintenance";$("mtog").dataset.on=m.on?"1":"";if(m.message&&!$("mmsgTxt").value)$("mmsgTxt").value=m.message}
+$("mtog").onclick=async()=>{const turnOn=!$("mtog").dataset.on;if(turnOn&&!confirm("Aktifkan maintenance? Semua pembeli tidak bisa menyimpan/kirim ke game sampai dimatikan."))return;
+  try{await call("/api/induk/maint","POST",{on:turnOn,message:$("mmsgTxt").value});$("mstat").className="msg ok";$("mstat").textContent=turnOn?"Maintenance aktif.":"Maintenance dimatikan.";loadMaint()}catch(e){$("mstat").className="msg err";$("mstat").textContent=e.message}};
+/* update (UPD) */
+const fmtSize=n=>n?(n>=1048576?(n/1048576).toFixed(2)+" MB":Math.ceil(n/1024)+" KB"):"link";
+async function loadUpd(){const l=await call("/api/induk/upd");$("ulist").innerHTML=l.length?"":'<p class="hint">Belum ada update.</p>';
+  l.forEach(u=>{const d=document.createElement("div");d.className="item";const left=document.createElement("div");
+    const t=document.createElement("div");t.textContent=u.name+" • "+u.version;t.style.fontWeight="700";
+    const i=document.createElement("div");i.className="hint";i.textContent=fmtSize(u.size)+" • "+new Date(u.created).toLocaleDateString("id-ID")+(u.ready?"":" • BELUM SELESAI")+(u.notes?" • "+u.notes:"");
+    left.append(t,i);d.append(left,btn("Hapus","danger",async()=>{if(confirm("Hapus update ini? Pembeli tidak bisa mengunduhnya lagi.")){try{await call("/api/induk/upd/delete","POST",{id:u.id});loadUpd()}catch(e){alert(e.message)}}}));$("ulist").appendChild(d)})}
+function b64(buf){let s="";const a=new Uint8Array(buf);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)}
+$("uup").onclick=async()=>{const f=$("ufile").files[0],link=$("ulink").value.trim();const b=$("uup");
+  if(!f&&!link){$("umsg").className="msg err";$("umsg").textContent="Pilih file atau isi link.";return}
+  b.disabled=true;$("umsg").textContent="";
+  try{
+    const s=await call("/api/induk/upd/start","POST",{name:f?f.name:"",size:f?f.size:0,link:f?"":link,version:$("uver").value,notes:$("unotes").value});
+    if(f){const buf=await f.arrayBuffer();
+      for(let i=0;i<s.n;i++){$("uprog").textContent="Mengunggah "+(i+1)+"/"+s.n+"…";
+        await call("/api/induk/upd/chunk","POST",{id:s.id,i,data:b64(buf.slice(i*s.chunk,(i+1)*s.chunk))})}
+      await call("/api/induk/upd/finish","POST",{id:s.id})}
+    $("uprog").textContent="";$("umsg").className="msg ok";$("umsg").textContent="Update tersimpan.";
+    $("ufile").value="";$("ulink").value="";$("uver").value="";$("unotes").value="";loadUpd()
+  }catch(e){$("uprog").textContent="";$("umsg").className="msg err";$("umsg").textContent=e.message}b.disabled=false};
+function show(){$("login").classList.add("hidden");$("app").classList.remove("hidden");load();loadMaint();loadUpd()}
 $("go").onclick=async()=>{try{await call("/api/induk/login","POST",{password:$("pw").value});show()}catch(e){$("lmsg").className="msg err";$("lmsg").textContent=e.message}};
 $("pw").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
 $("mk").onclick=async()=>{try{const k=await call("/api/induk/keys","POST",{label:$("label").value});$("label").value="";$("newbox").classList.remove("hidden");$("newkey").textContent=k.key;$("cpnew").onclick=e=>copy(k.key,e.target);$("mmsg").textContent="";load()}catch(e){$("mmsg").className="msg err";$("mmsg").textContent=e.message}};

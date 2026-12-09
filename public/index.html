@@ -35,7 +35,9 @@
     <button class="nav" data-page="staff"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></svg><span>Staff &amp; Role</span><i class="dot hidden" data-dot="staff"></i></button>
     <button class="nav" data-page="efek"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6L21 10l-5 4.5L17.5 21 12 17.5 6.5 21 8 14.5 3 10l6.5-1z"/></svg><span>Efek Donasi</span><i class="dot hidden" data-dot="efek"></i></button>
     <button class="nav" data-page="vip"><svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg><span>VIP &amp; Title</span><i class="dot hidden" data-dot="vip"></i></button>
+    <button class="nav" data-page="musik"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Musik</span><i class="dot hidden" data-dot="musik"></i></button>
     <button class="nav" data-page="tampilan"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Tampilan</span><i class="dot hidden" data-dot="tampilan"></i></button>
+    <button class="nav" data-page="update"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"/></svg><span>Update</span><i class="dot hidden" id="updDot"></i></button>
     <div class="navlabel">SERVER</div>
     <button class="nav" data-page="server"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 4v4h-4"/></svg><span>Restart Server</span></button>
     <div class="sidefoot">
@@ -45,6 +47,7 @@
   </aside>
 
   <main class="main">
+    <div id="maintBar" class="maint hidden"></div>
     <header class="topbar">
       <div>
         <div class="crumb">Panel › <b id="crumb">Beranda</b></div>
@@ -64,7 +67,7 @@
         <div class="steps">
           <div class="step" id="s1"><span class="n">1</span><div><b>Hubungkan game</b><span>Isi Universe ID dan API key Open Cloud.</span></div><button class="btn" data-go="game">Buka</button></div>
           <div class="step" id="s2"><span class="n">2</span><div><b>Atur pengaturan</b><span>Pengumuman, link Donate Cash, dan staff.</span></div><button class="btn" data-go="pengumuman">Buka</button></div>
-          <div class="step" id="s3"><span class="n">3</span><div><b>Kirim ke game</b><span>Tekan “Kirim ke game”. Game menerapkan dalam ±2 menit.</span></div></div>
+          <div class="step" id="s3"><span class="n">3</span><div><b>Kirim ke game</b><span>Tekan “Kirim ke game”. Game menerapkan dalam ±1 menit.</span></div></div>
         </div>
       </div>
       <div class="card">
@@ -160,6 +163,36 @@
       </div>
     </section>
 
+    <!-- MUSIK -->
+    <section class="page hidden" data-section="musik">
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><div><h2>Daftar musik tambahan</h2><p>Lagu di sini ditambahkan ke daftar musik bawaan kit (maks 300). Pakai ID audio yang sah.</p></div></div>
+        <div id="trackList" class="tlist"></div>
+        <button class="btn" id="trackAdd" style="margin-top:12px">+ Tambah lagu</button>
+        <div class="hint">Pemain yang sudah di dalam game melihat lagu baru setelah masuk ulang.</div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></div><div><h2>Unggah audio milikmu</h2><p>Audio dikirim ke Roblox lewat Open Cloud, menunggu moderasi, lalu ID-nya masuk daftar.</p></div></div>
+        <div class="grid2">
+          <div><label class="l">File audio (.mp3 .ogg .wav .flac, maks 12 MB)</label><input id="aFile" type="file" accept=".mp3,.ogg,.wav,.flac"></div>
+          <div><label class="l">Judul lagu</label><input id="aTitle" maxlength="50" placeholder="Nama yang tampil di game"></div>
+          <div><label class="l">Pemilik di Roblox</label><select id="aType"><option value="user">User ID</option><option value="group">Group ID</option></select></div>
+          <div><label class="l">ID pemilik</label><input id="aCid" inputmode="numeric" placeholder="User ID / Group ID pemilik game"></div>
+        </div>
+        <label class="l" style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input id="aRights" type="checkbox" style="width:auto;margin-top:3px"><span>Saya pemilik audio ini atau punya lisensi untuk memakainya di game. Roblox tetap memoderasi dan bisa menolaknya.</span></label>
+        <div style="margin-top:14px"><button id="aGo" class="btn gold">Unggah ke Roblox</button> <span id="aProg" class="hint"></span></div>
+        <details>
+          <summary>Syarat dan biaya</summary>
+          <div class="dbody"><ol>
+            <li>API key harus punya izin <code>assets</code> → Read dan Write.</li>
+            <li>Roblox membatasi unggahan audio per bulan (10 jika belum verifikasi ID, 100 jika sudah) dan maksimal 7 menit per lagu.</li>
+            <li>Audio privat hanya bisa diputar di game milik pembuatnya. Pakai User/Group ID yang sama dengan pemilik game ini.</li>
+            <li>Kalau moderasi menolak, audio tidak bisa dipakai dan panel tidak mengakalinya.</li>
+          </ol></div>
+        </details>
+      </div>
+    </section>
+
     <!-- TAMPILAN -->
     <section class="page hidden" data-section="tampilan">
       <div class="card">
@@ -173,6 +206,14 @@
           <div><label class="l">Background LiveScreen</label><input id="bgLive" inputmode="numeric" placeholder="ID gambar"></div>
           <div><label class="l">Background ScreenDonor</label><input id="bgDonor" inputmode="numeric" placeholder="ID gambar"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- UPDATE -->
+    <section class="page hidden" data-section="update">
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"/></svg></div><div><h2>Update system</h2><p>File pembaruan dari penjual. Pasang di Roblox Studio sesuai catatan versi.</p></div></div>
+        <div id="updList"></div>
       </div>
     </section>
 
@@ -210,8 +251,63 @@ const PAGES={
   efek:["Efek Donasi","Efek donasi","Rentang Robux untuk tiap efek."],
   vip:["VIP & Title","VIP, Title Shop & Free Title","Gamepass dan daftar title."],
   tampilan:["Tampilan","Credit & background","Credit map dan gambar layar."],
-  server:["Restart Server","Restart server","Restart semua server game."]
+  server:["Restart Server","Restart server","Restart semua server game."],
+  update:["Update","Update system","File pembaruan dari penjual."],
+  musik:["Musik","Musik","Daftar lagu dan unggah audio milikmu."]
 };
+const PLAYLISTS=["ORIGINAL TRACK","DJ","BKB","FUNKOT","Dubstep","Indobounce","Hardstyle","TIMOR","EDM","BREAKBEAT"];
+function trackRow(t){
+  const r=document.createElement("div");r.className="trow trk";
+  const id=document.createElement("input");id.placeholder="ID audio";id.inputMode="numeric";id.value=t.id||"";id.dataset.f="id";
+  const n=document.createElement("input");n.placeholder="Judul";n.maxLength=60;n.value=t.name||"";n.dataset.f="name";
+  const p=document.createElement("select");p.dataset.f="playlist";PLAYLISTS.forEach(x=>{const o=document.createElement("option");o.textContent=x;p.appendChild(o)});p.value=PLAYLISTS.includes(t.playlist)?t.playlist:PLAYLISTS[0];
+  const x=document.createElement("button");x.className="btn x";x.type="button";x.textContent="✕";x.onclick=()=>{r.remove();trackEmpty();refresh()};
+  r.append(id,n,p,x);return r}
+function trackEmpty(){const l=$("trackList");let e=l.querySelector(".empty");
+  if(!l.querySelector(".trk")){if(!e){e=document.createElement("div");e.className="empty";e.textContent="Belum ada lagu tambahan.";l.appendChild(e)}}else if(e)e.remove()}
+function fillTracks(arr){$("trackList").innerHTML="";arr.forEach(t=>$("trackList").appendChild(trackRow(t)));trackEmpty()}
+function readTracks(){return [...document.querySelectorAll("#trackList .trk")].map(r=>({id:num(r.querySelector('[data-f=id]').value),name:r.querySelector('[data-f=name]').value.trim(),playlist:r.querySelector('[data-f=playlist]').value})).filter(t=>t.id&&t.name)}
+function addTrack(t){if($("trackList").querySelectorAll(".trk").length>=300)return toast("Maksimal 300 lagu.",1);const e=$("trackList").querySelector(".empty");if(e)e.remove();$("trackList").appendChild(trackRow(t||{}));refresh()}
+$("trackAdd").onclick=()=>addTrack();
+function b64(buf){let s="";const a=new Uint8Array(buf);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)}
+$("aCid").value=localStorage.getItem("kaiiCreator")||"";
+$("aGo").onclick=async()=>{const f=$("aFile").files[0],b=$("aGo");
+  if(!f)return toast("Pilih file audio dulu.",1);
+  if(!$("aRights").checked)return toast("Centang pernyataan kepemilikan audio dulu.",1);
+  if(!confirm("Unggah \""+f.name+"\" ke akun Roblox ("+($("aType").value==="group"?"Group":"User")+" "+$("aCid").value+")? Unggahan memakai kuota bulanan Roblox.")||false)return;
+  b.disabled=true;const prog=t=>$("aProg").textContent=t;
+  try{
+    localStorage.setItem("kaiiCreator",$("aCid").value.trim());
+    const title=$("aTitle").value.trim()||f.name.replace(/\.[^.]+$/,"");
+    const s=await call("/api/anak/audio/start","POST",{name:f.name,size:f.size,title,creatorType:$("aType").value,creatorId:$("aCid").value,rights:true});
+    const buf=await f.arrayBuffer();
+    for(let i=0;i<s.n;i++){prog("Mengirim "+(i+1)+"/"+s.n+"…");await call("/api/anak/audio/chunk","POST",{id:s.id,i,data:b64(buf.slice(i*s.chunk,(i+1)*s.chunk))})}
+    prog("Mengunggah ke Roblox…");
+    const o=await call("/api/anak/audio/send","POST",{id:s.id});
+    let r=null;
+    for(let k=0;k<40;k++){prog("Menunggu moderasi Roblox… ("+(k+1)+")");await new Promise(z=>setTimeout(z,3000));r=await call("/api/anak/audio/status/"+encodeURIComponent(o.operationId));if(r.done)break}
+    if(!r||!r.done){prog("");return toast("Masih diproses Roblox. Cek lagi nanti di Creator Dashboard.",1)}
+    if(r.error){prog("");return toast(r.error,1)}
+    addTrack({id:r.assetId,name:title,playlist:PLAYLISTS[0]});$("aFile").value="";$("aTitle").value="";
+    prog("");toast("Audio disetujui (ID "+r.assetId+"). Sudah masuk daftar — tekan Simpan lalu Kirim ke game.")
+  }catch(e){prog("");toast(e.message,1)}b.disabled=false};
+const fmtSize=n=>n?(n>=1048576?(n/1048576).toFixed(2)+" MB":Math.ceil(n/1024)+" KB"):"";
+async function loadUpd(){
+  let l=[];try{l=await call("/api/anak/upd")}catch{}
+  const box=$("updList");box.innerHTML=l.length?"":'<div class="empty">Belum ada update dari penjual.</div>';
+  const seen=Number(localStorage.getItem("kaiiUpdSeen")||0),newest=l.reduce((m,u)=>Math.max(m,u.created),0);
+  $("updDot").classList.toggle("hidden",!(newest>seen));
+  l.forEach(u=>{const d=document.createElement("div");d.className="step";
+    const n=document.createElement("span");n.className="n";n.textContent="↓";
+    const w=document.createElement("div");const b=document.createElement("b");b.textContent=u.name+" • "+u.version;
+    const s=document.createElement("span");s.textContent=[fmtSize(u.size),new Date(u.created).toLocaleDateString("id-ID"),u.notes].filter(Boolean).join(" • ");
+    w.append(b,s);d.append(n,w);
+    const a=document.createElement("button");a.className="btn gold";a.textContent="Unduh";
+    a.onclick=async()=>{if(u.link){window.open(u.link,"_blank","noopener");return}
+      a.disabled=true;try{const r=await fetch("/api/anak/upd/get/"+u.id);if(!r.ok)throw new Error((await r.json()).error||"Gagal");
+        const bl=await r.blob(),url=URL.createObjectURL(bl),k=document.createElement("a");k.href=url;k.download=u.name;k.click();setTimeout(()=>URL.revokeObjectURL(url),4000)}catch(e){toast(e.message,1)}a.disabled=false};
+    d.append(a);box.appendChild(d)});
+  window._updNewest=newest}
 const FX_LABEL={Effect1:"Efek 1",Effect2:"Efek 2",Effect3:"Efek 3",Nuke:"Nuke",Smite:"Smite",BlackHole:"Black Hole"};
 const num=v=>{const n=Math.floor(Number(v));return Number.isFinite(n)&&n>0?n:0};
 function titleRow(list,t,withPrice,onDel){
@@ -263,6 +359,7 @@ function go(page){
   document.querySelectorAll("[data-section]").forEach(s=>s.classList.toggle("hidden",s.dataset.section!==page));
   document.querySelectorAll(".nav[data-page]").forEach(n=>n.classList.toggle("on",n.dataset.page===page));
   const [c,t,s]=PAGES[page];$("crumb").textContent=c;$("ptitle").textContent=t;$("psub").textContent=s;
+  if(page==="update"&&window._updNewest){localStorage.setItem("kaiiUpdSeen",window._updNewest);$("updDot").classList.add("hidden")}
   if(location.hash!=="#"+page)history.replaceState(null,"","#"+page);
   window.scrollTo(0,0)}
 document.querySelectorAll(".nav[data-page]").forEach(n=>n.onclick=()=>go(n.dataset.page));
@@ -274,8 +371,10 @@ function read(){
   return{announcement:{enabled:$("annOn").checked,text:$("annTxt").value},staff,donateCash:{saweria:$("saw").value.trim(),sociabuzz:$("soc").value.trim()},game:{welcome:$("welcome").value},
   effects:readEfek(),passes:{vip:num($("pVip").value),vvip:num($("pVvip").value)},
   titles:{shop:readTitles($("shopList"),true),free:readTitles($("freeList"),false)},
-  credits:{text:$("credit").value},screens:{liveScreen:num($("bgLive").value),screenDonor:num($("bgDonor").value)}}}
+  credits:{text:$("credit").value},screens:{liveScreen:num($("bgLive").value),screenDonor:num($("bgDonor").value)},
+  music:{tracks:readTracks()}}}
 function fillConfig(c){
+  fillTracks((c.music&&c.music.tracks)||[]);
   buildEfek(c);$("pVip").value=c.passes.vip||"";$("pVvip").value=c.passes.vvip||"";
   fillTitles($("shopList"),c.titles.shop,true);fillTitles($("freeList"),c.titles.free,false);
   $("credit").value=c.credits.text;$("bgLive").value=c.screens.liveScreen||"";$("bgDonor").value=c.screens.screenDonor||"";
@@ -301,6 +400,7 @@ function refresh(){
   let base={};try{base=JSON.parse(savedStr)}catch{}
   const ch=k=>JSON.stringify(cur[k])!==JSON.stringify(base[k]);
   const dots={pengumuman:JSON.stringify([cur.announcement,cur.game])!==JSON.stringify([base.announcement,base.game]),donate:ch("donateCash"),staff:ch("staff"),efek:ch("effects"),vip:JSON.stringify([cur.passes,cur.titles])!==JSON.stringify([base.passes,base.titles]),tampilan:JSON.stringify([cur.credits,cur.screens])!==JSON.stringify([base.credits,base.screens])};
+  dots.musik=ch("music");
   $("crCnt").textContent=$("credit").value.length+"/160";
   Object.entries(dots).forEach(([k,v])=>document.querySelector('[data-dot="'+k+'"]').classList.toggle("hidden",!v))}
 document.addEventListener("input",e=>{if(e.target.closest("#app"))refresh()});
@@ -323,7 +423,7 @@ $("conn").onclick=async()=>{const b=$("conn");b.disabled=true;try{me={...me,...a
 $("pub").onclick=async()=>{const b=$("pub");b.disabled=true;
   try{
     if(JSON.stringify(read())!==savedStr)await saveConfig();
-    const r=await call("/api/anak/publish","POST",{});me.lastPublish=r.at;paintMe();toast("Terkirim! Game menerapkan dalam ±2 menit.")
+    const r=await call("/api/anak/publish","POST",{});me.lastPublish=r.at;paintMe();toast("Terkirim! Game menerapkan dalam ±1 menit.")
   }catch(e){toast(e.message,1)}b.disabled=false};
 $("logout").onclick=async()=>{try{await call("/api/logout","POST")}catch{}location.href="/"};
 window.addEventListener("beforeunload",e=>{if(me&&JSON.stringify(read())!==savedStr){e.preventDefault();e.returnValue=""}});
@@ -331,7 +431,9 @@ window.addEventListener("beforeunload",e=>{if(me&&JSON.stringify(read())!==saved
 async function enter(){
   me=await call("/api/anak/me");ROLES=me.roles;
   $("login").classList.add("hidden");$("app").classList.remove("hidden");
-  buildRoles();fillConfig(me.config);paintMe();go((location.hash||"#beranda").slice(1))}
+  buildRoles();fillConfig(me.config);paintMe();
+  const mb=$("maintBar");mb.classList.toggle("hidden",!me.maintenance);if(me.maintenance)mb.textContent="🛠 Maintenance: "+me.maintenance.message+" — kamu bisa melihat panel, tapi belum bisa menyimpan atau mengirim.";
+  loadUpd();go((location.hash||"#beranda").slice(1))}
 $("go").onclick=async()=>{try{await call("/api/anak/login","POST",{key:$("key").value});await enter()}catch(e){$("lmsg").textContent=e.message}};
 $("key").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
 call("/api/anak/me").then(()=>enter()).catch(()=>{});

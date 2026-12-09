@@ -22,5 +22,5 @@
 5. **Redeploy** (Deployments → ⋯ → Redeploy). Buka `https://nama-project.vercel.app/induk`.
 
 ## Game
-Script `ServerScriptService.Kaii_Server.KaiiWebConfig` membaca DataStore `KaiiWebConfig` key `config` tiap 2 menit.
+Script `ServerScriptService.Kaii_Server.KaiiWebConfig` membaca DataStore `KaiiWebConfig` key `config` tiap 1 menit.
 Pembeli membuat API key Open Cloud dengan izin DataStore → Entry Write untuk game-nya sendiri.
