@@ -241,6 +241,7 @@
         <label class="anorm"><input id="lvOn" type="checkbox"> Pakai pengaturan ini</label>
         <div class="grid3">
           <div><label class="l">Menit per level</label><input id="lvMin" inputmode="decimal"></div>
+          <div><label class="l">Syarat VIP gratis</label><select id="fvTgt"><option value="Level">Level saja (semua pemain)</option><option value="Community">Member komunitas</option></select></div>
           <div><label class="l">Level minimal VIP gratis</label><input id="fvLvl" inputmode="numeric"></div>
           <div><label class="l">Rank minimal grup</label><input id="fvRank" inputmode="numeric"></div>
           <div><label class="l">Target donasi Sultan (R$)</label><input id="sultan" inputmode="numeric"></div>
@@ -546,11 +547,11 @@ function fillShop(s){s=s||{};$("sGv").value=s.giftVip||"";$("sGvv").value=s.gift
   FRAMES.forEach(([id])=>{const f=(s.frames&&s.frames[id])||{};document.querySelector('[data-fid="'+id+'"][data-k=passId]').value=f.passId||"";document.querySelector('[data-fid="'+id+'"][data-k=price]').value=f.price||""})}
 function readKit(){const g=s=>$(s).value;const sp=[...document.querySelectorAll("[data-spr]")].map(i=>Number(i.value)||0),sw=[...document.querySelectorAll("[data-spw]")].map(i=>Number(i.value)||0);
   return{absen:{on:$("abOn").checked,days:Number(g("abDays")),playMinutes:Number(g("abMin")),requireGroup:$("abGrp").checked,type:g("abType"),robux:Number(g("abRobux")),assetId:num(g("abAsset")),name:g("abName"),stock:Number(g("abStock"))},
-  level:{on:$("lvOn").checked,minutesPerLevel:Number(g("lvMin")),freeVip:$("fvOn").checked,freeVipRank:Number(g("fvRank")),freeVipLevel:Number(g("fvLvl")),sultanTarget:Number(g("sultan"))},
+  level:{on:$("lvOn").checked,minutesPerLevel:Number(g("lvMin")),freeVip:$("fvOn").checked,freeVipTarget:$("fvTgt").value,freeVipRank:Number(g("fvRank")),freeVipLevel:Number(g("fvLvl")),sultanTarget:Number(g("sultan"))},
   spin:{on:$("spOn").checked,startingSpins:Number(g("spStart")),dupVip:Number(g("spDv")),dupVvip:Number(g("spDvv")),rewards:sp,weights:sw}}}
 function fillKit(k){const a=k.absen,l=k.level,s=k.spin,v=(i,x)=>$(i).value=x;
   $("abOn").checked=a.on;v("abDays",a.days);v("abMin",a.playMinutes);$("abGrp").checked=a.requireGroup;v("abType",a.type);v("abRobux",a.robux);v("abAsset",a.assetId||"");v("abName",a.name);v("abStock",a.stock);
-  $("lvOn").checked=l.on;v("lvMin",l.minutesPerLevel);$("fvOn").checked=l.freeVip;v("fvRank",l.freeVipRank);v("fvLvl",l.freeVipLevel);v("sultan",l.sultanTarget);
+  $("lvOn").checked=l.on;v("lvMin",l.minutesPerLevel);$("fvOn").checked=l.freeVip;v("fvTgt",l.freeVipTarget);v("fvRank",l.freeVipRank);v("fvLvl",l.freeVipLevel);v("sultan",l.sultanTarget);
   $("spOn").checked=s.on;v("spStart",s.startingSpins);v("spDv",s.dupVip);v("spDvv",s.dupVvip);
   document.querySelectorAll("[data-spr]").forEach(i=>i.value=s.rewards[i.dataset.spr]);document.querySelectorAll("[data-spw]").forEach(i=>i.value=s.weights[i.dataset.spw])}
 function read(){  const staff={};document.querySelectorAll("[data-role]").forEach(t=>staff[t.dataset.role]=t.value.split(/\s*\n\s*/).filter(Boolean));
