@@ -144,3 +144,4 @@ input[type=range]{accent-color:var(--gold);height:28px;border:0;background:trans
   .topbar h1{font-size:23px}
   .savebar{left:0;bottom:66px}
 }
+.trow.fr{grid-template-columns:110px 1fr 110px}@media(max-width:600px){.trow.fr{grid-template-columns:1fr 1fr}.trow.fr b{grid-column:1/-1}}

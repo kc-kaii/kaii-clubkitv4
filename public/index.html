@@ -35,8 +35,10 @@
     <button class="nav" data-page="staff"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></svg><span>Staff &amp; Role</span><i class="dot hidden" data-dot="staff"></i></button>
     <button class="nav" data-page="efek"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6L21 10l-5 4.5L17.5 21 12 17.5 6.5 21 8 14.5 3 10l6.5-1z"/></svg><span>Efek Donasi</span><i class="dot hidden" data-dot="efek"></i></button>
     <button class="nav" data-page="vip"><svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg><span>VIP &amp; Title</span><i class="dot hidden" data-dot="vip"></i></button>
+    <button class="nav" data-page="sistem"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Sistem Game</span><i class="dot hidden" data-dot="sistem"></i></button>
     <button class="nav" data-page="musik"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Musik</span><i class="dot hidden" data-dot="musik"></i></button>
     <button class="nav" data-page="tampilan"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Tampilan</span><i class="dot hidden" data-dot="tampilan"></i></button>
+    <button class="nav" data-page="data"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>Data Game</span></button>
     <button class="nav" data-page="update"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"/></svg><span>Update</span><i class="dot hidden" id="updDot"></i></button>
     <div class="navlabel">SERVER</div>
     <button class="nav" data-page="server"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 4v4h-4"/></svg><span>Restart Server</span></button>
@@ -152,6 +154,21 @@
         </div>
       </div>
       <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7"/></svg></div><div><h2>Gift VIP &amp; VVIP</h2><p>ID Developer Product untuk mengirim gift VIP/VVIP ke pemain lain. Kosong/0 = tidak diubah.</p></div></div>
+        <div class="grid2">
+          <div><label class="l">ID produk Gift VIP</label><input id="sGv" inputmode="numeric" placeholder="Developer Product ID"></div>
+          <div><label class="l">ID produk Gift VVIP</label><input id="sGvv" inputmode="numeric" placeholder="Developer Product ID"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg></div><div><h2>Frame berbayar &amp; Gift Frame</h2><p>ID Game Pass tiap frame berbayar, harga (label di game), dan produk Gift Frame. Kosong/0 = tidak diubah.</p></div></div>
+        <div id="frameRows" class="tlist"></div>
+        <div class="grid2" style="margin-top:12px">
+          <div><label class="l">ID produk Gift Frame</label><input id="sFg" inputmode="numeric" placeholder="Developer Product ID"></div>
+          <div><label class="l">Harga Gift Frame (label)</label><input id="sFgP" inputmode="numeric" placeholder="contoh 25"></div>
+        </div>
+      </div>
+      <div class="card">
         <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg></div><div><h2>Title Shop</h2><p>Title yang dijual (harga dalam Robux, maks 40).</p></div></div>
         <div id="shopList" class="tlist"></div>
         <button class="btn" id="shopAdd" style="margin-top:12px">+ Tambah title</button>
@@ -180,13 +197,15 @@
           <div><label class="l">Judul lagu</label><input id="aTitle" maxlength="50" placeholder="Nama yang tampil di game"></div>
           <div><label class="l">Pemilik di Roblox</label><select id="aType"><option value="user">User ID</option><option value="group">Group ID</option></select></div>
           <div><label class="l">ID pemilik</label><input id="aCid" inputmode="numeric" placeholder="User ID / Group ID pemilik game"></div>
-          <div><label class="l">Playlist di game</label><select id="aPlaylist"></select></div>
         </div>
         <audio id="aPrev" class="aprev hidden" controls preload="metadata"></audio>
         <div id="aInfo" class="hint"></div>
         <label class="l">Penguat volume <b id="aGainV" class="gold">0 dB</b></label>
         <input id="aGain" type="range" min="-12" max="12" step="0.5" value="0" style="padding:0">
         <div class="hint">Geser untuk mengeraskan/memelankan; pratinjau di atas ikut berubah. Nilai ≠ 0 dB diterapkan ke file saat unggah (jadi WAV 16-bit).</div>
+        <label class="l">Speed putar di game <b id="aSpeedV" class="gold">1.00x</b></label>
+        <input id="aSpeed" type="range" min="0.25" max="2" step="0.05" value="1" style="padding:0">
+        <div class="hint">Geser untuk mengatur kecepatan putar lagu di game (1.00x = normal); pratinjau ikut berubah. Ini hanya pengaturan putar, file audio yang diunggah tidak diubah.</div>
         <label class="anorm"><input id="aNorm" type="checkbox"><span>Normalisasi volume sebelum unggah (puncak diatur ke −1 dB, hanya mengubah keras-pelan). File dikonversi ke WAV 16-bit.</span></label>
         <label class="l" style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input id="aRights" type="checkbox" style="width:auto;margin-top:3px"><span>Saya pemilik audio ini atau punya lisensi untuk memakainya di game. Roblox tetap memoderasi dan bisa menolaknya.</span></label>
         <div style="margin-top:14px"><button id="aGo" class="btn gold">Unggah ke Roblox</button> <span id="aProg" class="hint"></span></div>
@@ -202,6 +221,46 @@
       </div>
     </section>
 
+    <!-- SISTEM GAME -->
+    <section class="page hidden" data-section="sistem">
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><div><h2>Absen harian</h2><p>Siklus absen, syarat bermain, dan hadiah hari terakhir.</p></div></div>
+        <label class="anorm"><input id="abOn" type="checkbox"> Pakai pengaturan ini (kalau mati, game memakai nilai bawaan)</label>
+        <div class="grid3">
+          <div><label class="l">Jumlah hari</label><input id="abDays" inputmode="numeric"></div>
+          <div><label class="l">Menit main per hari</label><input id="abMin" inputmode="numeric"></div>
+          <div><label class="l">Hadiah</label><select id="abType"><option>Robux</option><option>UGC</option></select></div>
+          <div><label class="l">Hadiah Robux</label><input id="abRobux" inputmode="numeric"></div>
+          <div><label class="l">ID item UGC</label><input id="abAsset" inputmode="numeric"></div>
+          <div><label class="l">Nama item / Stok</label><div style="display:flex;gap:8px"><input id="abName" placeholder="Nama"><input id="abStock" inputmode="numeric" placeholder="Stok" style="max-width:90px"></div></div>
+        </div>
+        <label class="anorm"><input id="abGrp" type="checkbox"> Hanya member grup yang bisa absen</label>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><h2>Level, VIP gratis &amp; Sultan</h2><p>Kecepatan naik level, syarat VIP gratis untuk member komunitas, dan target donasi Sultan.</p></div></div>
+        <label class="anorm"><input id="lvOn" type="checkbox"> Pakai pengaturan ini</label>
+        <div class="grid3">
+          <div><label class="l">Menit per level</label><input id="lvMin" inputmode="decimal"></div>
+          <div><label class="l">Level minimal VIP gratis</label><input id="fvLvl" inputmode="numeric"></div>
+          <div><label class="l">Rank minimal grup</label><input id="fvRank" inputmode="numeric"></div>
+          <div><label class="l">Target donasi Sultan (R$)</label><input id="sultan" inputmode="numeric"></div>
+        </div>
+        <label class="anorm"><input id="fvOn" type="checkbox"> VIP gratis aktif</label>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg></div><div><h2>Daily Spin</h2><p>Hadiah spin harian, spin awal, ganti rugi VIP ganda, dan peluang tiap kotak roda (bobot, makin besar makin sering).</p></div></div>
+        <label class="anorm"><input id="spOn" type="checkbox"> Pakai pengaturan ini</label>
+        <div class="grid3">
+          <div><label class="l">Spin untuk pemain baru</label><input id="spStart" inputmode="numeric"></div>
+          <div><label class="l">Ganti rugi menang VIP lagi</label><input id="spDv" inputmode="numeric"></div>
+          <div><label class="l">Ganti rugi menang VVIP lagi</label><input id="spDvv" inputmode="numeric"></div>
+        </div>
+        <label class="l" style="margin-top:12px">Spin hadiah hari ke-1 sampai ke-7</label>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px"><input data-spr="0" inputmode="numeric" placeholder="Hari 1"><input data-spr="1" inputmode="numeric" placeholder="Hari 2"><input data-spr="2" inputmode="numeric" placeholder="Hari 3"><input data-spr="3" inputmode="numeric" placeholder="Hari 4"><input data-spr="4" inputmode="numeric" placeholder="Hari 5"><input data-spr="5" inputmode="numeric" placeholder="Hari 6"><input data-spr="6" inputmode="numeric" placeholder="Hari 7"></div>
+        <label class="l" style="margin-top:12px">Bobot tiap kotak roda (12 kotak)</label>
+        <div class="grid3"><div><label class="l">Robux 100 #1</label><input data-spw="0" inputmode="decimal"></div><div><label class="l">+1 Spin #2</label><input data-spw="1" inputmode="decimal"></div><div><label class="l">Robux 10 #3</label><input data-spw="2" inputmode="decimal"></div><div><label class="l">Zonk #4</label><input data-spw="3" inputmode="decimal"></div><div><label class="l">Robux 50 #5</label><input data-spw="4" inputmode="decimal"></div><div><label class="l">VVIP #6</label><input data-spw="5" inputmode="decimal"></div><div><label class="l">Robux 20 #7</label><input data-spw="6" inputmode="decimal"></div><div><label class="l">Zonk #8</label><input data-spw="7" inputmode="decimal"></div><div><label class="l">VIP #9</label><input data-spw="8" inputmode="decimal"></div><div><label class="l">Zonk #10</label><input data-spw="9" inputmode="decimal"></div><div><label class="l">Robux 5 #11</label><input data-spw="10" inputmode="decimal"></div><div><label class="l">Zonk #12</label><input data-spw="11" inputmode="decimal"></div></div>
+      </div>
+    </section>
     <!-- TAMPILAN -->
     <section class="page hidden" data-section="tampilan">
       <div class="card">
@@ -218,6 +277,38 @@
       </div>
     </section>
 
+    <!-- DATA GAME -->
+    <section class="page hidden" data-section="data">
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg></div><div><h2>Backup &amp; restore papan skor</h2><p>Simpan salinan papan (maks. 3000 entri) lalu kembalikan kapan saja. Restore menimpa nilai pemain yang ada di backup; entri baru yang tidak ada di backup tidak dihapus.</p></div></div>
+        <div class="grid2">
+          <div><label class="l">Papan</label><select id="dbBoard"><option value="like">Like</option><option value="level">Level</option><option value="donate">Donasi</option><option value="cash">Donate Cash</option><option value="time">Waktu main</option></select></div>
+          <div style="display:flex;gap:8px;align-items:end"><button class="btn" id="dbTop">Lihat 20 teratas</button><button class="btn gold" id="dbBackup">Backup sekarang</button></div>
+        </div>
+        <div id="dbTopList" class="hint" style="margin-top:10px"></div>
+        <label class="l" style="margin-top:14px">Daftar backup</label>
+        <div id="dbList" class="tlist"></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></div><div><h2>Reset papan skor</h2><p>Menghapus semua entri papan yang dipilih. Backup otomatis dibuat dulu. Server yang sedang jalan bisa menulis ulang nilai pemain yang online; restart server setelah reset.</p></div></div>
+        <div class="grid2">
+          <div><label class="l">Papan</label><select id="rsBoard"><option value="like">Like</option><option value="level">Level</option><option value="donate">Donasi</option><option value="cash">Donate Cash</option><option value="time">Waktu main</option></select></div>
+          <div><label class="l">Ketik <code>RESET</code> untuk konfirmasi</label><input id="rsText" autocomplete="off" placeholder="RESET"></div>
+        </div>
+        <label class="anorm"><input id="rsPlayer" type="checkbox"> Hapus juga data pemainnya (level / total donasi). Hanya untuk Level dan Donasi.</label>
+        <div style="margin-top:12px"><button class="btn gold" id="rsBoardGo">Reset papan</button> <span id="rsProg" class="hint"></span></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6M17 3l5 5M22 3l-5 5"/></svg></div><div><h2>Hapus data satu pemain</h2><p>Menghapus entri pemain di papan Like, Level, Donasi, dan Waktu main, serta data level dan total donasinya. Nilai sebelum dihapus ditampilkan sebagai catatan. Pemain harus offline.</p></div></div>
+        <div class="grid2">
+          <div><label class="l">User ID pemain</label><input id="dpUid" inputmode="numeric" placeholder="contoh 1309447947"></div>
+          <div><label class="l">Ketik <code>HAPUS</code> untuk konfirmasi</label><input id="dpText" autocomplete="off" placeholder="HAPUS"></div>
+        </div>
+        <div style="margin-top:12px"><button class="btn gold" id="dpGo">Hapus data pemain</button></div>
+        <div id="dpOut" class="hint" style="margin-top:10px"></div>
+        <details><summary>Izin API key</summary><div class="dbody">Tambahkan izin untuk game ini: Ordered Data Stores (read, write, delete) dan Data Stores (read, delete). Untuk reset dan hapus data, mintalah izin delete.</div></details>
+      </div>
+    </section>
     <!-- UPDATE -->
     <section class="page hidden" data-section="update">
       <div class="card">
@@ -262,6 +353,8 @@ const PAGES={
   tampilan:["Tampilan","Credit & background","Credit map dan gambar layar."],
   server:["Restart Server","Restart server","Restart semua server game."],
   update:["Update","Update system","File pembaruan dari penjual."],
+  sistem:["Sistem Game","Absen, Level, Daily Spin","Aturan absen harian, level, VIP gratis, Sultan, dan Daily Spin."],
+  data:["Data Game","Backup, reset, dan data pemain","Backup/restore papan skor, reset leaderboard, hapus data pemain."],
   musik:["Musik","Musik","Daftar lagu dan unggah audio milikmu."]
 };
 const PLAYLISTS=["ORIGINAL TRACK","DJ","BKB","FUNKOT","Dubstep","Indobounce","Hardstyle","TIMOR","EDM","BREAKBEAT"];
@@ -280,9 +373,7 @@ function readTracks(){return [...document.querySelectorAll("#trackList .trk")].m
 function addTrack(t){if($("trackList").querySelectorAll(".trk").length>=300)return toast("Maksimal 300 lagu.",1);const e=$("trackList").querySelector(".empty");if(e)e.remove();$("trackList").appendChild(trackRow(t||{}));refresh()}
 $("trackAdd").onclick=()=>addTrack();
 function b64(buf){let s="";const a=new Uint8Array(buf);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)}
-$("aCid").value=localStorage.getItem("kaiiCreator")||"";
-PLAYLISTS.forEach(x=>{const o=document.createElement("option");o.textContent=x;$("aPlaylist").appendChild(o)});
-/* pemutar uji + normalisasi volume (semua di browser, file belum dikirim ke mana pun) */
+$("aCid").value=localStorage.getItem("kaiiCreator")||"";/* pemutar uji + normalisasi volume (semua di browser, file belum dikirim ke mana pun) */
 let prevUrl=null;
 $("aFile").onchange=()=>{const f=$("aFile").files[0],p=$("aPrev");
   if(prevUrl){URL.revokeObjectURL(prevUrl);prevUrl=null}
@@ -297,6 +388,10 @@ function ensureGraph(){if(aCtx)return;const AC=window.AudioContext||window.webki
   aCtx=new AC();aGainNode=aCtx.createGain();aCtx.createMediaElementSource($("aPrev")).connect(aGainNode).connect(aCtx.destination);applyGain()}
 function applyGain(){$("aGainV").textContent=(gainDb()>0?"+":"")+gainDb()+" dB";if(aGainNode)aGainNode.gain.value=Math.pow(10,gainDb()/20)}
 $("aGain").oninput=applyGain;
+const speedVal=()=>Math.round(Math.min(2,Math.max(0.25,Number($("aSpeed").value)||1))*100)/100;
+function applySpeed(){$("aSpeedV").textContent=speedVal().toFixed(2)+"x";const p=$("aPrev");p.preservesPitch=false;p.playbackRate=speedVal()}
+$("aSpeed").oninput=applySpeed;
+$("aPrev").addEventListener("loadedmetadata",applySpeed);
 $("aPrev").addEventListener("play",()=>{ensureGraph();if(aCtx&&aCtx.state==="suspended")aCtx.resume()});
 async function normalizeFile(f,onInfo,extraDb,doNorm){
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error("Browser tidak mendukung normalisasi.");
@@ -337,7 +432,7 @@ $("aGo").onclick=async()=>{let f=$("aFile").files[0];const b=$("aGo");
     for(let k=0;k<40;k++){prog("Menunggu moderasi Roblox… ("+(k+1)+")");await new Promise(z=>setTimeout(z,3000));r=await call("/api/anak/audio/status/"+encodeURIComponent(o.operationId));if(r.done)break}
     if(!r||!r.done){prog("");return toast("Masih diproses Roblox. Cek lagi nanti di Creator Dashboard.",1)}
     if(r.error){prog("");return toast(r.error,1)}
-    addTrack({id:r.assetId,name:title,playlist:$("aPlaylist").value,speed:1});$("aFile").value="";$("aTitle").value="";$("aFile").onchange();
+    addTrack({id:r.assetId,name:title,playlist:PLAYLISTS[0],speed:speedVal()});$("aFile").value="";$("aTitle").value="";$("aFile").onchange();
     prog("");toast("Audio disetujui (ID "+r.assetId+"). Sudah masuk daftar — tekan Simpan lalu Kirim ke game.")
   }catch(e){prog("");toast(e.message,1)}b.disabled=false};
 const fmtSize=n=>n?(n>=1048576?(n/1048576).toFixed(2)+" MB":Math.ceil(n/1024)+" KB"):"";
@@ -393,6 +488,34 @@ $("rsGo").onclick=async()=>{const b=$("rsGo");
   if($("rsConfirm").value.trim().toUpperCase()!=="RESTART")return toast("Ketik RESTART dulu.",1);
   if(!confirm("Semua server game akan di-restart dan pemain dipindahkan. Lanjutkan?"))return;
   b.disabled=true;try{await call("/api/anak/restart","POST",{confirm:$("rsConfirm").value});$("rsConfirm").value="";toast("Perintah restart terkirim. Server restart dalam ±30 detik.")}catch(e){toast(e.message,1)}b.disabled=false};
+const BNAME={like:"Like",level:"Level",donate:"Donasi",cash:"Donate Cash",time:"Waktu main"};
+async function loadBackups(){try{const l=await call("/api/anak/data/backups","POST",{});const box=$("dbList");box.innerHTML="";
+  if(!l.length){box.innerHTML='<div class="hint">Belum ada backup.</div>';return}
+  l.forEach(b=>{const r=document.createElement("div");r.className="trow";r.style.gridTemplateColumns="1fr auto";
+    r.innerHTML='<div><b>'+(BNAME[b.board]||b.board)+'</b> · '+b.count+' entri · '+new Date(b.at).toLocaleString("id-ID")+(b.partial?" · terpotong":"")+'</div>';
+    const bt=document.createElement("button");bt.className="btn";bt.textContent="Restore";bt.onclick=()=>restoreBackup(b,bt);r.appendChild(bt);box.appendChild(r)})}catch(e){toast(e.message,1)}}
+async function restoreBackup(b,bt){const t=prompt("Restore backup papan "+(BNAME[b.board]||b.board)+" ("+b.count+" entri)? Ketik RESTORE untuk lanjut.");
+  if(!t||t.trim().toUpperCase()!=="RESTORE")return;bt.disabled=true;
+  try{let off=0;for(;;){const r=await call("/api/anak/data/restore","POST",{id:b.id,confirm:"RESTORE",offset:off});bt.textContent=r.next+"/"+r.total;if(r.done)break;off=r.next}toast("Restore selesai.");bt.textContent="Restore"}catch(e){toast(e.message,1);bt.textContent="Restore"}bt.disabled=false}
+$("dbTop").onclick=async()=>{try{const l=await call("/api/anak/data/top","POST",{board:$("dbBoard").value});$("dbTopList").textContent=l.length?l.map((x,i)=>(i+1)+". "+x[0]+" = "+x[1]).join("   "):"Papan kosong."}catch(e){toast(e.message,1)}};
+$("dbBackup").onclick=async()=>{const b=$("dbBackup");b.disabled=true;try{const r=await call("/api/anak/data/backup","POST",{board:$("dbBoard").value});toast("Backup tersimpan ("+r.count+" entri"+(r.partial?", terpotong":"")+").");loadBackups()}catch(e){toast(e.message,1)}b.disabled=false};
+$("rsBoardGo").onclick=async()=>{const bd=$("rsBoard").value,b=$("rsBoardGo");
+  if($("rsText").value.trim().toUpperCase()!=="RESET")return toast("Ketik RESET dulu.",1);
+  if(!confirm("Semua entri papan "+BNAME[bd]+" akan dihapus. Backup dibuat otomatis. Lanjutkan?"))return;
+  b.disabled=true;const pg=$("rsProg");try{
+    pg.textContent="Membuat backup…";const bk=await call("/api/anak/data/backup","POST",{board:bd});
+    if(bk.partial)throw new Error("Data terlalu besar untuk di-backup penuh; reset dibatalkan.");
+    let n=0;for(;;){const r=await call("/api/anak/data/reset","POST",{board:bd,confirm:"RESET",backupId:bk.id,phase:"ods"});n+=r.deleted;pg.textContent="Menghapus papan… "+n;if(!r.more)break}
+    if($("rsPlayer").checked){let m=0;for(;;){const r=await call("/api/anak/data/reset","POST",{board:bd,confirm:"RESET",backupId:bk.id,phase:"ds",withPlayer:true});m+=r.deleted;pg.textContent="Menghapus data pemain… "+m;if(!r.more)break}}
+    pg.textContent="Selesai. Backup disimpan.";$("rsText").value="";toast("Papan "+BNAME[bd]+" direset. Restart server agar bersih.");loadBackups()
+  }catch(e){pg.textContent="";toast(e.message,1)}b.disabled=false};
+$("dpGo").onclick=async()=>{const u=$("dpUid").value.trim();
+  if(!/^\d{1,15}$/.test(u))return toast("User ID harus angka.",1);
+  if($("dpText").value.trim().toUpperCase()!=="HAPUS")return toast("Ketik HAPUS dulu.",1);
+  if(!confirm("Hapus data pemain "+u+"? Tidak bisa dibatalkan."))return;
+  const b=$("dpGo");b.disabled=true;try{const r=await call("/api/anak/data/player","POST",{userId:u,confirm:"HAPUS"});
+    $("dpOut").textContent="Dihapus dari: "+(r.removed.join(", ")||"tidak ada entri")+". Nilai sebelumnya: "+JSON.stringify(r.before);$("dpText").value="";toast("Data pemain dihapus.")}catch(e){toast(e.message,1)}b.disabled=false};
+document.querySelector('.nav[data-page="data"]').addEventListener("click",loadBackups);
 let me=null, savedStr="", ROLES=[];
 
 async function call(p,m="GET",b){
@@ -415,16 +538,30 @@ document.querySelectorAll(".nav[data-page]").forEach(n=>n.onclick=()=>go(n.datas
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 
 /* data form */
-function read(){
-  const staff={};document.querySelectorAll("[data-role]").forEach(t=>staff[t.dataset.role]=t.value.split(/\s*\n\s*/).filter(Boolean));
+const FRAMES=[["raja_emas","Raja Emas"],["kristal_es","Kristal Es"],["neon_pelangi","Neon Pelangi"],["api_naga","Api Naga"]];
+$("frameRows").innerHTML=FRAMES.map(([id,n])=>'<div class="trow fr"><b style="align-self:center">'+n+'</b><input data-fid="'+id+'" data-k="passId" inputmode="numeric" placeholder="ID Game Pass"><input data-fid="'+id+'" data-k="price" inputmode="numeric" placeholder="Harga (R$)"></div>').join("");
+function readShop(){const frames={};FRAMES.forEach(([id])=>{frames[id]={passId:num(document.querySelector('[data-fid="'+id+'"][data-k=passId]').value),price:num(document.querySelector('[data-fid="'+id+'"][data-k=price]').value)}});
+  return{giftVip:num($("sGv").value),giftVvip:num($("sGvv").value),frameGift:num($("sFg").value),frameGiftPrice:num($("sFgP").value),frames}}
+function fillShop(s){s=s||{};$("sGv").value=s.giftVip||"";$("sGvv").value=s.giftVvip||"";$("sFg").value=s.frameGift||"";$("sFgP").value=s.frameGiftPrice||"";
+  FRAMES.forEach(([id])=>{const f=(s.frames&&s.frames[id])||{};document.querySelector('[data-fid="'+id+'"][data-k=passId]').value=f.passId||"";document.querySelector('[data-fid="'+id+'"][data-k=price]').value=f.price||""})}
+function readKit(){const g=s=>$(s).value;const sp=[...document.querySelectorAll("[data-spr]")].map(i=>Number(i.value)||0),sw=[...document.querySelectorAll("[data-spw]")].map(i=>Number(i.value)||0);
+  return{absen:{on:$("abOn").checked,days:Number(g("abDays")),playMinutes:Number(g("abMin")),requireGroup:$("abGrp").checked,type:g("abType"),robux:Number(g("abRobux")),assetId:num(g("abAsset")),name:g("abName"),stock:Number(g("abStock"))},
+  level:{on:$("lvOn").checked,minutesPerLevel:Number(g("lvMin")),freeVip:$("fvOn").checked,freeVipRank:Number(g("fvRank")),freeVipLevel:Number(g("fvLvl")),sultanTarget:Number(g("sultan"))},
+  spin:{on:$("spOn").checked,startingSpins:Number(g("spStart")),dupVip:Number(g("spDv")),dupVvip:Number(g("spDvv")),rewards:sp,weights:sw}}}
+function fillKit(k){const a=k.absen,l=k.level,s=k.spin,v=(i,x)=>$(i).value=x;
+  $("abOn").checked=a.on;v("abDays",a.days);v("abMin",a.playMinutes);$("abGrp").checked=a.requireGroup;v("abType",a.type);v("abRobux",a.robux);v("abAsset",a.assetId||"");v("abName",a.name);v("abStock",a.stock);
+  $("lvOn").checked=l.on;v("lvMin",l.minutesPerLevel);$("fvOn").checked=l.freeVip;v("fvRank",l.freeVipRank);v("fvLvl",l.freeVipLevel);v("sultan",l.sultanTarget);
+  $("spOn").checked=s.on;v("spStart",s.startingSpins);v("spDv",s.dupVip);v("spDvv",s.dupVvip);
+  document.querySelectorAll("[data-spr]").forEach(i=>i.value=s.rewards[i.dataset.spr]);document.querySelectorAll("[data-spw]").forEach(i=>i.value=s.weights[i.dataset.spw])}
+function read(){  const staff={};document.querySelectorAll("[data-role]").forEach(t=>staff[t.dataset.role]=t.value.split(/\s*\n\s*/).filter(Boolean));
   return{announcement:{enabled:$("annOn").checked,text:$("annTxt").value},staff,donateCash:{saweria:$("saw").value.trim(),sociabuzz:$("soc").value.trim()},game:{welcome:$("welcome").value},
-  effects:readEfek(),passes:{vip:num($("pVip").value),vvip:num($("pVvip").value)},
+  effects:readEfek(),passes:{vip:num($("pVip").value),vvip:num($("pVvip").value)},shop:readShop(),kit:readKit(),
   titles:{shop:readTitles($("shopList"),true),free:readTitles($("freeList"),false)},
   credits:{text:$("credit").value},screens:{liveScreen:num($("bgLive").value),screenDonor:num($("bgDonor").value)},
   music:{tracks:readTracks()}}}
 function fillConfig(c){
   fillTracks((c.music&&c.music.tracks)||[]);
-  buildEfek(c);$("pVip").value=c.passes.vip||"";$("pVvip").value=c.passes.vvip||"";
+  fillShop(c.shop);fillKit(c.kit);buildEfek(c);$("pVip").value=c.passes.vip||"";$("pVvip").value=c.passes.vvip||"";
   fillTitles($("shopList"),c.titles.shop,true);fillTitles($("freeList"),c.titles.free,false);
   $("credit").value=c.credits.text;$("bgLive").value=c.screens.liveScreen||"";$("bgDonor").value=c.screens.screenDonor||"";
   $("annOn").checked=c.announcement.enabled;$("annTxt").value=c.announcement.text;$("welcome").value=c.game.welcome;
@@ -448,8 +585,8 @@ function refresh(){
   // titik penanda di menu
   let base={};try{base=JSON.parse(savedStr)}catch{}
   const ch=k=>JSON.stringify(cur[k])!==JSON.stringify(base[k]);
-  const dots={pengumuman:JSON.stringify([cur.announcement,cur.game])!==JSON.stringify([base.announcement,base.game]),donate:ch("donateCash"),staff:ch("staff"),efek:ch("effects"),vip:JSON.stringify([cur.passes,cur.titles])!==JSON.stringify([base.passes,base.titles]),tampilan:JSON.stringify([cur.credits,cur.screens])!==JSON.stringify([base.credits,base.screens])};
-  dots.musik=ch("music");
+  const dots={pengumuman:JSON.stringify([cur.announcement,cur.game])!==JSON.stringify([base.announcement,base.game]),donate:ch("donateCash"),staff:ch("staff"),efek:ch("effects"),vip:JSON.stringify([cur.passes,cur.titles,cur.shop])!==JSON.stringify([base.passes,base.titles,base.shop]),tampilan:JSON.stringify([cur.credits,cur.screens])!==JSON.stringify([base.credits,base.screens])};
+  dots.musik=ch("music");dots.sistem=ch("kit");
   $("crCnt").textContent=$("credit").value.length+"/160";
   Object.entries(dots).forEach(([k,v])=>document.querySelector('[data-dot="'+k+'"]').classList.toggle("hidden",!v))}
 document.addEventListener("input",e=>{if(e.target.closest("#app"))refresh()});
