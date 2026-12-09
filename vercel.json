@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/induk", "destination": "/induk.html" },
+    { "source": "/licenses.json", "destination": "/api/index?p=license" },
     { "source": "/api/:path*", "destination": "/api/index?p=:path*" }
   ],
   "headers": [
