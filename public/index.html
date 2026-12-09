@@ -167,7 +167,9 @@
     <section class="page hidden" data-section="musik">
       <div class="card">
         <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><div><h2>Daftar musik tambahan</h2><p>Lagu di sini ditambahkan ke daftar musik bawaan kit (maks 300). Pakai ID audio yang sah.</p></div></div>
+        <div class="trow trk hd"><span>ID audio</span><span>Judul</span><span>Playlist</span><span>Speed</span><span></span></div>
         <div id="trackList" class="tlist"></div>
+        <div class="hint">Speed = kecepatan putar lagu di game (1 = normal, 0,25–2). Di sini hanya mengatur putaran di game, tidak mengubah file audio.</div>
         <button class="btn" id="trackAdd" style="margin-top:12px">+ Tambah lagu</button>
         <div class="hint">Pemain yang sudah di dalam game melihat lagu baru setelah masuk ulang.</div>
       </div>
@@ -181,6 +183,9 @@
         </div>
         <audio id="aPrev" class="aprev hidden" controls preload="metadata"></audio>
         <div id="aInfo" class="hint"></div>
+        <label class="l">Penguat volume <b id="aGainV" class="gold">0 dB</b></label>
+        <input id="aGain" type="range" min="-12" max="12" step="0.5" value="0" style="padding:0">
+        <div class="hint">Geser untuk mengeraskan/memelankan; pratinjau di atas ikut berubah. Nilai ≠ 0 dB diterapkan ke file saat unggah (jadi WAV 16-bit).</div>
         <label class="anorm"><input id="aNorm" type="checkbox"><span>Normalisasi volume sebelum unggah (puncak diatur ke −1 dB, hanya mengubah keras-pelan). File dikonversi ke WAV 16-bit.</span></label>
         <label class="l" style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input id="aRights" type="checkbox" style="width:auto;margin-top:3px"><span>Saya pemilik audio ini atau punya lisensi untuk memakainya di game. Roblox tetap memoderasi dan bisa menolaknya.</span></label>
         <div style="margin-top:14px"><button id="aGo" class="btn gold">Unggah ke Roblox</button> <span id="aProg" class="hint"></span></div>
@@ -283,7 +288,15 @@ $("aFile").onchange=()=>{const f=$("aFile").files[0],p=$("aPrev");
   prevUrl=URL.createObjectURL(f);p.src=prevUrl;p.classList.remove("hidden");
   $("aInfo").textContent=f.name+" • "+(f.size/1048576).toFixed(2)+" MB"+(f.size>12*1048576?" — terlalu besar (maks 12 MB)":"");
   if(!$("aTitle").value)$("aTitle").value=f.name.replace(/\.[^.]+$/,"")};
-async function normalizeFile(f,onInfo){
+/* pratinjau dengan penguat dB (WebAudio) */
+let aCtx=null,aGainNode=null;
+const gainDb=()=>Number($("aGain").value)||0;
+function ensureGraph(){if(aCtx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  aCtx=new AC();aGainNode=aCtx.createGain();aCtx.createMediaElementSource($("aPrev")).connect(aGainNode).connect(aCtx.destination);applyGain()}
+function applyGain(){$("aGainV").textContent=(gainDb()>0?"+":"")+gainDb()+" dB";if(aGainNode)aGainNode.gain.value=Math.pow(10,gainDb()/20)}
+$("aGain").oninput=applyGain;
+$("aPrev").addEventListener("play",()=>{ensureGraph();if(aCtx&&aCtx.state==="suspended")aCtx.resume()});
+async function normalizeFile(f,onInfo,extraDb,doNorm){
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error("Browser tidak mendukung normalisasi.");
   const ctx=new AC();let buf;
   try{buf=await ctx.decodeAudioData(await f.arrayBuffer())}catch{throw new Error("Browser tidak bisa membaca file ini untuk normalisasi.")}finally{ctx.close()}
@@ -292,8 +305,11 @@ async function normalizeFile(f,onInfo){
   const data=[];let peak=0;
   for(let c=0;c<ch;c++){const d=buf.getChannelData(c);data.push(d);for(let i=0;i<len;i++){const a=Math.abs(d[i]);if(a>peak)peak=a}}
   if(peak<=0.0001)throw new Error("Audio ini hampir hening, tidak bisa dinormalisasi.");
-  const gain=Math.min(Math.pow(10,-1/20)/peak,4);
-  onInfo("Puncak "+(20*Math.log10(peak)).toFixed(1)+" dB → gain "+(20*Math.log10(gain)).toFixed(1)+" dB");
+  const manual=Math.pow(10,(extraDb||0)/20);
+  const gain=(doNorm===false?1:Math.min(Math.pow(10,-1/20)/peak,4))*manual;
+  const after=20*Math.log10(peak*gain);
+  onInfo("Puncak "+(20*Math.log10(peak)).toFixed(1)+" dB → gain "+(20*Math.log10(gain)).toFixed(1)+" dB"+(after>0.01?" ⚠ akan clipping ("+after.toFixed(1)+" dB), kurangi penguat":""));
+  if(after>0.01)throw new Error("Hasil melewati 0 dB dan akan pecah (clipping). Kurangi penguat atau aktifkan normalisasi.");
   const out=new ArrayBuffer(size),v=new DataView(out);
   const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
   w(0,"RIFF");v.setUint32(4,size-8,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);
@@ -308,7 +324,7 @@ $("aGo").onclick=async()=>{let f=$("aFile").files[0];const b=$("aGo");
   b.disabled=true;const prog=t=>$("aProg").textContent=t;
   try{
     localStorage.setItem("kaiiCreator",$("aCid").value.trim());
-    if($("aNorm").checked){prog("Menormalisasi volume…");f=await normalizeFile(f,t=>$("aInfo").textContent=t)}
+    if($("aNorm").checked||gainDb()!==0){prog("Memproses volume…");f=await normalizeFile(f,t=>$("aInfo").textContent=t,gainDb(),$("aNorm").checked)}
     const title=$("aTitle").value.trim()||f.name.replace(/\.[^.]+$/,"");
     const s=await call("/api/anak/audio/start","POST",{name:f.name,size:f.size,title,creatorType:$("aType").value,creatorId:$("aCid").value,rights:true});
     const buf=await f.arrayBuffer();
