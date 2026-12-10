@@ -270,6 +270,16 @@ input[type=range]{accent-color:#f4f4f5}
 .lname{font-size:22px;font-weight:800;letter-spacing:-.01em}.lname span{color:var(--sub);font-weight:600}
 .loginlogo small{color:var(--sub);font-size:12px;margin-top:2px}
 
+/* pengaturan logo (admin) */
+.logoset{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.lsprev{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 160px;background:#1b1b1e;border:1px solid #26262a;border-radius:20px;padding:22px 12px 16px}
+.lsprev .biglogo{width:104px;height:104px;margin-bottom:6px}.lsprev .biglogo b{font-size:46px}
+.lsprev small{color:var(--sub);font-size:11px;text-align:center}
+.lsform{flex:1 1 280px;min-width:0}.lsform label{margin-top:0!important}
+.lsprev img:not([src]){display:none}
+input[type=file]::file-selector-button{background:#232326;color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:6px 14px;margin-right:10px;font:inherit;font-weight:600;cursor:pointer}
+input[type=file]::file-selector-button:hover{background:#2c2c30}
+
 /* pop up versi baru */
 .modalbg{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:60;padding:18px;animation:fade .2s ease both}
 @keyframes fade{from{opacity:0}to{opacity:1}}

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kaii Panel Admin</title><link rel="icon" id="favi" href="/favicon.svg" type="image/svg+xml"><script>(function(){var i=new Image();i.onload=function(){var l=document.getElementById("favi");l.type="image/png";l.href="/logo.png"};i.src="/logo.png"})()</script><link rel="stylesheet" href="/panel.css"></head><body class="induk">
+<title>Kaii Panel Admin</title><link rel="icon" id="favi" href="/favicon.svg" type="image/svg+xml"><script>(function(){var i=new Image();i.onload=function(){var l=document.getElementById("favi");l.type="image/png";l.href="/api/logo"};i.src="/api/logo"})()</script><link rel="stylesheet" href="/panel.css"></head><body class="induk">
 
 <!-- LOGIN -->
 <div id="login" class="loginwrap">
   <div class="logincard">
     <div class="loginlogo">
-      <span class="biglogo"><img src="/logo.png" alt="" onerror="this.remove()"><b>K</b></span>
+      <span class="biglogo"><img src="/api/logo" alt="" onerror="this.remove()"><b>K</b></span>
       <div class="lname">Kaii <span>Admin</span></div>
       <small>Panel pembuat system</small>
     </div>
@@ -20,7 +20,7 @@
 <!-- APLIKASI -->
 <div id="app" class="shell hidden">
   <aside class="side">
-    <div class="brand"><span class="logo"><img src="/logo.png" alt="" onerror="this.remove()">K</span><div><b>Kaii Admin</b><small>Panel pembuat system</small></div></div>
+    <div class="brand"><span class="logo"><img src="/api/logo" alt="" onerror="this.remove()">K</span><div><b>Kaii Admin</b><small>Panel pembuat system</small></div></div>
     <div class="navlabel">UTAMA</div>
     <button class="nav on" data-page="beranda"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Beranda</span></button>
     <button class="nav" data-page="file"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></svg><span>Rbxm File</span></button>
@@ -29,6 +29,7 @@
     <button class="nav" data-page="lisensi"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Lisensi Game</span></button>
     <div class="navlabel">SISTEM</div>
     <button class="nav" data-page="maint"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg><span>Maintenance</span><i class="dot hidden" id="maintDot"></i></button>
+    <button class="nav" data-page="setting"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span>Pengaturan</span></button>
   </aside>
 
   <main class="main">
@@ -90,6 +91,22 @@
       </div>
     </section>
 
+    <!-- PENGATURAN -->
+    <section class="page hidden" data-section="setting">
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div><div><h2>Logo web</h2><p>Dipakai di halaman login, sidebar, dan ikon tab browser, untuk panel admin dan semua panel pembeli.</p></div></div>
+        <div class="logoset">
+          <div class="lsprev"><span class="biglogo"><img id="lgPrev" alt=""><b>K</b></span><small id="lgState">Memuat…</small></div>
+          <div class="lsform">
+            <label>Pilih gambar baru</label><input id="lgFile" type="file" accept="image/png,image/jpeg,image/webp">
+            <p class="hint">Otomatis dipotong persegi di tengah dan dikecilkan ke 256×256. Bentuk bulat dibuat oleh tampilan web, jadi gambar persegi biasa sudah cukup.</p>
+            <div class="row" style="margin-top:12px"><button id="lgSave" class="btn gold" disabled>Simpan logo</button><button id="lgReset" class="ghost">Pakai logo bawaan</button></div>
+            <div id="lgMsg" class="msg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- LISENSI -->
     <section class="page hidden" data-section="lisensi">
     <div class="card">
@@ -140,7 +157,7 @@ async function copy(text,btn){
 function btn(text,cls,fn){const b=document.createElement("button");b.textContent=text;b.className=cls;b.onclick=fn;return b}
 /* navigasi */
 const PAGES={beranda:["Beranda","Panel admin","Ringkasan pembeli dan file."],key:["Key Pembeli","Key pembeli","Buat dan kelola key panel pembeli."],
-  lisensi:["Lisensi Game","Lisensi game","Siapa yang boleh memakai CLUB KIT."],maint:["Maintenance","Maintenance","Kunci sementara panel pembeli."],
+  lisensi:["Lisensi Game","Lisensi game","Siapa yang boleh memakai CLUB KIT."],maint:["Maintenance","Maintenance","Kunci sementara panel pembeli."],setting:["Pengaturan","Pengaturan","Logo web untuk admin dan semua pembeli."],
   file:["Rbxm File","Rbxm File","Unggah versi baru dan tulis catatannya."]};
 function go(page){if(!PAGES[page])page="beranda";
   document.querySelectorAll("[data-section]").forEach(s=>s.classList.toggle("hidden",s.dataset.section!==page));
@@ -226,7 +243,24 @@ $("uup").onclick=async()=>{const f=$("ufile").files[0],link=$("ulink").value.tri
     $("uprog").textContent="";$("umsg").className="msg ok";$("umsg").textContent="Update tersimpan.";
     $("ufile").value="";$("ulink").value="";$("uver").value="";$("unotes").value="";$("udesc").value="";loadUpd()
   }catch(e){$("uprog").textContent="";$("umsg").className="msg err";$("umsg").textContent=e.message}b.disabled=false};
-function show(){$("login").classList.add("hidden");$("app").classList.remove("hidden");load();loadMaint();loadUpd();loadLic();go((location.hash||"#beranda").slice(1))}
+/* pengaturan logo */
+let lgData="";
+function lgRefresh(){const v="?v="+Date.now();$("lgPrev").src="/api/logo"+v;
+  document.querySelectorAll(".logo img,.biglogo img:not(#lgPrev)").forEach(i=>i.src="/api/logo"+v);
+  const f=$("favi");if(f){f.type="image/png";f.href="/api/logo"+v}}
+async function loadLogo(){try{const i=await call("/api/induk/logo");
+  $("lgState").textContent=i.custom?"Logo kustom · "+Math.round(i.size/1024)+" KB · "+new Date(i.at).toLocaleString("id-ID"):"Logo bawaan";
+  $("lgReset").disabled=!i.custom}catch(e){$("lgState").textContent=e.message}lgRefresh()}
+$("lgFile").onchange=()=>{const f=$("lgFile").files[0];lgData="";$("lgSave").disabled=true;$("lgMsg").textContent="";if(!f)return;
+  if(!/^image\/(png|jpeg|webp)$/.test(f.type)){$("lgMsg").className="msg err";$("lgMsg").textContent="Pilih gambar PNG, JPG, atau WEBP.";return}
+  const im=new Image();im.onload=()=>{const s=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement("canvas");c.width=c.height=256;
+    const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,256,256);URL.revokeObjectURL(im.src);
+    lgData=c.toDataURL("image/png");$("lgPrev").src=lgData;$("lgSave").disabled=false;$("lgState").textContent="Pratinjau (belum disimpan)"};
+  im.onerror=()=>{$("lgMsg").className="msg err";$("lgMsg").textContent="Gambar tidak bisa dibaca."};im.src=URL.createObjectURL(f)};
+$("lgSave").onclick=async()=>{if(!lgData)return;$("lgSave").disabled=true;try{await call("/api/induk/logo","POST",{data:lgData});lgData="";$("lgFile").value="";
+  $("lgMsg").className="msg ok";$("lgMsg").textContent="Logo tersimpan. Pembeli melihatnya dalam ±1 menit.";await loadLogo()}catch(e){$("lgMsg").className="msg err";$("lgMsg").textContent=e.message;$("lgSave").disabled=false}};
+$("lgReset").onclick=async()=>{if(!confirm("Kembalikan ke logo bawaan?"))return;try{await call("/api/induk/logo/reset","POST");$("lgMsg").className="msg ok";$("lgMsg").textContent="Kembali ke logo bawaan.";await loadLogo()}catch(e){$("lgMsg").className="msg err";$("lgMsg").textContent=e.message}};
+function show(){$("login").classList.add("hidden");$("app").classList.remove("hidden");load();loadMaint();loadUpd();loadLic();loadLogo();go((location.hash||"#beranda").slice(1))}
 $("go").onclick=async()=>{try{await call("/api/induk/login","POST",{password:$("pw").value});show()}catch(e){$("lmsg").className="msg err";$("lmsg").textContent=e.message}};
 $("pw").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
 $("mk").onclick=async()=>{try{const k=await call("/api/induk/keys","POST",{label:$("label").value});$("label").value="";$("newbox").classList.remove("hidden");$("newkey").textContent=k.key;$("cpnew").onclick=e=>copy(k.key,e.target);$("mmsg").textContent="";load()}catch(e){$("mmsg").className="msg err";$("mmsg").textContent=e.message}};
