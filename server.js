@@ -24,12 +24,12 @@ const { pickStore } = require("./lib/store");
 const store = pickStore();
 
 const PUB = path.join(__dirname, "public");
-const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript" };
+const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".jpg": "image/jpeg", ".webp": "image/webp" };
 
 http.createServer((req, res) => {
   const url = new URL(req.url, "http://x");
   if (url.pathname.startsWith("/api/")) return handle(req, res, store);
-  const file = url.pathname === "/" ? "index.html" : url.pathname === "/induk" ? "induk.html" : url.pathname.slice(1);
+  const file = url.pathname === "/" ? "index.html" : (url.pathname === "/induk" || url.pathname === "/admin") ? "induk.html" : url.pathname.slice(1);
   const full = path.join(PUB, file);
   if (!full.startsWith(PUB) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) { res.writeHead(404); return res.end("404"); }
   res.writeHead(200, { "content-type": MIME[path.extname(full)] || "application/octet-stream", "x-content-type-options": "nosniff" });

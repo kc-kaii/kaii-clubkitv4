@@ -5,14 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google" content="notranslate">
 <title>Kaii Panel</title>
-<link rel="stylesheet" href="/panel.css">
+<link rel="icon" id="favi" href="/favicon.svg" type="image/svg+xml"><script>(function(){var i=new Image();i.onload=function(){var l=document.getElementById("favi");l.type="image/png";l.href="/logo.png"};i.src="/logo.png"})()</script><link rel="stylesheet" href="/panel.css">
 </head>
 <body>
 
 <!-- LOGIN -->
 <div id="login" class="loginwrap">
   <div class="logincard">
-    <div class="brand" style="padding:0 0 14px"><span class="logo">K</span><div><b>Kaii Panel</b><small>Pengaturan system</small></div></div>
+    <div class="loginlogo">
+      <span class="biglogo"><img src="/logo.png" alt="" onerror="this.remove()"><b>K</b></span>
+      <div class="lname">Kaii <span>Panel</span></div>
+      <small>Pengaturan system</small>
+    </div>
     <h1>Masuk</h1>
     <p>Pakai key yang kamu terima dari penjual system (1 key untuk 1 game).</p>
     <label class="l">Key</label>
@@ -25,9 +29,11 @@
 <!-- APLIKASI -->
 <div id="app" class="shell hidden">
   <aside class="side">
-    <div class="brand"><span class="logo">K</span><div><b>Kaii Panel</b><small>Pengaturan system</small></div></div>
+    <div class="brand"><span class="logo"><img src="/logo.png" alt="" onerror="this.remove()">K</span><div><b>Kaii Panel</b><small>Pengaturan system</small></div></div>
+    <div class="sidesearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="navQ" placeholder="Cari pengaturan..." autocomplete="off"></div>
     <div class="navlabel">UTAMA</div>
     <button class="nav on" data-page="beranda"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Beranda</span></button>
+    <button class="nav" data-page="update"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg><span>Rbxm File</span><i class="dot hidden" id="updDot"></i></button>
     <div class="navlabel">PENGATURAN</div>
     <button class="nav" data-page="game"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="12" r="1"/><circle cx="18.5" cy="14.5" r="1"/></svg><span>Game</span></button>
     <button class="nav" data-page="pengumuman"><svg viewBox="0 0 24 24"><path d="M4 10v4l12 5V5L4 10z"/><path d="M18 9a4 4 0 010 6"/></svg><span>Pengumuman</span><i class="dot hidden" data-dot="pengumuman"></i></button>
@@ -39,13 +45,8 @@
     <button class="nav" data-page="musik"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Musik</span><i class="dot hidden" data-dot="musik"></i></button>
     <button class="nav" data-page="tampilan"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Tampilan</span><i class="dot hidden" data-dot="tampilan"></i></button>
     <button class="nav" data-page="data"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>Data Game</span></button>
-    <button class="nav" data-page="update"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"/></svg><span>Update</span><i class="dot hidden" id="updDot"></i></button>
     <div class="navlabel">SERVER</div>
     <button class="nav" data-page="server"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 4v4h-4"/></svg><span>Restart Server</span></button>
-    <div class="sidefoot">
-      <div class="who" id="who"></div>
-      <button class="nav" id="logout"><svg viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg><span>Keluar</span></button>
-    </div>
   </aside>
 
   <main class="main">
@@ -53,12 +54,12 @@
     <header class="topbar">
       <div>
         <div class="crumb">Panel › <b id="crumb">Beranda</b></div>
-        <h1 id="ptitle">Panel kamu</h1>
-        <p id="psub">Status koneksi dan langkah awal.</p>
+        <h1><span id="ptitle">Panel kamu</span><span class="sl" id="psub">Status koneksi dan langkah awal.</span></h1>
       </div>
       <div class="actions">
         <span id="st" class="pill">Memuat…</span>
         <button id="pub" class="btn gold"><svg viewBox="0 0 24 24"><path d="M5 12l14-7-5 14-2-6-7-1z"/></svg>Kirim ke game</button>
+        <div class="userpill"><span class="av">K</span><div><b id="whoLabel">Pemilik</b><small id="who"></small></div><button id="logout" title="Keluar"><svg viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg></button></div>
       </div>
     </header>
 
@@ -191,6 +192,27 @@
         <div class="hint">Pemain yang sudah di dalam game melihat lagu baru setelah masuk ulang.</div>
       </div>
       <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><div><h2>Musik bawaan system</h2><p>Lagu yang sudah ada di script MusicConfig. Ubah judul, playlist, atau speed, atau hapus dari game tanpa membuka Studio.</p></div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="btn" id="sysLoad" type="button">Muat daftar dari game</button>
+          <input id="sysQ" placeholder="Cari judul / ID / playlist" style="flex:1;min-width:180px">
+          <select id="sysF" style="width:auto"><option value="all">Semua</option><option value="edit">Diubah</option><option value="del">Dihapus</option></select>
+        </div>
+        <div id="sysInfo" class="hint"></div>
+        <div class="trow trk hd"><span>ID audio</span><span>Judul</span><span>Playlist</span><span>Speed</span><span></span></div>
+        <div id="sysList" class="tlist"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn hidden" id="sysMore" type="button">Tampilkan lebih banyak</button><button class="btn" id="sysReset" type="button">Pulihkan semua lagu bawaan</button></div>
+        <div class="hint">Hapus di sini hanya menyembunyikan lagu dari game; tekan Pulihkan untuk mengembalikannya. Simpan perubahan lalu "Kirim ke game". Menghapus atau mengubah lewat script tetap bisa: edit <code>ReplicatedStorage.Kaii_Module.KaiiModule.MusicConfig</code> di Studio, lalu Publish.</div>
+        <details>
+          <summary>Syarat</summary>
+          <div class="dbody"><ol>
+            <li>Game sudah dipublish dengan script terbaru dan sudah dibuka sekali (server mengirim daftar lagunya ke DataStore).</li>
+            <li>API key perlu izin Data Stores → <code>universe-datastores.objects:read</code> untuk memuat daftar.</li>
+            <li>Pengaturan ini tersimpan di web dan DataStore, jadi tetap berlaku walau script di-update atau diganti.</li>
+          </ol></div>
+        </details>
+      </div>
+      <div class="card">
         <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></div><div><h2>Unggah audio milikmu</h2><p>Audio dikirim ke Roblox lewat Open Cloud, menunggu moderasi, lalu ID-nya masuk daftar.</p></div></div>
         <div class="grid2">
           <div><label class="l">File audio (.mp3 .ogg .wav .flac, maks 12 MB)</label><input id="aFile" type="file" accept=".mp3,.ogg,.wav,.flac"></div>
@@ -313,7 +335,33 @@
     <!-- UPDATE -->
     <section class="page hidden" data-section="update">
       <div class="card">
-        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"/></svg></div><div><h2>Update system</h2><p>File pembaruan dari penjual. Pasang di Roblox Studio sesuai catatan versi.</p></div></div>
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg></div><div><h2>File Rbxm Terbaru</h2><p>File system terbaru dari penjual.</p></div>
+          <button class="icbtn" id="updTopDl" type="button" title="Download file terbaru"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button></div>
+        <div id="updLatest"></div>
+      </div>
+      <div class="card" id="updNewsCard">
+        <div class="ch click" id="updNewsHead"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></div><div><h2 id="updNewsTitle">Yang Baru</h2><p>Daftar perubahan versi ini.</p></div>
+          <button class="icbtn ghost" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+        <div class="collapse"><ul class="news" id="updNews"></ul></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 4v4h-4"/></svg></div><div><h2>Status versi game</h2><p>Versi kit di game kamu.</p></div>
+          <button class="icbtn ghost" id="vsRefresh" type="button" title="Muat ulang"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 4v4h-4"/></svg></button></div>
+        <div id="vsWarn" class="warnbar hidden"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span>Ada game memakai versi lama</span></div>
+        <div id="vsBox"><div class="empty">Memuat…</div></div>
+        <div class="hint">Server game melapor versinya tiap 5 menit. Status butuh izin API key Data Stores → <code>objects:read</code>.</div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg></div><div><h2>Cara memasang versi baru</h2><p>Langkah update system di Roblox Studio.</p></div></div>
+        <div class="howto" style="margin-top:0"><ol>
+          <li>Klik <b>Download .rbxm</b> (di sini atau di pop up versi baru).</li>
+          <li>Di Roblox Studio, hapus folder system versi lama, lalu klik kanan <b>ServerScriptService</b> &gt; <b>Insert from File</b> dan pilih file .rbxm tadi. Ikuti catatan versi kalau ada langkah tambahan.</li>
+          <li>Klik <b>Play</b> untuk mengecek, lalu <b>File &gt; Publish to Roblox</b>.</li>
+        </ol>
+        <div class="hint">Pengaturan web (role, gamepass, developer product, musik, dll) tersimpan di web dan DataStore, jadi tetap terbaca setelah update.</div></div>
+      </div>
+      <div class="card" id="updOldCard">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h2>Versi sebelumnya</h2><p>File lama, kalau perlu kembali ke versi sebelumnya.</p></div></div>
         <div id="updList"></div>
       </div>
     </section>
@@ -353,7 +401,7 @@ const PAGES={
   vip:["VIP & Title","VIP, Title Shop & Free Title","Gamepass dan daftar title."],
   tampilan:["Tampilan","Credit & background","Credit map dan gambar layar."],
   server:["Restart Server","Restart server","Restart semua server game."],
-  update:["Update","Update system","File pembaruan dari penjual."],
+  update:["Rbxm File","Rbxm File","Download file kit terbaru dan cek catatan versi."],
   sistem:["Sistem Game","Absen, Level, Daily Spin","Aturan absen harian, level, VIP gratis, Sultan, dan Daily Spin."],
   data:["Data Game","Backup, reset, dan data pemain","Backup/restore papan skor, reset leaderboard, hapus data pemain."],
   musik:["Musik","Musik","Daftar lagu dan unggah audio milikmu."]
@@ -373,6 +421,41 @@ function fillTracks(arr){$("trackList").innerHTML="";arr.forEach(t=>$("trackList
 function readTracks(){return [...document.querySelectorAll("#trackList .trk")].map(r=>({id:num(r.querySelector('[data-f=id]').value),name:r.querySelector('[data-f=name]').value.trim(),playlist:r.querySelector('[data-f=playlist]').value,speed:Math.round(Math.min(2,Math.max(0.25,Number(r.querySelector('[data-f=speed]').value)||1))*100)/100})).filter(t=>t.id&&t.name)}
 function addTrack(t){if($("trackList").querySelectorAll(".trk").length>=300)return toast("Maksimal 300 lagu.",1);const e=$("trackList").querySelector(".empty");if(e)e.remove();$("trackList").appendChild(trackRow(t||{}));refresh()}
 $("trackAdd").onclick=()=>addTrack();
+/* lagu bawaan system: hapus (sembunyikan) dan ubah dari web */
+let sysTracks=null,sysEdits={},sysRemoved=new Set(),sysShow=100;
+const sp2=v=>Math.round(Math.min(2,Math.max(0.25,Number(v)||1))*100)/100;
+function sysRead(){const edits={};Object.keys(sysEdits).sort((a,b)=>a-b).forEach(k=>edits[k]=sysEdits[k]);return{removed:[...sysRemoved].sort((a,b)=>a-b),edits}}
+function sysFill(m){sysEdits={...((m&&m.edits)||{})};sysRemoved=new Set((m&&m.removed)||[]);sysRender()}
+function sysRow(t){
+  const id=String(t.id),e=sysEdits[id],del=sysRemoved.has(t.id),r=document.createElement("div");r.className="trow trk sys"+(del?" off":"");
+  const a=document.createElement("input");a.value=id;a.readOnly=true;
+  const n=document.createElement("input");n.maxLength=60;n.value=e?e.name:t.name;
+  const p=document.createElement("select");const pl=PLAYLISTS.includes(t.playlist)?PLAYLISTS:[t.playlist,...PLAYLISTS];pl.forEach(x=>{const o=document.createElement("option");o.textContent=x;p.appendChild(o)});p.value=e?e.playlist:t.playlist;
+  const s=document.createElement("input");s.type="number";s.min="0.25";s.max="2";s.step="0.05";s.value=e?e.speed:t.speed;
+  [n,p,s].forEach(x=>x.disabled=del);
+  const upd=()=>{const v={name:n.value.trim()||t.name,playlist:p.value,speed:sp2(s.value)};
+    if(v.name===t.name&&v.playlist===t.playlist&&v.speed===sp2(t.speed))delete sysEdits[id];else sysEdits[id]=v;r.classList.toggle("ed",!!sysEdits[id]);sysInfo();refresh()};
+  n.oninput=upd;p.onchange=upd;s.oninput=upd;
+  const x=document.createElement("button");x.type="button";x.className="btn x";x.title=del?"Pulihkan":"Hapus dari game";x.textContent=del?"↺":"✕";
+  x.onclick=()=>{if(del)sysRemoved.delete(t.id);else sysRemoved.add(t.id);sysRender();refresh()};
+  if(sysEdits[id])r.classList.add("ed");
+  r.append(a,n,p,s,x);return r}
+function sysInfo(){const ne=Object.keys(sysEdits).length,nd=sysRemoved.size;
+  $("sysInfo").textContent=(sysTracks?sysTracks.length+" lagu bawaan. ":"Daftar belum dimuat. ")+nd+" dihapus, "+ne+" diubah."}
+function sysRender(){
+  const L=$("sysList");L.innerHTML="";sysInfo();
+  if(!sysTracks){$("sysMore").classList.add("hidden");return}
+  const q=$("sysQ").value.trim().toLowerCase(),f=$("sysF").value;
+  const list=sysTracks.filter(t=>{const e=sysEdits[String(t.id)];
+    if(f==="edit"&&!e)return false;if(f==="del"&&!sysRemoved.has(t.id))return false;
+    return !q||String(t.id).includes(q)||t.name.toLowerCase().includes(q)||(e&&e.name.toLowerCase().includes(q))||String(t.playlist).toLowerCase().includes(q)});
+  list.slice(0,sysShow).forEach(t=>L.appendChild(sysRow(t)));
+  if(!list.length){const d=document.createElement("div");d.className="empty";d.textContent="Tidak ada lagu yang cocok.";L.appendChild(d)}
+  $("sysMore").classList.toggle("hidden",list.length<=sysShow);$("sysMore").textContent="Tampilkan lebih banyak ("+(list.length-Math.min(sysShow,list.length))+" lagi)"}
+$("sysQ").oninput=()=>{sysShow=100;sysRender()};$("sysF").onchange=()=>{sysShow=100;sysRender()};
+$("sysMore").onclick=()=>{sysShow+=200;sysRender()};
+$("sysReset").onclick=()=>{if(!sysRemoved.size&&!Object.keys(sysEdits).length)return toast("Tidak ada yang perlu dipulihkan.");if(!confirm("Pulihkan semua lagu bawaan (hapus semua perubahan)?"))return;sysEdits={};sysRemoved=new Set();sysRender();refresh()};
+$("sysLoad").onclick=async()=>{const b=$("sysLoad");b.disabled=true;try{const r=await call("/api/anak/music/system","GET");sysTracks=r.tracks;sysShow=100;sysRender();toast(r.tracks.length+" lagu bawaan dimuat.")}catch(e){toast(e.message,1)}b.disabled=false};
 function b64(buf){let s="";const a=new Uint8Array(buf);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)}
 $("aCid").value=localStorage.getItem("kaiiCreator")||"";/* pemutar uji + normalisasi volume (semua di browser, file belum dikirim ke mana pun) */
 let prevUrl=null;
@@ -437,22 +520,100 @@ $("aGo").onclick=async()=>{let f=$("aFile").files[0];const b=$("aGo");
     prog("");toast("Audio disetujui (ID "+r.assetId+"). Sudah masuk daftar — tekan Simpan lalu Kirim ke game.")
   }catch(e){prog("");toast(e.message,1)}b.disabled=false};
 const fmtSize=n=>n?(n>=1048576?(n/1048576).toFixed(2)+" MB":Math.ceil(n/1024)+" KB"):"";
+/* ----- Rbxm File + pop up versi baru ----- */
+const SVG_FILE='<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg>';
+const SVG_DL='<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const lsGet=k=>{try{return localStorage.getItem(k)}catch{return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const fmtDate=t=>new Date(t).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+const updTitle=u=>u.name.replace(/\.(rbxm|rbxmx|rbxl|rbxlx|zip)$/i,"")+(u.version&&u.version!=="-"&&!u.name.includes(u.version)?" "+u.version:"");
+// catatan versi: tiap baris (atau dipisah • / ;) jadi satu poin
+const updNotes=u=>String(u.notes||"").split(/\r?\n|•/).map(s=>s.replace(/^\s*[-*\d.)]+\s*/,"").trim()).filter(Boolean);
+async function downloadUpd(u,btn){
+  if(u.link){window.open(u.link,"_blank","noopener");return}
+  if(btn)btn.disabled=true;
+  try{const r=await fetch("/api/anak/upd/get/"+u.id);if(!r.ok)throw new Error((await r.json()).error||"Gagal");
+    const bl=await r.blob(),url=URL.createObjectURL(bl),k=document.createElement("a");k.href=url;k.download=u.name;k.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+    toast("Download dimulai.")}catch(e){toast(e.message,1)}
+  if(btn)btn.disabled=false}
+function fileRow(u,old){
+  const d=document.createElement("div");d.className="filerow"+(old?" old":"");
+  const fi=document.createElement("div");fi.className="fi";fi.innerHTML=SVG_FILE;
+  const w=document.createElement("div");const b=document.createElement("b");b.textContent=updTitle(u).toUpperCase();
+  const s=document.createElement("small");s.textContent=["Versi "+(u.version||"-"),u.link?"link unduhan":fmtSize(u.size),"diunggah "+fmtDate(u.created)].filter(Boolean).join(" · ");
+  w.append(b,s);
+  const a=document.createElement("button");a.type="button";a.className="btn"+(old?"":" gold");a.innerHTML=SVG_DL;a.append(u.link?"Buka link":"Download .rbxm");
+  a.onclick=()=>downloadUpd(u,a);
+  d.append(fi,w,a);return d}
+function newsList(ul,u){ul.innerHTML="";const n=updNotes(u);
+  if(!n.length){const li=document.createElement("li");li.textContent="Penjual tidak menulis catatan untuk versi ini.";ul.appendChild(li)}
+  n.forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.appendChild(li)})}
+let updAll=[];
 async function loadUpd(){
   let l=[];try{l=await call("/api/anak/upd")}catch{}
-  const box=$("updList");box.innerHTML=l.length?"":'<div class="empty">Belum ada update dari penjual.</div>';
-  const seen=Number(localStorage.getItem("kaiiUpdSeen")||0),newest=l.reduce((m,u)=>Math.max(m,u.created),0);
+  updAll=l.slice().sort((a,b)=>b.created-a.created);
+  const latest=updAll[0];
+  $("updLatest").innerHTML="";$("updList").innerHTML="";
+  if(latest){$("updLatest").appendChild(fileRow(latest,false));
+    if(latest.desc){const p=document.createElement("div");p.className="desc";p.textContent=latest.desc;$("updLatest").appendChild(p)}$("updNewsTitle").textContent="Yang Baru di "+(latest.version&&latest.version!=="-"?latest.version:updTitle(latest));newsList($("updNews"),latest)}
+  else $("updLatest").innerHTML='<div class="empty">Belum ada file dari penjual.</div>';
+  $("updTopDl").classList.toggle("hidden",!latest);$("updNewsCard").classList.toggle("hidden",!latest);
+  $("updOldCard").classList.toggle("hidden",updAll.length<2);
+  updAll.slice(1).forEach(u=>$("updList").appendChild(fileRow(u,true)));
+  const seen=Number(lsGet("kaiiUpdSeen")||0),newest=latest?latest.created:0;
   $("updDot").classList.toggle("hidden",!(newest>seen));
-  l.forEach(u=>{const d=document.createElement("div");d.className="step";
-    const n=document.createElement("span");n.className="n";n.textContent="↓";
-    const w=document.createElement("div");const b=document.createElement("b");b.textContent=u.name+" • "+u.version;
-    const s=document.createElement("span");s.textContent=[fmtSize(u.size),new Date(u.created).toLocaleDateString("id-ID"),u.notes].filter(Boolean).join(" • ");
-    w.append(b,s);d.append(n,w);
-    const a=document.createElement("button");a.className="btn gold";a.textContent="Unduh";
-    a.onclick=async()=>{if(u.link){window.open(u.link,"_blank","noopener");return}
-      a.disabled=true;try{const r=await fetch("/api/anak/upd/get/"+u.id);if(!r.ok)throw new Error((await r.json()).error||"Gagal");
-        const bl=await r.blob(),url=URL.createObjectURL(bl),k=document.createElement("a");k.href=url;k.download=u.name;k.click();setTimeout(()=>URL.revokeObjectURL(url),4000)}catch(e){toast(e.message,1)}a.disabled=false};
-    d.append(a);box.appendChild(d)});
-  window._updNewest=newest}
+  window._updNewest=newest;paintStatus();
+  // pop up: sekali per sesi untuk versi baru, kecuali "jangan tampilkan lagi" sudah dicentang untuk versi itu
+  if(latest&&newest>seen&&lsGet("kaiiUpdMute")!==latest.id&&sessionStorage.getItem("kaiiUpdPop")!==latest.id)showUpdPopup(latest)}
+$("updTopDl").onclick=()=>updAll[0]&&downloadUpd(updAll[0],$("updTopDl"));
+$("updNewsHead").onclick=()=>$("updNewsCard").classList.toggle("open");
+function showUpdPopup(u){
+  if(document.querySelector(".modalbg"))return;
+  try{sessionStorage.setItem("kaiiUpdPop",u.id)}catch{}
+  const bg=document.createElement("div");bg.className="modalbg";
+  bg.innerHTML='<div class="modal" role="dialog" aria-modal="true"><div class="mh"><h3></h3><button class="icbtn" type="button" title="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
+    '<div class="mb"><div class="lead"><div class="fi"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></svg></div><div><b>File system terbaru sudah rilis.</b><p>Update system di game kamu supaya game memakai sistem terbaru dan semua pengaturan web terbaca dengan benar.</p></div></div>'+
+    '<div class="mlabel">Yang baru</div><ul class="news"></ul>'+
+    '<div class="howto"><h4>Cara update</h4><ol><li>Klik <b>Download .rbxm</b> (di sini atau di menu Rbxm File).</li><li>Di Roblox Studio, hapus folder system versi lama, lalu masukkan file .rbxm baru (klik kanan <b>ServerScriptService</b> &gt; <b>Insert from File</b>).</li><li>Klik <b>Play</b> untuk mengecek, lalu <b>File &gt; Publish to Roblox</b>.</li></ol></div></div>'+
+    '<div class="mf"><label><input type="checkbox"> Jangan tampilkan lagi</label><button class="btn" type="button" data-a="open">Buka Rbxm File</button><button class="btn gold" type="button" data-a="dl"></button></div></div>';
+  bg.querySelector("h3").textContent="Versi baru: "+updTitle(u);
+  if(u.desc){const p=bg.querySelector(".lead p");p.classList.add("desc");p.style.marginTop="2px";p.textContent=u.desc}
+  newsList(bg.querySelector(".news"),u);
+  const dl=bg.querySelector('[data-a="dl"]');dl.innerHTML=SVG_DL;dl.append(u.link?"Buka link":"Download .rbxm");
+  const close=()=>{if(bg.querySelector(".mf input").checked)lsSet("kaiiUpdMute",u.id);bg.remove();document.removeEventListener("keydown",esc)};
+  const esc=e=>{if(e.key==="Escape")close()};document.addEventListener("keydown",esc);
+  bg.querySelector(".mh .icbtn").onclick=close;
+  bg.onclick=e=>{if(e.target===bg)close()};
+  bg.querySelector('[data-a="open"]').onclick=()=>{close();go("update")};
+  dl.onclick=()=>downloadUpd(u,dl);
+  document.body.appendChild(bg)}
+/* status versi game */
+const verNum=v=>(String(v||"").match(/\d+/g)||[]).map(Number);
+const verCmp=(a,b)=>{const x=verNum(a),y=verNum(b);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
+const ago=s=>{if(!s)return"belum pernah";const d=Math.max(0,Date.now()/1000-s);return d<90?"baru saja":d<3600?Math.round(d/60)+" menit lalu":d<86400?Math.round(d/3600)+" jam lalu":Math.round(d/86400)+" hari lalu"};
+let vsData=null;
+function paintStatus(){
+  const box=$("vsBox"),st=vsData;box.innerHTML="";$("vsWarn").classList.add("hidden");
+  if(!st){box.innerHTML='<div class="empty">Memuat…</div>';return}
+  if(!st.connected){box.innerHTML='<div class="empty">Hubungkan Universe ID dan API key dulu di menu Game.</div>';return}
+  const latest=updAll[0]&&updAll[0].version&&updAll[0].version!=="-"?updAll[0].version:"";
+  const row=document.createElement("div");row.className="filerow";
+  const ic=document.createElement("div");ic.className="fi";
+  if(st.icon){const im=document.createElement("img");im.src=st.icon;im.alt="";im.style.cssText="width:38px;height:38px;border-radius:10px;object-fit:cover";ic.style.background="none";ic.appendChild(im)}else ic.innerHTML=SVG_FILE;
+  const w=document.createElement("div");const b=document.createElement("b");b.textContent=(st.name||"Game kamu").toUpperCase();
+  const s=document.createElement("small");s.textContent=["ID "+(st.placeId||st.universeId),st.servers?st.servers+" server live":"tidak ada server live","terakhir aktif "+ago(st.at)].join(" · ");
+  w.append(b,s);
+  const tag=document.createElement("span");tag.className="vtag";
+  if(st.version){const old=latest&&verCmp(st.version,latest)<0;tag.textContent=st.version+" · "+(old?"Versi lama":latest?"Versi terbaru":"Terpasang");tag.classList.add(old?"old":"ok");if(old)$("vsWarn").classList.remove("hidden")}
+  else{tag.textContent="Belum melapor";}
+  row.append(ic,w,tag);box.appendChild(row);
+  if(st.studio&&st.studio.version){const h=document.createElement("div");h.className="hint";h.textContent="Studio: "+st.studio.version+" (dites "+ago(st.studio.at)+"). Publish supaya versi ini dipakai server live.";box.appendChild(h)}
+  if(st.error){const h=document.createElement("div");h.className="hint bad";h.textContent=st.error;box.appendChild(h)}}
+async function loadStatus(){try{vsData=await call("/api/anak/status")}catch(e){vsData={connected:true,error:e.message}}paintStatus()}
+$("vsRefresh").onclick=()=>{vsData=null;paintStatus();loadStatus()};
+/* cari menu */
+$("navQ").oninput=()=>{const q=$("navQ").value.trim().toLowerCase();
+  document.querySelectorAll(".side .nav[data-page]").forEach(n=>{const p=PAGES[n.dataset.page]||[];n.classList.toggle("hidden",!!q&&!(n.textContent+" "+p.join(" ")).toLowerCase().includes(q))})};
+$("navQ").onkeydown=e=>{if(e.key==="Enter"){const f=[...document.querySelectorAll(".side .nav[data-page]")].find(n=>!n.classList.contains("hidden"));if(f){go(f.dataset.page);$("navQ").value="";$("navQ").oninput()}}};
 const FX_LABEL={Effect1:"Efek 1",Effect2:"Efek 2",Effect3:"Efek 3",Nuke:"Nuke",Smite:"Smite",BlackHole:"Black Hole"};
 const num=v=>{const n=Math.floor(Number(v));return Number.isFinite(n)&&n>0?n:0};
 function titleRow(list,t,withPrice,onDel){
@@ -532,7 +693,7 @@ function go(page){
   document.querySelectorAll("[data-section]").forEach(s=>s.classList.toggle("hidden",s.dataset.section!==page));
   document.querySelectorAll(".nav[data-page]").forEach(n=>n.classList.toggle("on",n.dataset.page===page));
   const [c,t,s]=PAGES[page];$("crumb").textContent=c;$("ptitle").textContent=t;$("psub").textContent=s;
-  if(page==="update"&&window._updNewest){localStorage.setItem("kaiiUpdSeen",window._updNewest);$("updDot").classList.add("hidden")}
+  if(page==="update"&&window._updNewest){lsSet("kaiiUpdSeen",window._updNewest);$("updDot").classList.add("hidden")}
   if(location.hash!=="#"+page)history.replaceState(null,"","#"+page);
   window.scrollTo(0,0)}
 document.querySelectorAll(".nav[data-page]").forEach(n=>n.onclick=()=>go(n.dataset.page));
@@ -559,9 +720,9 @@ function read(){  const staff={};document.querySelectorAll("[data-role]").forEac
   effects:readEfek(),passes:{vip:num($("pVip").value),vvip:num($("pVvip").value)},shop:readShop(),kit:readKit(),
   titles:{shop:readTitles($("shopList"),true),free:readTitles($("freeList"),false)},
   credits:{text:$("credit").value},screens:{liveScreen:num($("bgLive").value),screenDonor:num($("bgDonor").value)},
-  music:{tracks:readTracks()}}}
+  music:{tracks:readTracks(),...sysRead()}}}
 function fillConfig(c){
-  fillTracks((c.music&&c.music.tracks)||[]);
+  fillTracks((c.music&&c.music.tracks)||[]);sysFill(c.music);
   fillShop(c.shop);fillKit(c.kit);buildEfek(c);$("pVip").value=c.passes.vip||"";$("pVvip").value=c.passes.vvip||"";
   fillTitles($("shopList"),c.titles.shop,true);fillTitles($("freeList"),c.titles.free,false);
   $("credit").value=c.credits.text;$("bgLive").value=c.screens.liveScreen||"";$("bgDonor").value=c.screens.screenDonor||"";
@@ -598,7 +759,7 @@ function paintMe(){
   const c=me.connected;
   $("st").textContent=c?"Game terhubung":"Belum terhubung";$("st").className="pill "+(c?"ok":"warn");
   $("stGame").textContent=c?"Terhubung":"Belum terhubung";$("stPub").textContent=fmt(me.lastPublish);$("stLabel").textContent=me.label||"—";
-  $("who").textContent=me.key;$("uid").value=me.universeId||"";
+  $("who").textContent=me.key;$("whoLabel").textContent=me.label||"Pemilik";$("uid").value=me.universeId||"";
   $("s1").classList.toggle("done",c);$("s2").classList.toggle("done",!!me.lastPublish);$("s3").classList.toggle("done",!!me.lastPublish)}
 
 /* aksi */
@@ -620,7 +781,7 @@ async function enter(){
   $("login").classList.add("hidden");$("app").classList.remove("hidden");
   buildRoles();fillConfig(me.config);paintMe();
   const mb=$("maintBar");mb.classList.toggle("hidden",!me.maintenance);if(me.maintenance)mb.textContent="🛠 Maintenance: "+me.maintenance.message+" — kamu bisa melihat panel, tapi belum bisa menyimpan atau mengirim.";
-  loadUpd();go((location.hash||"#beranda").slice(1))}
+  loadUpd();loadStatus();go((location.hash||"#beranda").slice(1))}
 $("go").onclick=async()=>{try{await call("/api/anak/login","POST",{key:$("key").value});await enter()}catch(e){$("lmsg").textContent=e.message}};
 $("key").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
 call("/api/anak/me").then(()=>enter()).catch(()=>{});
