@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kaii Panel Admin</title><link rel="icon" id="favi" href="/favicon.svg" type="image/svg+xml"><script>(function(){var i=new Image();i.onload=function(){var l=document.getElementById("favi");l.type="image/png";l.href="/api/logo"};i.src="/api/logo"})()</script><link rel="stylesheet" href="/panel.css"></head><body class="induk">
+<title>Kaii Panel Admin</title><link rel="icon" id="favi" href="/favicon.svg" type="image/svg+xml"><script>(function(){var i=new Image();i.onload=function(){var l=document.getElementById("favi");l.type="image/png";l.href="/api/logo"};i.src="/api/logo"})()</script><link rel="stylesheet" href="/panel.css"><link rel="stylesheet" href="/sidebar.css"></head><body class="induk">
 
 <!-- LOGIN -->
 <div id="login" class="loginwrap">
@@ -246,7 +246,7 @@ $("uup").onclick=async()=>{const f=$("ufile").files[0],link=$("ulink").value.tri
 /* pengaturan logo */
 let lgData="";
 function lgRefresh(){const v="?v="+Date.now();$("lgPrev").src="/api/logo"+v;
-  document.querySelectorAll(".logo img,.biglogo img:not(#lgPrev)").forEach(i=>i.src="/api/logo"+v);
+  document.querySelectorAll(".logo img,.sbava img,.biglogo img:not(#lgPrev)").forEach(i=>i.src="/api/logo"+v);
   const f=$("favi");if(f){f.type="image/png";f.href="/api/logo"+v}}
 async function loadLogo(){try{const i=await call("/api/induk/logo");
   $("lgState").textContent=i.custom?"Logo kustom · "+Math.round(i.size/1024)+" KB · "+new Date(i.at).toLocaleString("id-ID"):"Logo bawaan";
@@ -265,5 +265,6 @@ $("go").onclick=async()=>{try{await call("/api/induk/login","POST",{password:$("
 $("pw").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
 $("mk").onclick=async()=>{try{const k=await call("/api/induk/keys","POST",{label:$("label").value});$("label").value="";$("newbox").classList.remove("hidden");$("newkey").textContent=k.key;$("cpnew").onclick=e=>copy(k.key,e.target);$("mmsg").textContent="";load()}catch(e){$("mmsg").className="msg err";$("mmsg").textContent=e.message}};
 call("/api/induk/keys").then(show).catch(()=>{});
-</script></body></html>
+</script><script src="/sidebar.js"></script>
+</body></html>
 
