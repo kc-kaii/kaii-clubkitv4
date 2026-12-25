@@ -1,0 +1,60 @@
+/* Tema langit malam biru untuk panel pembeli, panel admin, dan halaman login. Dimuat paling akhir. */
+:root{--bg:#03060f;--card:rgba(15,23,44,.74);--card2:rgba(120,155,230,.08);--line:rgba(150,182,255,.17);--gold:#8fb4ff;--gold2:#fff;--ink:#fff;--sub:#9fadca;--txt:#e9effc;--field:rgba(4,9,22,.62);--soft:rgba(130,165,240,.13)}
+html{background:var(--bg)}
+body{background:transparent}
+/* langit + bintang */
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
+body::before{z-index:-2;background:radial-gradient(60% 55% at 12% -5%,#33619f 0,rgba(38,76,134,.55) 40%,transparent 75%),radial-gradient(45% 60% at 100% 28%,rgba(38,34,122,.75),transparent 75%),radial-gradient(40% 40% at 0 100%,rgba(12,52,56,.55),transparent 75%),linear-gradient(180deg,#0a1730,#03060f 65%)}
+body::after{z-index:-1;opacity:.75;background-image:radial-gradient(1.1px 1.1px at 40px 60px,#fff,transparent),radial-gradient(1px 1px at 180px 210px,#cfe0ff,transparent),radial-gradient(1.3px 1.3px at 310px 120px,#fff,transparent),radial-gradient(1px 1px at 420px 330px,#b9d0ff,transparent),radial-gradient(1px 1px at 90px 390px,#fff,transparent),radial-gradient(1.2px 1.2px at 500px 40px,#dbe7ff,transparent);background-size:540px 430px}
+
+.card,.card.hl,.logincard{background:var(--card);border-color:var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 36px rgba(0,0,0,.22)}
+.card.hl{background:linear-gradient(160deg,rgba(62,108,190,.42),rgba(15,23,44,.76) 62%);border-color:rgba(150,190,255,.3)}
+.logincard{border-radius:28px;background:linear-gradient(180deg,rgba(68,116,196,.5),rgba(14,22,44,.86) 45%)}
+.logincard p,.loginlogo small,.lname span{color:#c3d1ec}
+.loginlogo{border-color:rgba(255,255,255,.14)}
+.biglogo{box-shadow:0 0 0 6px rgba(255,255,255,.1),0 0 0 7px rgba(255,255,255,.2),0 18px 40px rgba(0,0,0,.45)}
+.crumb b{color:#bcd2ff}
+
+/* isian */
+input,textarea,select{background:var(--field)}
+select option{background:#10182c;color:#fff}
+input::placeholder,textarea::placeholder{color:#8593b3}
+input:focus,textarea:focus,select:focus{border-color:#7ea6f5;box-shadow:0 0 0 3px rgba(110,160,255,.2)}
+input[type=range]{background:transparent;accent-color:#7ea6f5}
+label.l,.anorm,.induk label:not(.sw):not(.l){color:#c0cce6}
+code{background:var(--field);color:#cfe0ff}
+input[type=file]::file-selector-button{background:var(--soft)}
+input[type=file]::file-selector-button:hover{background:rgba(130,165,240,.25)}
+
+/* tombol */
+.btn,.induk main button.ghost:not(.btn):not(.icbtn):not(.nav){background:var(--soft);color:#eef3ff;border:1px solid var(--line)}
+.btn:hover{border-color:rgba(160,195,255,.45)}
+.btn.gold,.induk main button:not(.btn):not(.icbtn):not(.nav):not(.ghost):not(.danger),.induk .logincard button:not(.btn){background:linear-gradient(180deg,#3f78dd,#2458c0);color:#fff;border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.btn.gold:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 24px rgba(50,110,230,.45)}
+.icbtn{background:#fff;color:#0b1326}
+.icbtn.ghost{background:var(--soft);color:#dbe6ff}
+.sw i{background:rgba(140,165,220,.28)}
+.sw input:checked+i{background:#4a83e6}.sw input:checked+i::after{background:#fff}
+
+/* ikon dan baris */
+.ic,.stat .ic{background:linear-gradient(180deg,rgba(110,160,245,.38),rgba(60,100,190,.24));border-color:rgba(160,195,255,.28);color:#fff}
+.step .n{background:var(--soft);color:#c3d1ec}
+.step.done .n{background:#fff;color:#0b1326}
+.chip,.vtag,.pill,.induk .tag{background:var(--soft)}
+.pill.ok,.vtag.ok,.induk .tag.ok{background:rgba(40,150,95,.2);border-color:rgba(95,220,146,.35)}
+.pill.warn,.vtag.old{background:rgba(240,160,75,.16);border-color:rgba(240,160,75,.4)}
+.induk .tag.bad,.induk main button.danger:not(.btn):not(.icbtn):not(.nav){background:rgba(255,90,100,.14);border-color:rgba(255,107,107,.35);color:#ff8f8f}
+.filerow,.induk .item,.lsprev,.induk .newbox{background:var(--card2);border-color:var(--line)}
+.filerow .fi{background:var(--soft)}
+.induk #ulist>div>div:last-child:not(.item){background:rgba(8,14,30,.5);border-color:var(--line)}
+.step .btn{white-space:nowrap}
+
+/* melayang */
+.savebar .in{background:rgba(18,30,60,.96);border-color:rgba(150,190,255,.4)}
+.toast{background:#111b33}
+.modal{background:linear-gradient(180deg,#1c2f57,#0e172d 40%);border-color:rgba(150,190,255,.3)}
+.modalbg{background:rgba(2,5,14,.7)}
+.modal .mf{background:rgba(6,11,25,.6)}
+.modal .lead .fi{background:#fff}
+*{scrollbar-color:#3b4d78 transparent}
+::-webkit-scrollbar-thumb{background:#33436a;background-clip:padding-box}

@@ -1,130 +1,154 @@
-/* Sidebar kaca melengkung, dipakai panel pembeli (/) dan panel admin (/induk). Dimuat setelah panel.css. */
-:root{--sbw:292px;--glass:rgba(214,218,240,.10);--ease:cubic-bezier(.3,.9,.3,1)}
+/* Sidebar kaca biru + rel putih, dipakai panel pembeli (/) dan panel admin (/induk). Dimuat setelah panel.css. */
+:root{--sbw:322px;--rail:46px;--ease:cubic-bezier(.3,.9,.3,1);--white:#fff;--navy:#0b1326}
 html.sbmini{--sbw:104px}
-
-/* latar gelombang supaya efek kacanya terlihat */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#0a0a0b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2356565e'/%3E%3Cstop offset='.5' stop-color='%231b1b1f'/%3E%3Cstop offset='1' stop-color='%230a0a0b'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='.6'%3E%3Cstop stop-color='%233d3d45'/%3E%3Cstop offset='.6' stop-color='%23101012'/%3E%3Cstop offset='1' stop-color='%230a0a0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0h760C620 190 330 250 0 130z' fill='url(%23a)'/%3E%3Cpath d='M0 130c330 120 620 60 760-130' fill='none' stroke='%23fff' stroke-opacity='.45' stroke-width='1.5'/%3E%3Cpath d='M0 420c260-70 420 120 720 190s520 40 720 150v140H0z' fill='url(%23b)'/%3E%3Cpath d='M0 420c260-70 420 120 720 190s520 40 720 150' fill='none' stroke='%23fff' stroke-opacity='.28' stroke-width='1.5'/%3E%3C/svg%3E") center/cover no-repeat}
-body{background:transparent}
-html{background:#0a0a0b}
 
 .shell{grid-template-columns:var(--sbw) minmax(0,1fr);transition:grid-template-columns .42s var(--ease)}
 .savebar{left:var(--sbw)}
 
-/* rangka: bentuk kaca digambar di .sbglass, isi ada di atasnya */
-.side{margin:14px 0 14px 14px;top:14px;height:calc(100vh - 28px);height:calc(100dvh - 28px);padding:12px 24px 12px 12px;gap:0;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;z-index:20}
-.sbglass{position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(235,236,255,.20),var(--glass) 35%,rgba(190,196,230,.07) 70%,rgba(235,236,255,.13));-webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%)}
-.sbedge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:-1}
-.sbedge path{fill:none;stroke:url(#sbstroke);stroke-width:1.4}
+/* rangka kaca; rel putih menempel di kanan, isi berhenti 1px di dalam rel supaya menyatu */
+.side{margin:14px 0 14px 14px;top:14px;height:calc(100vh - 28px);height:calc(100dvh - 28px);padding:12px calc(var(--rail) + 4px) 12px 12px;gap:0;overflow:hidden;z-index:20;border:1px solid rgba(190,214,255,.30);border-radius:30px;scrollbar-gutter:auto;
+  background:linear-gradient(180deg,rgba(86,142,224,.86) 0,rgba(52,92,160,.74) 24%,rgba(20,34,66,.80) 52%,rgba(10,15,30,.90) 78%,rgba(16,22,38,.92));
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 24px 60px rgba(0,0,0,.45)}
+.side>*{position:relative;z-index:1}
+.side .brand,.side .sidesearch,.side .sbring,.side .sbfoot{margin-right:12px;flex:0 0 auto}
+.side svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.side button{font:inherit;cursor:pointer}
+.side :focus-visible,.sbmenu:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sbrail :focus-visible{outline-color:#1f4fb4}
 
 /* atas */
-.side .brand{padding:2px 0 12px;gap:10px;border-bottom:1px solid rgba(255,255,255,.14);flex:0 0 auto;white-space:nowrap}
-.side .brand .logo{width:34px;height:34px;font-size:15px;box-shadow:none;border-radius:11px}
-.side .brand .logo img{border-radius:11px}
+.side .brand{padding:0 0 12px;gap:10px;white-space:nowrap}
+.side .brand .logo{width:40px;height:40px;font-size:17px;background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 0 0 1px rgba(255,255,255,.18),0 6px 16px rgba(8,20,50,.35)}
 .side .brand>div{flex:1;min-width:0}
-.side .brand b{font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-.side .brand small{display:none}
-.sbtoggle{width:34px;height:34px;flex:0 0 34px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .15s}
-.sbtoggle:hover{background:rgba(255,255,255,.18)}
-.sbtoggle svg,.sbmenu svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sbtoggle svg{transition:transform .35s var(--ease)}
-
-/* profil */
-.sbuser{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14);flex:0 0 auto;white-space:nowrap}
-.sbava{position:relative;width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:#1d1d20;display:grid;place-items:center;font-weight:800;font-size:18px}
-.sbava img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#141416}
-.sbava i{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:var(--green);border:2px solid #26262b}
-.sbava i.warn{background:var(--warn)}
-.sbinfo{min-width:0;flex:1}
-.sbinfo>div{display:flex;align-items:center;gap:7px}
-.sbinfo b{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
-.sbinfo em{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.06em;background:#f4f4f5;color:#0d0d0e;border-radius:99px;padding:2px 7px;flex:0 0 auto}
-.sbinfo small{display:block;color:#b4b5c2;font-size:11px;overflow:hidden;text-overflow:ellipsis}
+.side .brand b{font-size:15px;font-weight:700;color:#fff}
+.side .brand small{color:#dbe8ff;font-size:11.5px}
+.sbtoggle,.sbfind{width:28px;height:28px;flex:0 0 28px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;transition:background .15s}
+.sbtoggle:hover,.sbfind:hover{background:rgba(255,255,255,.3)}
+.sbtoggle svg{width:14px;height:14px;transition:transform .35s var(--ease)}
+.sbfind{display:none}
+.side .sidesearch{display:block;margin-left:0;margin-bottom:4px}
+.side .sidesearch svg{left:13px;width:15px;height:15px;stroke:#e3edff}
+.side .sidesearch input{height:36px;padding:0 58px 0 37px;border-radius:99px;font-size:13px;color:#fff;background:rgba(10,28,66,.34);border:1px solid rgba(255,255,255,.18)}
+.side .sidesearch input::placeholder{color:#d3e1fb}
+.side .sidesearch input:focus{border-color:rgba(255,255,255,.7);box-shadow:none}
+.side .sidesearch kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%);font:600 10px/1 Inter,"Segoe UI",sans-serif;color:#e8f0ff;background:rgba(255,255,255,.16);border-radius:7px;padding:5px 7px;pointer-events:none}
 
 /* daftar menu */
-.side .sidesearch{margin:11px 0 0;flex:0 0 auto}
-.side .sidesearch input{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.12);padding-top:8px;padding-bottom:8px}
-.sbscroll{flex:1 1 auto;min-height:60px;overflow:hidden auto;padding:0 6px 8px 0;margin-right:-6px;scrollbar-width:thin}
-.side .navlabel{padding:12px 4px 5px;color:#aeb0bf;white-space:nowrap}
-.side .nav{position:relative;padding:3px 8px 3px 3px;gap:11px;border-radius:12px;color:#dcdde6;font-weight:500;font-size:13.5px;white-space:nowrap;flex:0 0 auto}
-.side .nav svg{width:30px;height:30px;flex:0 0 30px;padding:7px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);transition:background .2s}
-.side .nav:hover{background:rgba(255,255,255,.09);color:#fff}
-.side .nav.on{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#fff;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.side .nav.on svg{background:#f4f4f5;stroke:#0d0d0e;border-color:#fff;box-shadow:0 0 16px rgba(255,255,255,.35)}
-.side .nav .dot{margin-left:auto}
-.side :focus-visible{outline:2px solid #fff;outline-offset:1px}
-.side .nav .chev{margin-left:auto;width:7px;height:7px;flex:0 0 7px;border:solid #c5c6d2;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);transition:transform .25s}
-.side .nav .dot:not(.hidden)+.chev{margin-left:2px}
-.side .nav.open .chev{transform:rotate(45deg)}
+.sbscroll{position:relative;flex:1 1 auto;min-height:60px;overflow:hidden auto;padding:14px 0;scrollbar-width:none}
+.sbscroll::-webkit-scrollbar{display:none}
+.side .navlabel{display:block;padding:12px 4px 6px;font-size:10px;letter-spacing:.14em;color:#c3d3f2;white-space:nowrap}
+.side .navlabel:first-child,.sbind+.navlabel{padding-top:0}
+.side .nav{position:relative;z-index:1;flex-direction:row;justify-content:flex-start;text-align:left;width:calc(100% - 12px);min-width:0;height:36px;margin-bottom:5px;padding:0 12px;gap:11px;border-radius:14px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.10);color:#fff;font-size:13.5px;font-weight:600;white-space:nowrap;transition:color .22s,background .2s,border-color .2s}
+.side .nav svg{width:17px;height:17px;flex:0 0 17px;padding:0;border:0;border-radius:0;background:none;stroke:currentColor}
+.side .nav:hover{background:rgba(255,255,255,.18);color:#fff}
+.side .nav.on{background:transparent;border-color:transparent;box-shadow:none;color:var(--navy);font-weight:700}
+.side .nav .dot{position:static;margin-left:auto;background:#ffb45c;box-shadow:0 0 8px #ffb45c}
+.side .nav.on .dot{background:#d9730d;box-shadow:none}
 
-/* submenu: bagian-bagian di halaman yang sedang dibuka */
-.sbsub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease);flex:0 0 auto}
-.sbsub.open{grid-template-rows:1fr}
-.sbsub>div{overflow:hidden;min-height:0;visibility:hidden;transition:visibility .3s}
-.sbsub.open>div{visibility:visible}
-.sbsub button{position:relative;display:block;width:calc(100% - 36px);margin-left:36px;padding:6px 10px;border:1px solid transparent;border-radius:9px;background:none;color:#b4b5c2;font:inherit;font-size:12.5px;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sbsub>div>div{position:relative;padding:3px 0}
-.sbsub>div>div::before{content:"";position:absolute;left:18px;top:0;bottom:16px;border-left:1px solid rgba(255,255,255,.25)}
-.sbsub button:hover,.sbsub button.on{color:#fff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.16)}
-.sbsub button.on{font-weight:700}
+/* penanda putih yang meluncur dan menyatu ke rel */
+.sbind{position:absolute;left:0;right:0;top:0;height:36px;border-radius:14px 0 0 14px;background:var(--white);pointer-events:none;transition:transform .38s var(--ease),opacity .2s}
+.sbind::before,.sbind::after{content:"";position:absolute;right:0;width:14px;height:14px}
+.sbind::before{bottom:100%;background:radial-gradient(circle at 0 0,transparent 13.5px,var(--white) 14px)}
+.sbind::after{top:100%;background:radial-gradient(circle at 0 100%,transparent 13.5px,var(--white) 14px)}
+.sbind.off{opacity:0}
 
-/* kartu info + bawah */
-.sbnote{display:flex;align-items:stretch;flex:0 0 74px;margin:8px 0;padding:0;border:1px solid rgba(255,255,255,.25);border-radius:14px;overflow:hidden;cursor:pointer;background:#101119;color:#0d0d0e;font:inherit;text-align:left;transition:border-color .2s}
-.sbnote:hover{border-color:#fff}
-.sbnote>span:first-child{flex:1 1 auto;min-width:0;background:linear-gradient(135deg,#fff,#dcdce4);border-radius:0 26px 26px 0;padding:10px 12px;white-space:nowrap;overflow:hidden}
-.sbnote small{display:block;font-size:8.5px;letter-spacing:.14em;color:#6a6a74;font-weight:700}
-.sbnote b{display:block;font-size:17px;font-weight:900;letter-spacing:-.01em;line-height:1.25}
-.sbnote em{display:block;font-style:normal;font-size:10.5px;color:#55555e;overflow:hidden;text-overflow:ellipsis}
-.sbgem{flex:0 0 62px;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,#33408c,#101119 72%)}
-.sbgem svg{width:34px;height:54px;filter:drop-shadow(0 0 9px rgba(140,150,255,.8))}
-.sbnote.hot em{color:#a34d00;font-weight:800}
-.sbfoot{flex:0 0 auto;border-top:1px solid rgba(255,255,255,.14);padding-top:8px;display:grid;gap:3px}
+/* status berwarna */
+.sbstat{display:flex;align-items:center;gap:11px;width:calc(100% - 12px);height:32px;padding:0 8px 0 12px;border:1px solid transparent;border-radius:12px;background:none;color:#e2eafb;font-size:12.5px!important;text-align:left;white-space:nowrap}
+.sbstat:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.12)}
+.sbstat i{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent),0 0 10px var(--c)}
+.sbstat span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sbstat b{max-width:92px;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;font-weight:700;color:#e8f0ff;background:rgba(255,255,255,.13);border-radius:8px;padding:3px 7px}
 
-/* petunjuk nama saat ringkas */
-#sbtip{position:fixed;z-index:45;pointer-events:none;background:#2a2a30;border:1px solid #45454d;color:#fff;font-size:12px;font-weight:600;border-radius:9px;padding:5px 10px;transform:translateY(-50%);opacity:0;transition:opacity .12s}
+/* kartu cincin */
+.sbring{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px;border:1px solid rgba(255,214,130,.28);border-radius:18px;background:linear-gradient(100deg,rgba(255,205,110,.16),rgba(255,255,255,.05));white-space:nowrap}
+.sbring .ring{position:relative;width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#ffd27a calc(var(--p,0)*1%),rgba(255,255,255,.16) 0)}
+.sbring .ring::before{content:"";position:absolute;inset:3px;border-radius:50%;background:#1a2032}
+.sbring .ring svg{position:relative;width:15px;height:15px;color:#ffd27a}
+.sbring>div{flex:1;min-width:0}
+.sbring b{display:block;font-size:12.5px;color:#fff;line-height:1.3;overflow:hidden;text-overflow:ellipsis}
+.sbring small{display:block;font-size:10.5px;color:#c9d4ea;overflow:hidden;text-overflow:ellipsis}
+.sbring button{border:0;border-radius:99px;padding:7px 12px;font-size:11.5px;font-weight:700;color:#2a1c02;background:linear-gradient(180deg,#ffe3a3,#f3bd55)}
+.sbring button:hover{filter:brightness(1.08)}
+
+/* akun */
+.sbfoot{display:flex;align-items:center;gap:10px;margin-top:9px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.sbava{position:relative;width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:linear-gradient(145deg,#ffc79a,#ff8a5c);color:#2b1206;display:grid;place-items:center;font-weight:800;font-size:14px}
+.sbava img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.sbava i{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:var(--green);border:2px solid #10172a}
+.sbava i.warn{background:var(--warn)}
+.sbinfo{flex:1;min-width:0}
+.sbinfo b,.sbinfo small{display:block;overflow:hidden;text-overflow:ellipsis}
+.sbinfo b{font-size:13px;color:#fff}
+.sbinfo small{font-size:11px;color:#b7c4de}
+.sbfoot #logout{width:32px;height:32px;flex:0 0 32px;padding:0;border-radius:50%;border:1px solid transparent;background:none;color:#d5dff2;display:grid;place-items:center}
+.sbfoot #logout:hover{background:rgba(255,255,255,.14);color:#fff}
+.sbfoot #logout svg{width:16px;height:16px}
+
+/* rel putih: ikon halaman aktif + loncat ke bagian */
+.side .sbrail{position:absolute;z-index:0;top:4px;right:4px;bottom:4px;width:var(--rail);border-radius:25px;background:var(--white);display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0 16px;color:var(--navy)}
+.sbrail button{width:30px;height:30px;flex:0 0 30px;padding:0;border:0;border-radius:50%;background:#e9eef8;color:#33415f;display:grid;place-items:center;transition:background .15s,color .15s}
+.sbrail button:hover{background:#d5e1f8;color:#123a8c}
+.sbrail button.on{background:#dbe6fd;color:#1f4fb4;box-shadow:0 0 0 1.5px #6d97ea}
+.sbrail svg{width:15px;height:15px}
+.sbrail .top{width:34px;height:34px;flex-basis:34px;margin-bottom:6px;border-radius:12px;background:linear-gradient(180deg,#4d87ea,#2458c0);color:#fff;box-shadow:0 6px 14px rgba(36,88,192,.4)}
+.sbrail .top:hover{background:linear-gradient(180deg,#5b93f2,#2c63d0);color:#fff}
+.sbrail em{margin-top:auto;writing-mode:vertical-rl;transform:rotate(180deg);font-style:normal;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#66738f;white-space:nowrap;overflow:hidden;max-height:150px}
+
+/* petunjuk nama */
+#sbtip{position:fixed;z-index:45;pointer-events:none;background:#0d1528;border:1px solid rgba(160,190,255,.3);color:#fff;font-size:12px;font-weight:600;border-radius:10px;padding:6px 11px;transform:translateY(-50%);opacity:0;transition:opacity .12s;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 #sbtip.show{opacity:1}
 .sbflash{animation:sbflash 1.3s ease}
-@keyframes sbflash{0%,60%{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.14)}}
+@keyframes sbflash{0%,60%{border-color:#8fb4ff;box-shadow:0 0 0 3px rgba(110,160,255,.25)}}
 .sbmenu,.sbdim{display:none}
 .page .card{scroll-margin-top:18px}
 
+/* ringkas: kapsul dengan lingkaran */
 @media(min-width:861px){
-  html.sbmini .side{padding-left:14px;padding-right:22px}
-  html.sbmini .side .brand{justify-content:center}
-  html.sbmini .side .brand .logo,html.sbmini .side .brand>div,html.sbmini .sbinfo,html.sbmini .side .sidesearch,html.sbmini .sbsub,html.sbmini .side .chev,html.sbmini .sbnote>span:first-child{display:none}
-  html.sbmini .sbtoggle svg{transform:rotate(180deg)}
-  html.sbmini .sbuser{justify-content:center}
-  html.sbmini .sbava{width:40px;height:40px;flex-basis:40px}
-  html.sbmini .side .navlabel{font-size:0;padding:0;height:1px;margin:9px 8px;background:rgba(255,255,255,.14)}
-  html.sbmini .side .navlabel:first-child{display:none}
-  html.sbmini .side .nav{justify-content:center;gap:0;padding:4px 0}
-  html.sbmini .side .nav span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  html.sbmini .side .nav.on::before{content:"";position:absolute;left:2px;top:11px;bottom:11px;width:3px;border-radius:3px;background:#fff}
-  html.sbmini .side .nav .dot{position:absolute;top:3px;right:8px}
-  html.sbmini .sbscroll{scrollbar-width:none;margin-right:0;padding-right:0}
-  html.sbmini .sbscroll::-webkit-scrollbar{display:none}
-  html.sbmini .sbgem{flex:1}
+  html.sbmini .side{padding:14px 0;width:76px;border-radius:38px;align-items:center}
+  html.sbmini .side .brand,html.sbmini .side .sidesearch,html.sbmini .side .sbring,html.sbmini .side .sbfoot{margin-right:0}
+  html.sbmini .sbrail,html.sbmini .side .brand .logo,html.sbmini .side .brand>div,html.sbmini .side .sidesearch,html.sbmini .sbring>div,html.sbmini .sbring button,html.sbmini .sbinfo,html.sbmini .sbfoot #logout,html.sbmini .sbstat b{display:none}
+  html.sbmini .sbtoggle{width:48px;height:48px;flex-basis:48px;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.5),rgba(255,255,255,.12) 65%)}
+  html.sbmini .sbtoggle svg{width:18px;height:18px;transform:rotate(180deg)}
+  html.sbmini .sbfind{display:grid;width:40px;height:40px;flex:0 0 40px}
+  html.sbmini .sbfind svg{width:16px;height:16px}
+  html.sbmini .sbscroll{width:100%;padding:12px 0}
+  html.sbmini .side .nav,html.sbmini .sbstat{width:38px;margin-left:auto;margin-right:auto;justify-content:center;padding:0;gap:0;border-radius:50%}
+  html.sbmini .side .nav{height:38px}
+  html.sbmini .side .nav span,html.sbmini .sbstat span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  html.sbmini .side .nav .dot{position:absolute;top:1px;right:1px}
+  html.sbmini .side .navlabel{font-size:0;width:14px;height:2px;padding:0;margin:9px auto;border-radius:2px;background:rgba(255,255,255,.3)}
+  html.sbmini .side .navlabel:first-child,html.sbmini .sbind+.navlabel{display:none}
+  html.sbmini .sbind{left:50%;right:auto;width:38px;height:38px;margin-left:-19px;border-radius:50%;box-shadow:0 0 20px rgba(255,255,255,.4)}
+  html.sbmini .sbind::before{bottom:auto;top:17px;right:auto;left:-10px;width:4px;height:4px;border-radius:50%;background:#fff}
+  html.sbmini .sbind::after{display:none}
+  html.sbmini .sbring{padding:5px;border-radius:50%}
+  html.sbmini .sbfoot{border-top:0;padding-top:4px}
 }
-@media(min-width:861px) and (max-height:700px){.sbnote{display:none}}
+@media(min-width:861px) and (max-height:640px){.sbring{display:none}}
 
 /* HP dan tablet kecil: sidebar jadi laci dari kiri */
 @media(max-width:860px){
   .shell{grid-template-columns:minmax(0,1fr)}
   .main{padding-bottom:110px}
   .savebar{left:0;bottom:0}
-  .side{position:fixed;inset:10px auto 10px 10px;margin:0;width:min(300px,calc(100vw - 48px));height:auto;flex-direction:column;overflow:visible;padding:12px 24px 12px 12px;border:0;z-index:42;transform:translateX(calc(-100% - 24px));visibility:hidden;transition:transform .36s var(--ease),visibility .36s}
+  .side{position:fixed;inset:10px auto 10px 10px;margin:0;width:min(310px,calc(100vw - 40px));height:auto;flex-direction:column;z-index:42;transform:translateX(calc(-100% - 24px));visibility:hidden;transition:transform .36s var(--ease),visibility .36s;
+    background:linear-gradient(180deg,rgba(76,130,212,.97),rgba(42,76,138,.97) 24%,rgba(17,28,55,.98) 52%,rgba(10,15,30,.98))}
   html.sbopen .side{transform:none;visibility:visible}
-  .sbglass{background:linear-gradient(160deg,rgba(72,73,86,.88),rgba(30,30,37,.90) 40%,rgba(40,41,50,.90))}
-  .side .brand{display:flex}.side .navlabel{display:block}.side .sidesearch{display:block}
-  .side .nav{flex-direction:row;justify-content:flex-start;text-align:left;font-size:14px;min-width:0;padding:5px 8px 5px 4px}
-  .side .nav .dot{position:static}
-  .sbsub button{padding:9px 10px;font-size:13px}
-  .sbdim{display:block;position:fixed;inset:0;z-index:41;border:0;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  .side .brand{display:flex}
+  .side .nav{height:42px;font-size:14px}
+  .sbind{height:42px}
+  .sbstat{height:38px}
+  .sbtoggle{width:36px;height:36px;flex-basis:36px}
+  .sbrail button{width:36px;height:36px;flex-basis:36px}
+  .side .sidesearch kbd{display:none}
+  .side .sidesearch input{height:40px;font-size:16px}
+  .sbdim{display:block;position:fixed;inset:0;z-index:41;border:0;background:rgba(2,5,14,.62);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
   html.sbopen .sbdim{opacity:1;visibility:visible}
   html.sbopen{overflow:hidden}
   .topbar{position:relative}
   .topbar>div:first-of-type{padding-left:56px}
-  .sbmenu{display:grid;place-items:center;position:absolute;left:0;top:2px;width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
-  .sbmenu svg{width:19px;height:19px}
+  .sbmenu{display:grid;place-items:center;position:absolute;left:0;top:2px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:linear-gradient(180deg,rgba(110,160,240,.6),rgba(50,90,165,.5));color:#fff;cursor:pointer}
+  .sbmenu svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
   .induk .item>.row{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){.side,.side *,.shell,.sbdim,.sbflash{transition:none!important;animation:none!important}}
