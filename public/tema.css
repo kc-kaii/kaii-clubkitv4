@@ -58,3 +58,7 @@ input[type=file]::file-selector-button:hover{background:rgba(130,165,240,.25)}
 .modal .lead .fi{background:#fff}
 *{scrollbar-color:#3b4d78 transparent}
 ::-webkit-scrollbar-thumb{background:#33436a;background-clip:padding-box}
+/* paket v5Plus */
+.induk .tag.plus{background:rgba(243,189,85,.16);border-color:rgba(255,214,130,.45);color:#ffd98a}
+.filerow.lock{border-color:rgba(255,214,130,.4);background:linear-gradient(100deg,rgba(255,205,110,.14),var(--card2))}
+.filerow.lock .fi svg{stroke:#ffd98a}

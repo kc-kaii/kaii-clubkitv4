@@ -337,6 +337,7 @@
       <div class="card">
         <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg></div><div><h2>File Rbxm Terbaru</h2><p>File system terbaru dari penjual.</p></div>
           <button class="icbtn" id="updTopDl" type="button" title="Download file terbaru"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button></div>
+        <div id="updLock"></div>
         <div id="updLatest"></div>
       </div>
       <div class="card" id="updNewsCard">
@@ -544,13 +545,25 @@ function fileRow(u,old){
   const a=document.createElement("button");a.type="button";a.className="btn"+(old?"":" gold");a.innerHTML=SVG_DL;a.append(u.link?"Buka link":"Download .rbxm");
   a.onclick=()=>downloadUpd(u,a);
   d.append(fi,w,a);return d}
+// file khusus v5Plus untuk key paket v4Plus: terlihat, tapi tidak bisa diunduh (server juga menolak)
+function lockRow(u){
+  const box=document.createElement("div"),d=document.createElement("div");d.className="filerow lock";
+  const fi=document.createElement("div");fi.className="fi";fi.innerHTML='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>';
+  const w=document.createElement("div"),b=document.createElement("b"),s=document.createElement("small");b.textContent=updTitle(u).toUpperCase();s.textContent="Khusus paket v5Plus. Paket kamu: v4Plus.";w.append(b,s);d.append(fi,w);
+  const ug=(me&&me.upgrade)||{};
+  if(ug.link){const a=document.createElement("button");a.type="button";a.className="btn gold";a.textContent="Upgrade";a.onclick=()=>window.open(ug.link,"_blank","noopener");d.append(a)}
+  const p=document.createElement("div");p.className="desc";p.textContent=ug.text||"Hubungi penjual untuk upgrade ke v5Plus.";
+  const ul=document.createElement("ul");ul.className="news";ul.style.margin="10px 0 16px";newsList(ul,u);
+  box.append(d,p,ul);return box}
 function newsList(ul,u){ul.innerHTML="";const n=updNotes(u);
   if(!n.length){const li=document.createElement("li");li.textContent="Penjual tidak menulis catatan untuk versi ini.";ul.appendChild(li)}
   n.forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.appendChild(li)})}
 let updAll=[];
 async function loadUpd(){
   let l=[];try{l=await call("/api/anak/upd")}catch{}
-  updAll=l.slice().sort((a,b)=>b.created-a.created);
+  l=l.slice().sort((a,b)=>b.created-a.created);
+  updAll=l.filter(u=>!u.locked);
+  const lock=l.find(u=>u.locked);$("updLock").innerHTML="";if(lock)$("updLock").appendChild(lockRow(lock));
   const latest=updAll[0];
   $("updLatest").innerHTML="";$("updList").innerHTML="";
   if(latest){$("updLatest").appendChild(fileRow(latest,false));
@@ -559,11 +572,11 @@ async function loadUpd(){
   $("updTopDl").classList.toggle("hidden",!latest);$("updNewsCard").classList.toggle("hidden",!latest);
   $("updOldCard").classList.toggle("hidden",updAll.length<2);
   updAll.slice(1).forEach(u=>$("updList").appendChild(fileRow(u,true)));
-  const seen=Number(lsGet("kaiiUpdSeen")||0),newest=latest?latest.created:0;
+  const seen=Number(lsGet("kaiiUpdSeen")||0),newest=l[0]?l[0].created:0;
   $("updDot").classList.toggle("hidden",!(newest>seen));
   window._updNewest=newest;paintStatus();
   // pop up: sekali per sesi untuk versi baru, kecuali "jangan tampilkan lagi" sudah dicentang untuk versi itu
-  if(latest&&newest>seen&&lsGet("kaiiUpdMute")!==latest.id&&sessionStorage.getItem("kaiiUpdPop")!==latest.id)showUpdPopup(latest)}
+  if(latest&&latest.created>seen&&lsGet("kaiiUpdMute")!==latest.id&&sessionStorage.getItem("kaiiUpdPop")!==latest.id)showUpdPopup(latest)}
 $("updTopDl").onclick=()=>updAll[0]&&downloadUpd(updAll[0],$("updTopDl"));
 $("updNewsHead").onclick=()=>$("updNewsCard").classList.toggle("open");
 function showUpdPopup(u){
