@@ -98,7 +98,7 @@
           <div class="dbody"><ol>
             <li>Buka <code>create.roblox.com</code> → <b>Open Cloud → API Keys → Create API Key</b>.</li>
             <li>Access Permissions: pilih <code>universe-datastores</code> → game kamu.</li>
-            <li>Operasi: <code>objects:read</code>, <code>objects:create</code>, <code>objects:update</code>, dan <code>control:create</code>.</li>
+            <li>Operasi: <code>objects:list</code>, <code>objects:read</code>, <code>objects:create</code>, <code>objects:update</code>, dan <code>control:create</code>.</li>
             <li>Security → Accepted IP Addresses: <code>0.0.0.0/0</code>.</li>
             <li><b>Save &amp; Generate Key</b>, salin key-nya, tempel di kolom di atas.</li>
           </ol></div>
@@ -302,6 +302,33 @@
 
     <!-- DATA GAME -->
     <section class="page hidden" data-section="data">
+      <div class="card" id="fbCard">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><div><h2>Backup semua data</h2><p>Unduh data semua pemain jadi satu file: level, donasi, title, clan, Daily Spin, dan lainnya. Simpan file ini baik-baik.</p></div></div>
+        <div id="fbGroups" class="dbg"></div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" id="fbGo" type="button">Backup sekarang</button><button class="btn hidden" id="fbStop" type="button">Berhenti</button></div>
+        <div id="fbBar" class="dbbar hidden"><i></i></div>
+        <div id="fbProg" class="hint" role="status" style="margin-top:8px"></div>
+      </div>
+      <div class="card" id="frCard">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 10l5-5 5 5M5 20h14"/></svg></div><div><h2>Pulihkan dari file</h2><p>Unggah file backup untuk mengembalikan data. Bisa juga untuk memindahkan data ke game baru.</p></div></div>
+        <label class="l" for="frFile">File backup (.json)</label><input id="frFile" type="file" accept=".json,application/json">
+        <div id="frBody" class="hidden">
+          <div id="frInfo" class="hint" style="margin:10px 0"></div>
+          <div id="frGroups" class="dbg"></div>
+          <div class="grid2" style="margin-top:12px">
+            <div><label class="l" for="frMode">Kalau data pemain sudah ada</label><select id="frMode"><option value="timpa">Timpa dengan isi file</option><option value="kosong">Biarkan, isi yang kosong saja</option></select></div>
+            <div><label class="l" for="frText">Ketik <code>RESTORE</code> untuk konfirmasi</label><input id="frText" autocomplete="off" placeholder="RESTORE"></div>
+          </div>
+          <label class="anorm"><input id="frSafe" type="checkbox" checked> Unduh backup data sekarang dulu, sebelum menimpa.</label>
+          <div class="hint" style="margin-top:10px">Lakukan saat game kosong. Data pemain yang sedang online akan ditulis ulang oleh server game saat mereka keluar.</div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" id="frGo" type="button">Pulihkan data</button><button class="btn hidden" id="frStop" type="button">Berhenti</button></div>
+        </div>
+        <div id="frBar" class="dbbar hidden"><i></i></div>
+        <div id="frProg" class="hint" role="status" style="margin-top:8px"></div>
+        <details><summary>Izin API key</summary><div class="dbody">Di <code>create.roblox.com</code>, buka API key kamu dan pastikan izin ini aktif untuk game ini:<ol>
+          <li>Data Stores: <code>objects:list</code>, <code>objects:read</code>, <code>objects:create</code>, <code>objects:update</code>, dan <code>control:create</code>.</li>
+          <li>Ordered Data Stores: <code>read</code> dan <code>write</code>.</li></ol></div></details>
+      </div>
       <div class="card">
         <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg></div><div><h2>Backup &amp; restore papan skor</h2><p>Simpan salinan papan (maks. 3000 entri) lalu kembalikan kapan saja. Restore menimpa nilai pemain yang ada di backup; entri baru yang tidak ada di backup tidak dihapus.</p></div></div>
         <div class="grid2">
@@ -404,7 +431,7 @@ const PAGES={
   server:["Restart Server","Restart server","Restart semua server game."],
   update:["Rbxm File","Rbxm File","Download file kit terbaru dan cek catatan versi."],
   sistem:["Sistem Game","Absen, Level, Daily Spin","Aturan absen harian, level, VIP gratis, Sultan, dan Daily Spin."],
-  data:["Data Game","Backup, reset, dan data pemain","Backup/restore papan skor, reset leaderboard, hapus data pemain."],
+  data:["Data Game","Backup, reset, dan data pemain","Backup dan pulihkan semua data, reset papan skor, hapus data pemain."],
   musik:["Musik","Musik","Daftar lagu dan unggah audio milikmu."]
 };
 const PLAYLISTS=["ORIGINAL TRACK","DJ","BKB","FUNKOT","Dubstep","Indobounce","Hardstyle","TIMOR","EDM","BREAKBEAT"];
@@ -690,14 +717,93 @@ $("dpGo").onclick=async()=>{const u=$("dpUid").value.trim();
   if(!confirm("Hapus data pemain "+u+"? Tidak bisa dibatalkan."))return;
   const b=$("dpGo");b.disabled=true;try{const r=await call("/api/anak/data/player","POST",{userId:u,confirm:"HAPUS"});
     $("dpOut").textContent="Dihapus dari: "+(r.removed.join(", ")||"tidak ada entri")+". Nilai sebelumnya: "+JSON.stringify(r.before);$("dpText").value="";toast("Data pemain dihapus.")}catch(e){toast(e.message,1)}b.disabled=false};
-document.querySelector('.nav[data-page="data"]').addEventListener("click",loadBackups);
+
+/* ===== backup penuh: data ditarik sedikit demi sedikit, disimpan sebagai file di perangkat pembeli ===== */
+let dbGroups=[],dbStop=false,dbBusy=false,frData=null;
+const dbSleep=ms=>new Promise(r=>setTimeout(r,ms));
+const DB_PACE=250; // jeda per data (240/menit) supaya jatah DataStore game tidak habis
+const dbStores=ids=>dbGroups.filter(g=>ids.includes(g.id)).flatMap(g=>[...g.ds.map(n=>({name:n,kind:"ds"})),...g.ods.map(n=>({name:n,kind:"ods"}))]);
+const dbFmt=n=>Number(n).toLocaleString("id-ID");
+function dbTime(n){const m=Math.ceil(n*DB_PACE/60000);return m<=1?"±1 menit":"±"+m+" menit"}
+function dbPaint(box,list,countOf){box.innerHTML="";list.forEach(g=>{const l=document.createElement("label"),i=document.createElement("input"),t=document.createElement("span"),b=document.createElement("b");
+  i.type="checkbox";i.value=g.id;i.checked=!(countOf&&g.careful);b.textContent=g.label;t.append(b);
+  const n=countOf?countOf(g):null,note=countOf?dbFmt(n)+" data"+(g.careful?" · pilih hanya kalau yakin, bisa berisi hadiah yang sudah dibayar":""):"";
+  if(note){const sm=document.createElement("small");sm.textContent=note;t.append(sm)}
+  l.append(i,t);box.append(l)})}
+const dbPicked=box=>[...box.querySelectorAll("input:checked")].map(i=>i.value);
+async function dbLoad(){if(dbGroups.length)return;try{dbGroups=await call("/api/anak/data/full/groups","POST",{});dbPaint($("fbGroups"),dbGroups)}catch(e){$("fbProg").textContent=e.message}}
+
+// satu permintaan; kalau Roblox penuh atau koneksi putus, tunggu lalu coba lagi
+async function dbCall(act,b,say){for(let t=0;;t++){if(dbStop)throw new Error("Dihentikan.");
+  try{return await call("/api/anak/data/full/"+act,"POST",b)}catch(e){
+    if(!(e.status===429||e.status>=500||!e.status)||t>=8)throw e;
+    say("Roblox sedang penuh, mencoba lagi…");await dbSleep(Math.min(30,5*(t+1))*1000)}}}
+function dbUi(pre,on){dbBusy=on;dbStop=false;["fbGo","frGo"].forEach(i=>$(i).disabled=on);$(pre+"Stop").classList.toggle("hidden",!on);$(pre+"Bar").classList.toggle("hidden",!on);if(on)dbBar(pre,0)}
+const dbBar=(pre,x)=>{$(pre+"Bar").firstElementChild.style.width=Math.round(Math.min(1,x)*100)+"%"};
+addEventListener("beforeunload",e=>{if(dbBusy)e.preventDefault()});
+["fb","fr"].forEach(p=>$(p+"Stop").onclick=()=>{dbStop=true});
+async function dbTake(groupIds,pre){
+  const say=t=>{$(pre+"Prog").textContent=t},list=dbStores(groupIds),out={app:"KaiiClubKit",type:"backup-data",v:1,universeId:me.universeId,at:Date.now(),stores:[]};
+  const todo=[];let total=0,done=0;
+  for(const s of list){const rec={name:s.name,kind:s.kind,entries:[]};out.stores.push(rec);let token="",ids=[];
+    do{say("Menghitung data… "+dbFmt(total));const r=await dbCall("list",{store:s.name,kind:s.kind,token},say);
+      if(s.kind==="ods"){r.entries.forEach(([id,value])=>rec.entries.push({id,value}));total+=r.entries.length;done+=r.entries.length}
+      else{ids.push(...r.ids);total+=r.ids.length}
+      token=r.next}while(token);
+    if(ids.length)todo.push([rec,ids])}
+  for(const [rec,ids] of todo){let stuck=0;while(ids.length){
+    const part=ids.splice(0,20),t0=Date.now(),r=await dbCall("read",{store:rec.name,kind:"ds",ids:part},say);
+    rec.entries.push(...r.entries);ids.unshift(...r.rest);done+=part.length-r.rest.length;
+    stuck=r.rest.length===part.length?stuck+1:0;if(stuck>8)throw new Error("Roblox terus menolak karena penuh. Coba lagi nanti.");
+    dbBar(pre,done/total);say("Mengambil "+dbFmt(done)+" dari "+dbFmt(total)+" data · sisa "+dbTime(total-done)+". Jangan tutup halaman ini.");
+    if(r.wait){say("Roblox sedang penuh, menunggu 15 detik…");await dbSleep(15000)}
+    else if(ids.length||rec!==todo[todo.length-1][0])await dbSleep(Math.max(0,part.length*DB_PACE-(Date.now()-t0)))}}
+  out.count=out.stores.reduce((a,s)=>a+s.entries.length,0);return out}
+function dbSave(d){const t=new Date(d.at),z=n=>String(n).padStart(2,"0"),a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"}));
+  a.download="backup-"+d.universeId+"-"+t.getFullYear()+z(t.getMonth()+1)+z(t.getDate())+"-"+z(t.getHours())+z(t.getMinutes())+".json";
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return a.download}
+$("fbGo").onclick=async()=>{const g=dbPicked($("fbGroups"));if(!g.length)return toast("Pilih minimal satu data.",1);
+  dbUi("fb",true);try{const d=await dbTake(g,"fb");
+    if(!d.count)$("fbProg").textContent="Belum ada data di game ini.";
+    else{const n=dbSave(d);$("fbProg").textContent="Selesai: "+dbFmt(d.count)+" data tersimpan di "+n+".";toast("Backup selesai.")}
+  }catch(e){$("fbProg").textContent="Backup tidak selesai: "+e.message;toast(e.message,1)}dbUi("fb",false)};
+$("frFile").onchange=async()=>{frData=null;$("frBody").classList.add("hidden");$("frProg").textContent="";const f=$("frFile").files[0];if(!f)return;
+  try{await dbLoad();let d;try{d=JSON.parse(await f.text())}catch{throw new Error("File ini rusak atau bukan file backup.")}
+    if(!d||d.app!=="KaiiClubKit"||d.type!=="backup-data"||!Array.isArray(d.stores))throw new Error("Ini bukan file backup dari panel ini.");
+    if(d.v!==1)throw new Error("File ini dibuat oleh versi panel yang lebih baru.");
+    const count=g=>d.stores.filter(s=>Array.isArray(s.entries)&&(s.kind==="ods"?g.ods:g.ds).includes(s.name)).reduce((a,s)=>a+s.entries.length,0);
+    const have=dbGroups.filter(g=>count(g)>0);if(!have.length)throw new Error("File ini tidak berisi data.");
+    frData=d;dbPaint($("frGroups"),have,count);
+    $("frInfo").textContent="Dibuat "+new Date(d.at).toLocaleString("id-ID")+" dari game "+d.universeId+"."+(String(d.universeId)===String(me.universeId)?"":" Perhatian: ini dari game lain. Data akan masuk ke game "+me.universeId+".");
+    $("frBody").classList.remove("hidden")}catch(e){$("frFile").value="";$("frProg").textContent=e.message;toast(e.message,1)}};
+$("frGo").onclick=async()=>{const g=dbPicked($("frGroups")),mode=$("frMode").value,say=t=>{$("frProg").textContent=t};
+  if(!frData)return;if(!g.length)return toast("Pilih minimal satu data.",1);
+  if($("frText").value.trim().toUpperCase()!=="RESTORE")return toast("Ketik RESTORE dulu.",1);
+  if(!confirm((mode==="timpa"?"Data pemain di game "+me.universeId+" akan ditimpa dengan isi file ini.":"Data yang kosong di game "+me.universeId+" akan diisi dari file ini.")+" Lanjutkan?"))return;
+  dbUi("fr",true);let ok=0,skip=0;const bad=[];try{
+    if($("frSafe").checked){const cur=await dbTake(g,"fr");if(cur.count){dbSave(cur);if(!confirm("Backup data sekarang sudah diunduh ("+dbFmt(cur.count)+" data). Pastikan filenya tersimpan, lalu lanjut pulihkan?"))throw new Error("Dibatalkan, tidak ada data yang diubah.")}dbBar("fr",0)}
+    const names=new Set(dbStores(g).map(s=>s.kind+":"+s.name)),list=frData.stores.filter(s=>names.has(s.kind+":"+s.name)),total=list.reduce((a,s)=>a+s.entries.length,0);let done=0;
+    for(const s of list){const q=s.entries.slice();let stuck=0;while(q.length){
+      // maksimal 20 data atau ±1 MB sekali kirim
+      let part=[],size=0;while(q.length&&part.length<20){const n=JSON.stringify(q[0]).length;if(part.length&&size+n>1e6)break;size+=n;part.push(q.shift())}
+      const t0=Date.now(),r=await dbCall("write",{store:s.name,kind:s.kind,entries:part,mode,confirm:"RESTORE"},say);
+      ok+=r.written;skip+=r.skipped;r.failed.forEach(id=>bad.push(s.name+"/"+id));
+      const back=part.filter(x=>r.rest.includes(x.id));q.unshift(...back);done+=part.length-back.length;
+      stuck=back.length===part.length?stuck+1:0;if(stuck>8)throw new Error("Roblox terus menolak karena penuh. Coba lagi nanti.");
+      dbBar("fr",done/total);say("Memulihkan "+dbFmt(done)+" dari "+dbFmt(total)+" data · sisa "+dbTime(total-done)+". Jangan tutup halaman ini.");
+      if(r.wait){say("Roblox sedang penuh, menunggu 15 detik…");await dbSleep(15000)}
+      else if(done<total)await dbSleep(Math.max(0,part.length*DB_PACE-(Date.now()-t0)))}}
+    say("Selesai: "+dbFmt(ok)+" data dipulihkan"+(skip?", "+dbFmt(skip)+" dibiarkan karena sudah ada":"")+(bad.length?", "+dbFmt(bad.length)+" gagal ("+bad.slice(0,5).join(", ")+")":"")+".");
+    $("frText").value="";toast(bad.length?"Restore selesai, sebagian gagal.":"Restore selesai.",bad.length>0)
+  }catch(e){say("Restore tidak selesai: "+e.message+(ok?" "+dbFmt(ok)+" data sudah dipulihkan. Aman untuk diulang dengan file yang sama.":""));toast(e.message,1)}dbUi("fr",false)};
 let me=null, savedStr="", ROLES=[];
 
 async function call(p,m="GET",b){
   const r=await fetch(p,{method:m,headers:{"content-type":"application/json"},body:m==="GET"?undefined:JSON.stringify(b||{})});
   const t=await r.text();let j;
   try{j=JSON.parse(t)}catch{throw new Error("Server API tidak merespons dengan benar (HTTP "+r.status+"). Pastikan file api/index.js dan vercel.json sudah terunggah, lalu Redeploy.")}
-  if(!r.ok)throw new Error(j.error||"Gagal");return j}
+  if(!r.ok)throw Object.assign(new Error(j.error||"Gagal"),{status:r.status});return j}
 function toast(text,err){const d=document.createElement("div");d.className="toast"+(err?" err":"");d.textContent=text;$("toasts").appendChild(d);setTimeout(()=>d.remove(),err?7000:3200)}
 
 /* navigasi */
@@ -705,7 +811,7 @@ function go(page){
   if(!PAGES[page])page="beranda";
   document.querySelectorAll("[data-section]").forEach(s=>s.classList.toggle("hidden",s.dataset.section!==page));
   document.querySelectorAll(".nav[data-page]").forEach(n=>n.classList.toggle("on",n.dataset.page===page));
-  const [c,t,s]=PAGES[page];$("crumb").textContent=c;$("ptitle").textContent=t;$("psub").textContent=s;
+  if(page==="data"){dbLoad();loadBackups()}const [c,t,s]=PAGES[page];$("crumb").textContent=c;$("ptitle").textContent=t;$("psub").textContent=s;
   if(page==="update"&&window._updNewest){lsSet("kaiiUpdSeen",window._updNewest);$("updDot").classList.add("hidden")}
   if(location.hash!=="#"+page)history.replaceState(null,"","#"+page);
   window.scrollTo(0,0)}
