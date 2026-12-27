@@ -111,7 +111,7 @@
     <!-- PENGUMUMAN -->
     <section class="page hidden" data-section="pengumuman">
       <div class="card">
-        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 10v4l12 5V5L4 10z"/><path d="M18 9a4 4 0 010 6"/></svg></div><div><h2>Pengumuman</h2><p>Pesan yang bisa tampil untuk pemain.</p></div>
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 10v4l12 5V5L4 10z"/><path d="M18 9a4 4 0 010 6"/></svg></div><div><h2>Pengumuman</h2><p>Tampil di atas layar pemain, sekali untuk tiap pesan baru dan untuk pemain yang baru masuk.</p></div>
           <label class="sw"><input type="checkbox" id="annOn"><i></i></label></div>
         <label class="l">Teks pengumuman <span class="cnt" id="annCnt">0/200</span></label>
         <textarea id="annTxt" maxlength="200" placeholder="Contoh: Event donasi malam ini jam 19.00!"></textarea>
@@ -194,12 +194,12 @@
         </div>
       </div>
       <div class="card">
-        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg></div><div><h2>Title Shop</h2><p>Title yang dijual (harga dalam Robux, maks 40).</p></div></div>
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg></div><div><h2>Title Shop</h2><p>Title siap pakai di tab "Siap pakai" menu Title Shop, maks 40. Harganya satu untuk semua, ikut produk Title Slot.</p></div></div>
         <div id="shopList" class="tlist"></div>
         <button class="btn" id="shopAdd" style="margin-top:12px">+ Tambah title</button>
       </div>
       <div class="card">
-        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7c-2-4-6-4-6-1.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z"/></svg></div><div><h2>Free Title</h2><p>Title gratis untuk semua pemain.</p></div></div>
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7c-2-4-6-4-6-1.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z"/></svg></div><div><h2>Free Title</h2><p>Title siap pakai di tab "Siap pakai" menu Free Title, maks 40.</p></div></div>
         <div id="freeList" class="tlist"></div>
         <button class="btn" id="freeAdd" style="margin-top:12px">+ Tambah title</button>
       </div>
@@ -349,7 +349,7 @@
     <!-- TAMPILAN -->
     <section class="page hidden" data-section="tampilan">
       <div class="card">
-        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div><div><h2>Credit map</h2><p>Teks credit yang tampil di map.</p></div></div>
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div><div><h2>Credit map</h2><p>Teks credit di menu Info Map. Kosong = tidak tampil.</p></div></div>
         <label class="l">Teks credit <span class="cnt" id="crCnt">0/160</span></label>
         <input id="credit" maxlength="160" placeholder="Contoh: Map by Kaii Studio">
       </div>
@@ -357,7 +357,7 @@
         <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div><h2>Background layar</h2><p>ID gambar (Decal/Image) dari create.roblox.com. Kosong/0 = bawaan.</p></div></div>
         <div class="grid2">
           <div><label class="l">Background LiveScreen</label><input id="bgLive" inputmode="numeric" placeholder="ID gambar"></div>
-          <div><label class="l">Background ScreenDonor</label><input id="bgDonor" inputmode="numeric" placeholder="ID gambar"></div>
+          <div><label class="l">Background layar top donor</label><input id="bgDonor" inputmode="numeric" placeholder="ID gambar"></div>
         </div>
       </div>
     </section>
@@ -780,26 +780,24 @@ $("navQ").oninput=()=>{const q=$("navQ").value.trim().toLowerCase();
 $("navQ").onkeydown=e=>{if(e.key==="Enter"){const f=[...document.querySelectorAll(".side .nav[data-page]")].find(n=>!n.classList.contains("hidden"));if(f){go(f.dataset.page);$("navQ").value="";$("navQ").oninput()}}};
 const FX_LABEL={Effect1:"Efek 1",Effect2:"Efek 2",Effect3:"Efek 3",Nuke:"Nuke",Smite:"Smite",BlackHole:"Black Hole"};
 const num=v=>{const n=Math.floor(Number(v));return Number.isFinite(n)&&n>0?n:0};
-function titleRow(list,t,withPrice,onDel){
+function titleRow(list,t){
   const r=document.createElement("div");r.className="trow";
   const c=document.createElement("input");c.type="color";c.value=t.color||"#FFC242";c.dataset.f="color";
-  const n=document.createElement("input");n.placeholder="Nama title";n.maxLength=24;n.value=t.name||"";n.dataset.f="name";
+  const n=document.createElement("input");n.placeholder="Nama title";n.maxLength=20;n.value=t.name||"";n.dataset.f="name";
   r.append(c,n);
-  if(withPrice){const p=document.createElement("input");p.placeholder="Harga R$";p.inputMode="numeric";p.value=t.price||"";p.dataset.f="price";r.append(p)}
   const x=document.createElement("button");x.className="btn x";x.type="button";x.textContent="✕";x.onclick=()=>{r.remove();emptyNote(list);refresh()};
   r.append(x);return r}
 function emptyNote(list){
   let e=list.querySelector(".empty");
   if(!list.querySelector(".trow")){if(!e){e=document.createElement("div");e.className="empty";e.textContent="Belum ada title.";list.appendChild(e)}}
   else if(e)e.remove()}
-function fillTitles(list,arr,withPrice){list.innerHTML="";arr.forEach(t=>list.appendChild(titleRow(list,t,withPrice)));emptyNote(list)}
-function readTitles(list,withPrice){
-  return [...list.querySelectorAll(".trow")].map(r=>{const o={name:r.querySelector('[data-f=name]').value.trim(),color:r.querySelector('[data-f=color]').value.toUpperCase()};
-    if(withPrice)o.price=num(r.querySelector('[data-f=price]').value);return o}).filter(t=>t.name)}
-function addTitle(list,withPrice){
+function fillTitles(list,arr){list.innerHTML="";arr.forEach(t=>list.appendChild(titleRow(list,t)));emptyNote(list)}
+function readTitles(list){
+  return [...list.querySelectorAll(".trow")].map(r=>({name:r.querySelector('[data-f=name]').value.trim(),color:r.querySelector('[data-f=color]').value.toUpperCase()})).filter(t=>t.name)}
+function addTitle(list){
   if(list.querySelectorAll(".trow").length>=40)return toast("Maksimal 40 title.",1);
   const e=list.querySelector(".empty");if(e)e.remove();
-  const r=titleRow(list,{color:"#FFC242"},withPrice);list.appendChild(r);r.querySelector('[data-f=name]').focus();refresh()}
+  const r=titleRow(list,{color:"#FFC242"});list.appendChild(r);r.querySelector('[data-f=name]').focus();refresh()}
 function buildEfek(c){
   $("efekList").innerHTML="";
   Object.keys(FX_LABEL).forEach(k=>{const e=c.effects[k];const d=document.createElement("div");d.className="fx";d.dataset.fx=k;
@@ -807,9 +805,9 @@ function buildEfek(c){
     d.querySelector("b").textContent=FX_LABEL[k];d.querySelector('[data-f=on]').checked=e.enabled;d.querySelector('[data-f=min]').value=e.min;d.querySelector('[data-f=max]').value=e.max;
     $("efekList").appendChild(d)})}
 function readEfek(){const o={};document.querySelectorAll("[data-fx]").forEach(d=>o[d.dataset.fx]={enabled:d.querySelector('[data-f=on]').checked,min:num(d.querySelector('[data-f=min]').value),max:num(d.querySelector('[data-f=max]').value)});return o}
-$("shopAdd").onclick=()=>addTitle($("shopList"),true);
-$("freeAdd").onclick=()=>addTitle($("freeList"),false);
-$("freeList").classList.add("free");
+$("shopAdd").onclick=()=>addTitle($("shopList"));
+$("freeAdd").onclick=()=>addTitle($("freeList"));
+$("shopList").classList.add("free");$("freeList").classList.add("free");
 $("rsGo").onclick=async()=>{const b=$("rsGo");
   if($("rsConfirm").value.trim().toUpperCase()!=="RESTART")return toast("Ketik RESTART dulu.",1);
   if(!confirm("Semua server game akan di-restart dan pemain dipindahkan. Lanjutkan?"))return;
@@ -976,13 +974,13 @@ function fillKit(k){const a=k.absen,l=k.level,s=k.spin,v=(i,x)=>$(i).value=x;
 function read(){  const staff={};document.querySelectorAll("[data-role]").forEach(t=>staff[t.dataset.role]=t.value.split(/\s*\n\s*/).filter(Boolean));
   return{announcement:{enabled:$("annOn").checked,text:$("annTxt").value},staff,donateCash:{saweria:$("saw").value.trim(),sociabuzz:$("soc").value.trim()},game:{welcome:$("welcome").value},
   effects:readEfek(),passes:{vip:num($("pVip").value),vvip:num($("pVvip").value)},shop:readShop(),kit:readKit(),
-  titles:{shop:readTitles($("shopList"),true),free:readTitles($("freeList"),false)},
+  titles:{shop:readTitles($("shopList")),free:readTitles($("freeList"))},
   credits:{text:$("credit").value},screens:{liveScreen:num($("bgLive").value),screenDonor:num($("bgDonor").value)},
   music:{tracks:readTracks(),...sysRead()},stickers:stRead()}}
 function fillConfig(c){
   fillTracks((c.music&&c.music.tracks)||[]);sysFill(c.music);stFill(c.stickers);
   fillShop(c.shop);fillKit(c.kit);buildEfek(c);$("pVip").value=c.passes.vip||"";$("pVvip").value=c.passes.vvip||"";
-  fillTitles($("shopList"),c.titles.shop,true);fillTitles($("freeList"),c.titles.free,false);
+  fillTitles($("shopList"),c.titles.shop);fillTitles($("freeList"),c.titles.free);
   $("credit").value=c.credits.text;$("bgLive").value=c.screens.liveScreen||"";$("bgDonor").value=c.screens.screenDonor||"";
   $("annOn").checked=c.announcement.enabled;$("annTxt").value=c.announcement.text;$("welcome").value=c.game.welcome;
   $("saw").value=c.donateCash.saweria;$("soc").value=c.donateCash.sociabuzz;
