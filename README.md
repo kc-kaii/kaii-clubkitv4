@@ -28,5 +28,8 @@ Untuk menu "Musik bawaan system" API key juga perlu izin DataStore → Entry Rea
 bawaan ke key `systemMusic`, panel membacanya, lalu lagu yang dihapus/diubah dikirim lewat `config.music.removed` / `config.music.edits`
 (diterapkan oleh modul `ReplicatedStorage.Kaii_Module.KaiiModule.KaiiWebMusic`).
 
+Halaman "Stiker" memakai izin yang sama: game menulis daftar stikernya ke key `stickerList`, dan pilihan web dikirim lewat `config.stickers`
+(`items` = tambahan, `removed` = disembunyikan), diterapkan oleh `StickerServer`.
+
 Semua pengaturan web tersimpan di web dan di DataStore, bukan di script. Kalau kit di-update atau script diganti
 (ID bawaan script berbeda), `KaiiWebConfig` tetap membaca DataStore yang sama dan menimpa ID/role script dengan nilai dari web.

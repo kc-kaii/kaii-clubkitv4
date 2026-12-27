@@ -304,3 +304,18 @@ input[type=file]::file-selector-button:hover{background:#2c2c30}
 .dbg input{width:auto;margin-top:3px;flex:none}.dbg b{display:block;font-size:13px}.dbg small{display:block;color:var(--sub);margin-top:2px}
 .dbbar{height:8px;border-radius:99px;background:var(--card2);border:1px solid var(--line);margin-top:14px;overflow:hidden}
 .dbbar i{display:block;height:100%;width:0;border-radius:99px;background:#4f8cff;transition:width .3s}
+
+/* stiker */
+.stadd{display:grid;grid-template-columns:64px 1fr 1fr auto;gap:10px;align-items:center;margin-bottom:14px}
+.stprev{width:64px;height:64px;border-radius:14px;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;overflow:hidden}
+.stprev img{width:56px;height:56px;object-fit:contain}.stprev img:not([src]),.stcard img:not([src]){visibility:hidden}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px;margin:10px 0}
+.stgrid .empty{grid-column:1/-1}
+.stcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;background:var(--card2);border:1px solid var(--line);border-radius:16px;min-width:0}
+.stcard img{width:84px;height:84px;object-fit:contain}
+.stcard b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stcard input{padding:8px 10px;font-size:13px;text-align:center}
+.stcard .btn{width:100%;justify-content:center;padding:8px;font-size:13px;margin-top:auto;color:var(--red)}
+.stcard.off img,.stcard.off b{opacity:.35}.stcard.off .btn{color:var(--green)}
+.stcanvas{width:140px;height:140px;margin-top:12px;border:1px solid var(--line);border-radius:16px;background:var(--card2)}
+@media(max-width:600px){.stadd{grid-template-columns:64px 1fr}.stadd #stName,.stadd .btn{grid-column:1/-1;justify-content:center}}
