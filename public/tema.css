@@ -1,64 +1,166 @@
-/* Tema langit malam biru untuk panel pembeli, panel admin, dan halaman login. Dimuat paling akhir. */
-:root{--bg:#03060f;--card:rgba(15,23,44,.74);--card2:rgba(120,155,230,.08);--line:rgba(150,182,255,.17);--gold:#8fb4ff;--gold2:#fff;--ink:#fff;--sub:#9fadca;--txt:#e9effc;--field:rgba(4,9,22,.62);--soft:rgba(130,165,240,.13)}
-html{background:var(--bg)}
-body{background:transparent}
-/* langit + bintang */
-body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
-body::before{z-index:-2;background:radial-gradient(60% 55% at 12% -5%,#33619f 0,rgba(38,76,134,.55) 40%,transparent 75%),radial-gradient(45% 60% at 100% 28%,rgba(38,34,122,.75),transparent 75%),radial-gradient(40% 40% at 0 100%,rgba(12,52,56,.55),transparent 75%),linear-gradient(180deg,#0a1730,#03060f 65%)}
-body::after{z-index:-1;opacity:.75;background-image:radial-gradient(1.1px 1.1px at 40px 60px,#fff,transparent),radial-gradient(1px 1px at 180px 210px,#cfe0ff,transparent),radial-gradient(1.3px 1.3px at 310px 120px,#fff,transparent),radial-gradient(1px 1px at 420px 330px,#b9d0ff,transparent),radial-gradient(1px 1px at 90px 390px,#fff,transparent),radial-gradient(1.2px 1.2px at 500px 40px,#dbe7ff,transparent);background-size:540px 430px}
+/* Tema onyx + emas champagne untuk panel pembeli, panel admin, dan halaman login (senada dengan papan di game).
+   Dimuat paling akhir. Judul memakai Marcellus, isi memakai Montserrat. */
+:root{--bg:#0b0908;--card:#15110e;--card2:#1b1612;--line:rgba(214,180,118,.17);--line2:rgba(214,180,118,.42);--gold:#d6b476;--gold2:#fae9c4;--ink:#241804;--sub:#a99d8a;--txt:#efe8db;--field:#0c0a08;--soft:rgba(214,180,118,.09);
+  --red:#f08d80;--green:#8fcf9f;--warn:#eeb46a;
+  --metal:linear-gradient(135deg,#f6e2b6,#d6b476 45%,#b08a4c);--serif:Marcellus,Georgia,"Times New Roman",serif;--sans:Montserrat,"Segoe UI",system-ui,sans-serif;
+  --white:#2a2119;--navy:var(--gold2)}
+html{background:var(--bg);color-scheme:dark}
+body{background:radial-gradient(900px 520px at 72% -180px,rgba(214,180,118,.13),transparent 70%),linear-gradient(180deg,#120e0b,#0b0908 520px) no-repeat;color:var(--txt);font-family:var(--sans)}
+::selection{background:var(--gold);color:var(--ink)}
 
-.card,.card.hl,.logincard{background:var(--card);border-color:var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 36px rgba(0,0,0,.22)}
-.card.hl{background:linear-gradient(160deg,rgba(62,108,190,.42),rgba(15,23,44,.76) 62%);border-color:rgba(150,190,255,.3)}
-.logincard{border-radius:28px;background:linear-gradient(180deg,rgba(68,116,196,.5),rgba(14,22,44,.86) 45%)}
-.logincard p,.loginlogo small,.lname span{color:#c3d1ec}
-.loginlogo{border-color:rgba(255,255,255,.14)}
-.biglogo{box-shadow:0 0 0 6px rgba(255,255,255,.1),0 0 0 7px rgba(255,255,255,.2),0 18px 40px rgba(0,0,0,.45)}
-.crumb b{color:#bcd2ff}
+/* judul */
+.topbar h1,.ch h2,.logincard h1,.lname,.modal .mh h3,.side .brand b{font-family:var(--serif);font-weight:400;letter-spacing:.01em}
+.topbar h1{font-size:36px;color:var(--gold2)}
+.topbar h1 .sl{font-family:var(--sans);color:var(--sub)}
+.topbar h1 .sl::before{content:"";display:inline-block;width:7px;height:7px;margin-right:12px;background:var(--gold);transform:rotate(45deg) translateY(-2px)}
+.ch h2{font-size:22px;color:var(--gold2)}
+.crumb b{color:var(--gold)}
+.topbar{padding-bottom:20px;border-bottom:1px solid var(--line)}
+
+/* kartu */
+.card,.card.hl{background:linear-gradient(180deg,#1a1511,#13100d);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.logincard,.card.hl{position:relative;border-color:var(--line2);background:linear-gradient(165deg,#2a2118,#15110e 58%)}
+/* bingkai ganda dengan permata di sudut */
+.logincard::before,.card.hl::before{content:"";position:absolute;inset:7px;border:1px solid var(--line);border-radius:4px;pointer-events:none}
+.logincard::after,.card.hl::after{content:"";position:absolute;inset:3px;pointer-events:none;background-image:radial-gradient(circle,var(--gold) 0 2.6px,transparent 3px),radial-gradient(circle,var(--gold) 0 2.6px,transparent 3px),radial-gradient(circle,var(--gold) 0 2.6px,transparent 3px),radial-gradient(circle,var(--gold) 0 2.6px,transparent 3px);
+  background-size:9px 9px;background-position:0 0,100% 0,0 100%,100% 100%;background-repeat:no-repeat}
+.logincard{max-width:430px;padding:38px 36px 30px;border-radius:10px;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.logincard h1{font-size:26px;color:var(--gold2)}
+.logincard p{color:var(--sub)}
+.logincard .btn{width:100%;justify-content:center;padding:13px 18px}
+.loginlogo{border-color:var(--line)}
+.loginlogo small{color:var(--sub);letter-spacing:.04em}
+.lname{font-size:30px;color:var(--gold2)}.lname span{font-weight:400;color:var(--gold)}
+.biglogo{background:var(--metal);box-shadow:0 0 0 2px var(--gold),0 0 0 7px #17120e,0 0 0 8px var(--line2),0 20px 44px rgba(0,0,0,.55)}
+.biglogo b,.logo{font-family:var(--serif);font-weight:400;color:var(--ink)}
 
 /* isian */
-input,textarea,select{background:var(--field)}
-select option{background:#10182c;color:#fff}
-input::placeholder,textarea::placeholder{color:#8593b3}
-input:focus,textarea:focus,select:focus{border-color:#7ea6f5;box-shadow:0 0 0 3px rgba(110,160,255,.2)}
-input[type=range]{background:transparent;accent-color:#7ea6f5}
-label.l,.anorm,.induk label:not(.sw):not(.l){color:#c0cce6}
-code{background:var(--field);color:#cfe0ff}
-input[type=file]::file-selector-button{background:var(--soft)}
-input[type=file]::file-selector-button:hover{background:rgba(130,165,240,.25)}
+input,textarea,select{background:var(--field);border-color:rgba(214,180,118,.2);border-radius:8px}
+select option{background:#17120e;color:var(--txt)}
+input::placeholder,textarea::placeholder{color:#897e6d}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,180,118,.16)}
+input[type=range]{background:transparent;accent-color:var(--gold)}
+input[type=checkbox]{accent-color:var(--gold)}
+label.l,.anorm,.induk label:not(.sw):not(.l){color:#cfc4b1}
+code{overflow-wrap:anywhere;background:var(--field);border-color:var(--line);color:var(--gold2)}
+input[type=file]::file-selector-button{background:var(--soft);border-color:var(--line);border-radius:6px}
+input[type=file]::file-selector-button:hover{background:rgba(214,180,118,.2)}
 
 /* tombol */
-.btn,.induk main button.ghost:not(.btn):not(.icbtn):not(.nav){background:var(--soft);color:#eef3ff;border:1px solid var(--line)}
-.btn:hover{border-color:rgba(160,195,255,.45)}
-.btn.gold,.induk main button:not(.btn):not(.icbtn):not(.nav):not(.ghost):not(.danger),.induk .logincard button:not(.btn){background:linear-gradient(180deg,#3f78dd,#2458c0);color:#fff;border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
-.btn.gold:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 24px rgba(50,110,230,.45)}
-.icbtn{background:#fff;color:#0b1326}
-.icbtn.ghost{background:var(--soft);color:#dbe6ff}
-.sw i{background:rgba(140,165,220,.28)}
-.sw input:checked+i{background:#4a83e6}.sw input:checked+i::after{background:#fff}
+.btn,.induk main button:not(.btn):not(.icbtn):not(.nav),.induk .logincard button:not(.btn){border-radius:8px}
+.btn,.induk main button.ghost:not(.btn):not(.icbtn):not(.nav){background:var(--soft);color:var(--gold2);border:1px solid rgba(214,180,118,.26)}
+.btn:hover{border-color:var(--gold);background:rgba(214,180,118,.15)}
+.btn.gold,.induk main button:not(.btn):not(.icbtn):not(.nav):not(.ghost):not(.danger),.induk .logincard button:not(.btn){background:var(--metal);color:var(--ink);border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.btn.gold:hover,.induk main button:not(.btn):not(.icbtn):not(.nav):not(.ghost):not(.danger):hover{filter:brightness(1.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 22px rgba(0,0,0,.4)}
+.btn:focus-visible,.icbtn:focus-visible,.induk main button:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.icbtn{background:var(--metal);color:var(--ink)}
+.icbtn.ghost{background:var(--soft);color:var(--gold2);border-color:var(--line)}
+.sw i{background:#3a3128}
+.sw i::after{background:#d9cfbe}
+.sw input:checked+i{background:var(--gold)}.sw input:checked+i::after{background:var(--ink)}
+.sw input:focus-visible+i{outline:2px solid var(--gold2);outline-offset:2px}
 
 /* ikon dan baris */
-.ic,.stat .ic{background:linear-gradient(180deg,rgba(110,160,245,.38),rgba(60,100,190,.24));border-color:rgba(160,195,255,.28);color:#fff}
-.step .n{background:var(--soft);color:#c3d1ec}
-.step.done .n{background:#fff;color:#0b1326}
-.chip,.vtag,.pill,.induk .tag{background:var(--soft)}
-.pill.ok,.vtag.ok,.induk .tag.ok{background:rgba(40,150,95,.2);border-color:rgba(95,220,146,.35)}
-.pill.warn,.vtag.old{background:rgba(240,160,75,.16);border-color:rgba(240,160,75,.4)}
-.induk .tag.bad,.induk main button.danger:not(.btn):not(.icbtn):not(.nav){background:rgba(255,90,100,.14);border-color:rgba(255,107,107,.35);color:#ff8f8f}
-.filerow,.induk .item,.lsprev,.induk .newbox{background:var(--card2);border-color:var(--line)}
-.filerow .fi{background:var(--soft)}
-.induk #ulist>div>div:last-child:not(.item){background:rgba(8,14,30,.5);border-color:var(--line)}
+.ic,.stat .ic{background:radial-gradient(circle at 50% 20%,#33281c,#1a1511);border-color:var(--line2);color:var(--gold)}
+.stat,.step,.role,.fx,details,.filerow,.induk .item,.lsprev,.induk .newbox,.stcard,.dbg label{background:var(--card2);border-color:var(--line);border-radius:10px}
+.stat b{font-weight:700;color:var(--gold2)}
+.step .n{background:none;border:1px solid var(--line2);color:var(--gold);font-family:var(--serif);font-weight:400;font-size:15px}
+.step.done .n{background:var(--metal);border:0;color:var(--ink)}.step.done b{color:var(--gold2)}
 .step .btn{white-space:nowrap}
+.chip,.vtag,.pill,.induk .tag{background:var(--soft);border-color:var(--line);color:var(--sub)}
+.chip{color:var(--gold2)}
+.pill.ok,.vtag.ok,.induk .tag.ok{background:rgba(110,190,135,.12);border-color:rgba(143,207,159,.35);color:var(--green)}
+.pill.warn,.vtag.old{background:rgba(238,180,106,.12);border-color:rgba(238,180,106,.4);color:var(--warn)}
+.induk .tag.bad,.induk main button.danger:not(.btn):not(.icbtn):not(.nav){background:rgba(240,120,105,.12);border-color:rgba(240,141,128,.35);color:var(--red)}
+.induk .tag.plus{background:var(--metal);border-color:transparent;color:var(--ink)}
+.induk .key,.howto b{color:var(--gold2)}
+.filerow .fi{background:var(--soft)}
+.filerow .fi svg{stroke:var(--gold)}
+.filerow.lock{border-color:var(--line2);background:linear-gradient(100deg,rgba(214,180,118,.17),var(--card2))}
+.filerow.lock .fi svg{stroke:var(--gold2)}
+.induk .newbox{border-color:var(--line2)}
+.induk #ulist>div>div:last-child:not(.item){background:#110e0b;border-color:var(--line);border-radius:0 0 10px 10px}
+summary::after{color:var(--gold)}
+details .dbody,.desc,.news li,.howto ol{color:#d5cbba}
+.dbbar i{background:var(--metal)}
+.maint,.warnbar{background:rgba(238,180,106,.12);border-color:rgba(238,180,106,.4);color:#f6d3a0;border-radius:10px}
 
 /* melayang */
-.savebar .in{background:rgba(18,30,60,.96);border-color:rgba(150,190,255,.4)}
-.toast{background:#111b33}
-.modal{background:linear-gradient(180deg,#1c2f57,#0e172d 40%);border-color:rgba(150,190,255,.3)}
-.modalbg{background:rgba(2,5,14,.7)}
-.modal .mf{background:rgba(6,11,25,.6)}
-.modal .lead .fi{background:#fff}
-*{scrollbar-color:#3b4d78 transparent}
-::-webkit-scrollbar-thumb{background:#33436a;background-clip:padding-box}
-/* paket v5Plus */
-.induk .tag.plus{background:rgba(243,189,85,.16);border-color:rgba(255,214,130,.45);color:#ffd98a}
-.filerow.lock{border-color:rgba(255,214,130,.4);background:linear-gradient(100deg,rgba(255,205,110,.14),var(--card2))}
-.filerow.lock .fi svg{stroke:#ffd98a}
+.savebar .in{background:rgba(29,23,18,.97);border-color:var(--line2);border-radius:12px}
+.toast{background:#1d1712;border-color:var(--line);border-left-color:var(--green);border-radius:8px}
+.toast.err{border-left-color:var(--red)}
+.modal{background:linear-gradient(180deg,#261e16,#15110e 40%);border-color:var(--line2);border-radius:12px}
+.modalbg{background:rgba(5,4,3,.74)}
+.modal .mh .icbtn{color:var(--gold2);border-color:var(--line2)}
+.modal .mf{background:#110e0b}
+.modal .lead .fi{background:var(--metal);border-radius:10px}
+.modal .lead .fi svg{stroke:var(--ink)}
+.modal .lead p{color:#d5cbba}
+
+/* ===== menu samping ===== */
+.side{border-color:var(--line2);border-radius:14px;background:linear-gradient(180deg,#241c15,#14100d 34%,#0f0c0a);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.side :focus-visible,.sbmenu:focus-visible,.sbrail :focus-visible{outline-color:var(--gold2)}
+.side .brand .logo{background:var(--metal);color:var(--ink);box-shadow:0 0 0 1px var(--gold),0 0 0 4px #1b1510,0 0 0 5px var(--line2)}
+.side .brand b{font-size:18px;font-weight:400;color:var(--gold2)}
+.side .brand{padding:4px 0 14px 4px;gap:13px}
+.side .brand small,.sbinfo small,.sbring small{color:var(--sub)}
+.sbtoggle,.sbfind{border-color:var(--line);background:var(--soft);color:var(--gold)}
+.sbtoggle:hover,.sbfind:hover{background:rgba(214,180,118,.22)}
+.side .sidesearch svg{stroke:var(--gold)}
+.side .sidesearch input{border-radius:8px;background:rgba(0,0,0,.35);border-color:var(--line);color:var(--txt)}
+.side .sidesearch input::placeholder{color:#a2967f}
+.side .sidesearch input:focus{border-color:var(--gold)}
+.side .sidesearch kbd{font-family:var(--sans);color:var(--sub);background:var(--soft);border-radius:5px}
+.side .navlabel{color:#a68c5e;font-weight:600}
+.side .nav{border-color:transparent;border-radius:8px;background:none;box-shadow:none;color:#cdc2b0;font-weight:500}
+.side .nav svg{color:#a68c5e}
+.side .nav:hover{background:var(--soft);color:var(--gold2)}
+.side .nav.on{color:var(--gold2);font-weight:600}
+.side .nav.on svg{color:var(--gold);stroke:currentColor;background:none;border:0}
+.side .nav .dot,.side .nav.on .dot{background:var(--warn);box-shadow:0 0 0 3px rgba(238,180,106,.18)}
+.sbind{border-radius:8px 0 0 8px;box-shadow:inset 2px 0 0 var(--gold)}
+.sbstat{color:#cdc2b0}
+.sbstat:hover{background:var(--soft);border-color:transparent}
+.sbstat i{box-shadow:none;width:7px;height:7px;flex-basis:7px;border-radius:0;transform:rotate(45deg)}
+.sbstat b{color:var(--gold2);background:var(--soft);border-radius:5px}
+.sbring{border-color:var(--line2);border-radius:10px;background:linear-gradient(100deg,rgba(214,180,118,.14),transparent)}
+.sbring .ring{background:conic-gradient(var(--gold) calc(var(--p,0)*1%),rgba(214,180,118,.16) 0)}
+.sbring .ring::before{background:#1a1510}
+.sbring .ring svg{color:var(--gold)}
+.sbring b,.sbinfo b{color:var(--gold2)}
+.sbring button{border-radius:6px;color:var(--ink);background:var(--metal)}
+.sbfoot{border-top-color:var(--line)}
+.sbava{background:var(--metal);color:var(--ink)}
+.sbava i{border-color:#120f0c}
+.sbfoot #logout{color:var(--sub)}
+.sbfoot #logout:hover{background:var(--soft);color:var(--gold2)}
+.side .sbrail{border-radius:10px}
+.sbrail button{background:none;color:#bfae8d}
+.sbrail button:hover{background:rgba(214,180,118,.16);color:var(--gold2)}
+.sbrail button.on{background:rgba(214,180,118,.16);color:var(--gold2);box-shadow:0 0 0 1px var(--gold)}
+.sbrail .top,.sbrail .top:hover{border-radius:8px;background:var(--metal);color:var(--ink);box-shadow:none}
+.sbrail em{color:#bfae8d;font-weight:600}
+#sbtip{background:#1d1712;border-color:var(--line2);border-radius:6px;color:var(--gold2)}
+@keyframes sbflash{0%,60%{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,180,118,.2)}}
+
+@media(min-width:861px){
+  .topbar>div:first-of-type{flex:1 1 0;min-width:0}
+  html.sbmini .side{border-radius:38px}
+  html.sbmini .sbtoggle{background:var(--metal);color:var(--ink)}
+  html.sbmini .side .navlabel{background:var(--line2)}
+  html.sbmini .sbind{box-shadow:0 0 0 1px var(--gold)}
+  html.sbmini .sbind::before{background:var(--gold)}
+}
+@media(max-width:860px){
+  .side{background:linear-gradient(180deg,#241c15,#14100d 34%,#0f0c0a)}
+  .sbdim{background:rgba(5,4,3,.72)}
+  .sbmenu{border-radius:10px;border-color:var(--line2);background:#1d1712;color:var(--gold)}
+  .topbar h1{font-size:28px}
+  .logincard{padding:32px 24px 26px}
+}
+
+/* scrollbar */
+*{scrollbar-color:#54452e transparent}
+::-webkit-scrollbar-thumb{background:#4a3d2a;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#6d5a3b;background-clip:padding-box}
+@media(prefers-reduced-motion:reduce){.page,.logincard,.modal,.modalbg,.toast{animation:none}}
