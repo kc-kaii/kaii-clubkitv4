@@ -319,3 +319,10 @@ input[type=file]::file-selector-button:hover{background:#2c2c30}
 .stcard.off img,.stcard.off b{opacity:.35}.stcard.off .btn{color:var(--green)}
 .stcanvas{width:140px;height:140px;margin-top:12px;border:1px solid var(--line);border-radius:16px;background:var(--card2)}
 @media(max-width:600px){.stadd{grid-template-columns:64px 1fr}.stadd #stName,.stadd .btn{grid-column:1/-1;justify-content:center}}
+/* notif donasi */
+.copyrow{display:flex;gap:8px}.copyrow input{flex:1;min-width:0;text-overflow:ellipsis}.copyrow .btn{flex:none}
+.donhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 10px}
+.donlog{color:var(--sub);font-size:13px}
+.donrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.donrow b,.donrow span{color:var(--txt);overflow-wrap:anywhere}.donrow span{font-weight:700}.donrow small{grid-column:1/-1;font-size:12px;overflow-wrap:anywhere}
+.donrow.bad small{color:var(--red)}

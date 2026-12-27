@@ -100,6 +100,7 @@
             <li>Buka <code>create.roblox.com</code> → <b>Open Cloud → API Keys → Create API Key</b>.</li>
             <li>Access Permissions: pilih <code>universe-datastores</code> → game kamu.</li>
             <li>Operasi: <code>objects:list</code>, <code>objects:read</code>, <code>objects:create</code>, <code>objects:update</code>, dan <code>control:create</code>.</li>
+            <li>Tambah satu lagi: <code>universe-messaging-service</code> → game kamu → operasi <code>publish</code> (untuk notif donasi dan restart server).</li>
             <li>Security → Accepted IP Addresses: <code>0.0.0.0/0</code>.</li>
             <li><b>Save &amp; Generate Key</b>, salin key-nya, tempel di kolom di atas.</li>
           </ol></div>
@@ -122,12 +123,34 @@
     <!-- DONATE CASH -->
     <section class="page hidden" data-section="donate">
       <div class="card">
-        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/></svg></div><div><h2>Donate Cash</h2><p>Link yang tampil di menu Donate → CASH.</p></div></div>
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/></svg></div><div><h2>1. Tempel link donasimu</h2><p>Tampil di menu Donate → CASH di dalam game.</p></div></div>
         <div class="grid2">
           <div><label class="l">Link Saweria</label><input id="saw" placeholder="https://saweria.co/namamu"><div class="hint" id="sawH"></div></div>
           <div><label class="l">Link SociaBuzz</label><input id="soc" placeholder="https://sociabuzz.com/namamu/donate"><div class="hint" id="socH"></div></div>
         </div>
-        <div class="hint" style="margin-top:12px">Link harus diawali <code>https://</code>. Kosongkan kalau tidak dipakai.</div>
+        <div class="hint" style="margin-top:12px">Link harus diawali <code>https://</code>. Kosongkan kalau tidak dipakai. Setelah diisi, tekan Simpan lalu "Kirim ke game".</div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3A4 4 0 0011 18.7l1-1"/></svg></div><div><h2>2. Pasang alamat notif</h2><p>Supaya donasi muncul di game. Cukup sekali, tanpa GitHub atau Vercel.</p></div></div>
+        <div class="grid2">
+          <div><label class="l" for="hkSaw">Untuk Saweria</label><div class="copyrow"><input id="hkSaw" readonly><button class="btn" data-copy="hkSaw">Salin</button></div>
+            <div class="hint">Tempel di Saweria → Integrasi → Webhook, lalu nyalakan.</div></div>
+          <div><label class="l" for="hkSoc">Untuk SociaBuzz</label><div class="copyrow"><input id="hkSoc" readonly><button class="btn" data-copy="hkSoc">Salin</button></div>
+            <div class="hint">Tempel di SociaBuzz → Integrasi → Webhook, lalu nyalakan. Kalau diminta token, isi bebas.</div></div>
+        </div>
+        <div class="hint" style="margin-top:12px">Jangan bagikan alamat ini. Siapa pun yang punya bisa mengirim donasi palsu ke game.</div>
+        <details>
+          <summary>Alamat bocor?</summary>
+          <div class="dbody">Buat alamat baru, lalu tempel ulang di Saweria dan SociaBuzz. Alamat lama langsung mati.<div style="margin-top:12px"><button class="btn" id="hkNew">Buat alamat baru</button></div></div>
+        </details>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><div><h2>3. Tes ke game</h2><p>Buka game dulu di Roblox (bukan Studio), lalu tekan tombol ini.</p></div></div>
+        <button class="btn gold" id="hkTest">Kirim donasi percobaan</button>
+        <div class="hint">Popup "Tester Rp10.000" muncul di semua server yang sedang buka. Tidak masuk papan Top Cash.</div>
+        <div class="hint">Kalau ditolak karena izin, tambahkan <code>universe-messaging-service</code> → operasi <code>publish</code> di API key kamu.</div>
+        <div class="donhead"><b>Donasi terakhir</b><button class="btn" id="hkLoad">Muat ulang</button></div>
+        <div id="hkLog" class="donlog"></div>
       </div>
     </section>
 
@@ -462,7 +485,7 @@ const PAGES={
   beranda:["Beranda","Panel kamu","Status koneksi dan langkah awal."],
   game:["Game","Hubungkan game","Universe ID dan API key Open Cloud."],
   pengumuman:["Pengumuman","Pengumuman","Pesan untuk pemain di game."],
-  donate:["Donate Cash","Donate Cash","Link Saweria dan SociaBuzz di menu Donate."],
+  donate:["Donate Cash","Donate Cash","Setup Saweria dan SociaBuzz dalam 3 langkah."],
   staff:["Staff & Role","Staff & Role","Daftar username Roblox untuk tiap role."],
   efek:["Efek Donasi","Efek donasi","Rentang Robux untuk tiap efek."],
   vip:["VIP & Title","VIP, Title Shop & Free Title","Gamepass dan daftar title."],
@@ -907,12 +930,27 @@ async function call(p,m="GET",b){
   if(!r.ok)throw Object.assign(new Error(j.error||"Gagal"),{status:r.status});return j}
 function toast(text,err){const d=document.createElement("div");d.className="toast"+(err?" err":"");d.textContent=text;$("toasts").appendChild(d);setTimeout(()=>d.remove(),err?7000:3200)}
 
+/* notif donasi */
+function paintHook(t){$("hkSaw").value=location.origin+"/api/hook/saweria/"+t;$("hkSoc").value=location.origin+"/api/hook/sociabuzz/"+t}
+function paintDon(list){const box=$("hkLog");box.innerHTML="";
+  if(!list.length){box.textContent="Belum ada donasi yang masuk lewat alamat ini.";return}
+  list.forEach(d=>{const r=document.createElement("div");r.className="donrow"+(d.error?" bad":"");
+    const a=document.createElement("b"),b=document.createElement("span"),c=document.createElement("small");
+    a.textContent=d.name;b.textContent="Rp"+Number(d.amount||0).toLocaleString("id-ID");
+    c.textContent=(d.source==="saweria"?"Saweria":"SociaBuzz")+" · "+fmt(d.at)+(d.test?" · tes":"")+(d.error?" · Gagal: "+d.error+(d.fields?" (isi kiriman: "+d.fields.join(", ")+")":""):" · Terkirim");
+    r.append(a,b,c);box.append(r)})}
+async function loadHook(){if(!me)return;try{const r=await call("/api/anak/donasi","GET");paintHook(r.hook);paintDon(r.log)}catch(e){toast(e.message,1)}}
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{const i=$(b.dataset.copy);if(!i.value)return;try{await navigator.clipboard.writeText(i.value);toast("Alamat tersalin.")}catch{i.focus();i.select();toast("Alamat sudah dipilih. Salin manual.")}});
+$("hkLoad").onclick=loadHook;
+$("hkNew").onclick=async()=>{if(!confirm("Buat alamat baru? Alamat lama langsung mati dan harus diganti di Saweria dan SociaBuzz."))return;try{paintHook((await call("/api/anak/donasi/baru","POST",{})).hook);toast("Alamat baru dibuat. Tempel ulang di Saweria dan SociaBuzz.")}catch(e){toast(e.message,1)}};
+$("hkTest").onclick=async()=>{const b=$("hkTest");b.disabled=true;try{await call("/api/anak/donasi/tes","POST",{});toast("Terkirim. Lihat popup di game.")}catch(e){toast(e.message,1)}b.disabled=false};
+
 /* navigasi */
 function go(page){
   if(!PAGES[page])page="beranda";
   document.querySelectorAll("[data-section]").forEach(s=>s.classList.toggle("hidden",s.dataset.section!==page));
   document.querySelectorAll(".nav[data-page]").forEach(n=>n.classList.toggle("on",n.dataset.page===page));
-  if(page==="data"){dbLoad();loadBackups()}const [c,t,s]=PAGES[page];$("crumb").textContent=c;$("ptitle").textContent=t;$("psub").textContent=s;
+  if(page==="data"){dbLoad();loadBackups()}if(page==="donate")loadHook();const [c,t,s]=PAGES[page];$("crumb").textContent=c;$("ptitle").textContent=t;$("psub").textContent=s;
   if(page==="update"&&window._updNewest){lsSet("kaiiUpdSeen",window._updNewest);$("updDot").classList.add("hidden")}
   if(location.hash!=="#"+page)history.replaceState(null,"","#"+page);
   window.scrollTo(0,0)}
