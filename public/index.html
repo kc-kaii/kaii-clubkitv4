@@ -1033,7 +1033,7 @@ $("logout").onclick=async()=>{try{await call("/api/logout","POST")}catch{}locati
 window.addEventListener("beforeunload",e=>{if(me&&JSON.stringify(read())!==savedStr){e.preventDefault();e.returnValue=""}});
 
 async function enter(){
-  me=await call("/api/anak/me");ROLES=me.roles;
+  me=await call("/api/anak/me");if(me.kit==="summit"){me=null;location.replace("/summit");return}ROLES=me.roles;
   $("login").classList.add("hidden");$("app").classList.remove("hidden");
   buildRoles();fillConfig(me.config);paintMe();
   const mb=$("maintBar");mb.classList.toggle("hidden",!me.maintenance);if(me.maintenance)mb.textContent="🛠 Maintenance: "+me.maintenance.message+" — kamu bisa melihat panel, tapi belum bisa menyimpan atau mengirim.";

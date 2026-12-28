@@ -28,8 +28,9 @@ const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "
 
 http.createServer((req, res) => {
   const url = new URL(req.url, "http://x");
-  if (url.pathname.startsWith("/api/")) return handle(req, res, store);
-  const file = url.pathname === "/" ? "index.html" : (url.pathname === "/induk" || url.pathname === "/admin") ? "induk.html" : url.pathname.slice(1);
+  if (url.pathname === "/licenses.json") req.url = "/api/license";
+  if (req.url.startsWith("/api/")) return handle(req, res, store);
+  const file = url.pathname === "/" ? "index.html" : (url.pathname === "/induk" || url.pathname === "/admin") ? "induk.html" : url.pathname === "/summit" ? "summit.html" : url.pathname.slice(1);
   const full = path.join(PUB, file);
   if (!full.startsWith(PUB) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) { res.writeHead(404); return res.end("404"); }
   res.writeHead(200, { "content-type": MIME[path.extname(full)] || "application/octet-stream", "x-content-type-options": "nosniff" });

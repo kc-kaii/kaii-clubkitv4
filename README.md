@@ -1,7 +1,13 @@
 # Kaii Web Panel (GitHub + Vercel)
 
 - **Admin** (`/admin`, alamat lama `/induk` tetap bisa): pembuat system — buat dan nonaktifkan key pembeli.
-- **Anak** (`/`): pembeli login dengan key, atur config, tekan "Kirim ke game".
+- **Anak CLUB KIT** (`/`): pembeli login dengan key `KAII-…`, atur config, tekan "Kirim ke game".
+- **Anak SUMMIT KIT** (`/summit`): sama, untuk key `SUMMIT-…`. Key yang dipakai di halaman kit lain otomatis diarahkan.
+
+Jenis kit dipilih di admin saat membuat key (`kit`: `club` atau `summit`). Key, file, dan lisensi lama tanpa `kit` dianggap CLUB KIT.
+Pengaturan SUMMIT KIT ada di `lib/summit.js`; di game dipasang lewat `roblox/pasang-summit.lua`.
+Lisensi CLUB: `/licenses.json`. Lisensi SUMMIT: admin membaca dan menulis langsung `licenses-obstacle.json` di repo `kc-kaii/kc-summitkit` (`lib/github.js`).
+Untuk itu isi `KAII_GITHUB_TOKEN` di Vercel: fine-grained token, hanya repo `kc-summitkit`, izin **Contents: Read and write**.
 
 ## Struktur
 - `public/` tampilan (index.html = anak, induk.html = induk)

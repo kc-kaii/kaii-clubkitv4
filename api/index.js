@@ -14,6 +14,10 @@ module.exports = async (req, res) => {
   // Pulihkan path asli (/api/induk/login) dari parameter ?p=
   const u = new URL(req.url, "http://x");
   const p = u.searchParams.get("p");
-  if (p !== null) req.url = "/api/" + p.replace(/^\/+/, "");
+  if (p !== null) {
+    u.searchParams.delete("p"); // parameter lain (misalnya ?kit=summit) tetap diteruskan
+    const q = u.searchParams.toString();
+    req.url = "/api/" + p.replace(/^\/+/, "") + (q ? "?" + q : "");
+  }
   return handle(req, res, store);
 };
