@@ -225,6 +225,57 @@
       </div>
     </section>
 
+    <section class="page hidden" data-section="race">
+      <div class="card" data-sec="race" data-h="Race|Pengaturan awal balapan. Admin race tetap bisa mengubahnya di dalam game.|run">
+        <div class="grid3">
+          <div><label class="l">Mode awal</label><select data-c="race.mode"><option>Solo</option><option>Team</option><option>Liga Solo</option><option>Liga Team</option></select></div>
+          <div><label class="l">Jumlah lap</label><input type="number" data-c="race.laps" placeholder="3"></div>
+          <div><label class="l">Kecepatan lari</label><input type="number" data-c="race.speed" placeholder="50"></div>
+          <div><label class="l">Waktu daftar (detik)</label><input type="number" data-c="race.register" placeholder="30"></div>
+          <div><label class="l">Hitungan mulai (detik)</label><input type="number" data-c="race.countdown" placeholder="5"></div>
+          <div><label class="l">Selesai setelah … juara (Solo)</label><input type="number" data-c="race.winners" placeholder="3"></div>
+          <div><label class="l">Selesai setelah … juara (Liga Solo)</label><input type="number" data-c="race.ligaWinners" placeholder="10"></div>
+        </div>
+        <div class="hint">Waktu daftar 0 = pendaftaran terbuka sampai admin menekan Play.</div>
+        <label class="l">Nama tim, satu per baris</label><textarea data-c="race.teams" data-join="&#10;" rows="3" placeholder="Tim Kaii"></textarea>
+        <div class="grid2">
+          <div><label class="l">Poin Liga Solo, mulai dari juara 1</label><input data-c="race.ligaPoints" data-join=", " placeholder="100, 80, 60"></div>
+          <div><label class="l">Poin tim, mulai dari juara 1</label><input data-c="race.teamPoints" data-join=", " placeholder="100, 80, 60"></div>
+        </div>
+        <div class="hint">Maksimal 20 juara; sisanya 0 poin. Kalau balapan sedang berjalan, perubahan dipakai setelah balapan itu di-Stop. Perlu kit versi terbaru.</div>
+      </div>
+    </section>
+
+    <section class="page hidden" data-section="dance">
+      <div class="card" data-sec="dance" data-h="Dance|Gerakan tambahan dan Sync Dance.|walk">
+        <label class="anorm"><input type="checkbox" data-c="dance.sync"><span>Izinkan Sync Dance (menari mengikuti pemain lain)</span></label>
+        <div class="grid3">
+          <div><label class="l" for="daId">ID animasi</label><input id="daId" inputmode="numeric" placeholder="contoh 115726207084687"></div>
+          <div><label class="l" for="daName">Nama gerakan</label><input id="daName" maxlength="50" placeholder="Nama gerakan"></div>
+          <div><label class="l" for="daTab">Masuk ke tab</label><select id="daTab"><option>Dance</option><option>Emote</option></select></div>
+        </div>
+        <div style="margin-top:12px"><button id="daAdd" class="btn" type="button">Tambah gerakan</button></div>
+        <div id="daExtra" class="songs"></div>
+        <div class="hint">Pakai ID animasi, bukan ID emote di Marketplace. Animasinya harus milik pemilik game, kalau tidak Roblox tidak memutarnya.</div>
+      </div>
+      <div class="card" data-h="Gerakan bawaan kit|Sembunyikan gerakan yang tidak kamu mau. Ikut sakelar Dance di atas.|walk">
+        <div class="addrow" style="flex-wrap:wrap"><input id="daFind" style="flex:1 1 200px;width:auto" placeholder="Cari gerakan" aria-label="Cari gerakan"><select id="daShow" style="flex:0 1 170px;width:auto" aria-label="Saring gerakan"><option value="">Semua</option><option>Dance</option><option>Emote</option><option value="off">Disembunyikan</option></select><button id="daLoad" class="btn" type="button">Muat daftar</button></div>
+        <div id="daSystem" class="songs"><div class="empty">Tekan Muat daftar. Game menulis daftarnya saat server dibuka.</div></div>
+        <div class="hint" id="daCount">Perlu kit versi terbaru.</div>
+      </div>
+    </section>
+
+    <section class="page hidden" data-section="carry">
+      <div class="card" data-sec="carry" data-h="Carry|Jenis gendong dan gandeng yang boleh dipakai pemain.|people">
+        <div class="grid2" id="carries"></div>
+        <div class="grid2">
+          <div><label class="l">Jarak maksimal (stud)</label><input type="number" data-c="carry.distance" placeholder="8"></div>
+          <div><label class="l">Batas waktu menjawab (detik)</label><input type="number" data-c="carry.timeout" placeholder="8"></div>
+        </div>
+        <div class="hint">Tombol yang dimatikan hilang dari panel carry di game. Tombol Auto Carry diatur di halaman Menu Game. Perlu kit versi terbaru.</div>
+      </div>
+    </section>
+
     <section class="page hidden" data-section="tampilan">
       <div class="card" data-sec="look" data-h="Tampilan awal|Untuk pemain yang belum pernah mengubah pengaturannya sendiri.|drop">
         <div class="grid2">
@@ -271,7 +322,7 @@ const $=id=>document.getElementById(id),all=(q,r=document)=>[...r.querySelectorA
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const IC={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',file:'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/>',
   game:'<rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4"/>',flag:'<path d="M3 20l6-10 4 6 2-3 6 7z"/><path d="M9 10V3l5 2-5 2"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
-  note:'<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 007 0M9 9.5v.01M15 9.5v.01"/>',grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',drop:'<path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 01-13 0C5.5 10 12 3 12 3z"/>',
+  walk:'<circle cx="13" cy="4.5" r="2"/><path d="M5 8l5 1.5h5L20 6M12 9.5V14l-4 6.5M12 14l5 2.5-1 4"/>',note:'<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 007 0M9 9.5v.01M15 9.5v.01"/>',grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',drop:'<path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 01-13 0C5.5 10 12 3 12 3z"/>',
   horn:'<path d="M4 10v4l12 5V5L4 10z"/><path d="M18 9a4 4 0 010 6"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .6 3.2 2.3 3.5 5.2"/>',
   crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/>',run:'<path d="M4 17h9M2 12h9M5 7h7"/><path d="M15 6l6 6-6 6"/>',live:'<circle cx="12" cy="12" r="3"/><path d="M6 6a8.5 8.5 0 000 12M18 6a8.5 8.5 0 010 12"/>',
   chart:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',reload:'<path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 4v4h-4"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3A4 4 0 0011 18.7l1-1"/>',check:'<path d="M5 12l5 5L20 7"/>',send:'<path d="M5 12l14-7-5 14-2-6-7-1z"/>'};
@@ -285,10 +336,10 @@ const PAGES={
   donasi:["Donasi","Donasi","Efek dan pengumuman donasi.","coin",["donation"]],coil:["Coil","Kecepatan coil","Kecepatan jalan dan coil.","run",["coil"]],
   streamer:["Streamer Pro","Streamer Pro","Aturan efek streamer.","live",["streamer"]],discord:["Discord","Laporan Discord","Webhook milikmu.","horn",["discord"]],
   komunitas:["Komunitas","Komunitas","Group Roblox game kamu.","people",["community"]],musik:["Musik","Musik","Lagu di menu musik game.","note",["music"]],
-  stiker:["Stiker","Stiker","Gambar dan suara stiker.","smile",["stickers"]],menu:["Menu Game","Menu Game","Tombol yang terlihat pemain.","grid",["menu"]],tampilan:["Tampilan","Tampilan awal","Tema dan kontrol bawaan pemain.","drop",["look"]],
+  stiker:["Stiker","Stiker","Gambar dan suara stiker.","smile",["stickers"]],menu:["Menu Game","Menu Game","Tombol yang terlihat pemain.","grid",["menu"]],race:["Race","Race","Pengaturan awal balapan.","run",["race"]],dance:["Dance","Dance","Gerakan di menu dance.","walk",["dance"]],carry:["Carry","Carry","Gendong dan gandeng antar pemain.","people",["carry"]],tampilan:["Tampilan","Tampilan awal","Tema dan kontrol bawaan pemain.","drop",["look"]],
   papan:["Papan Peringkat","Papan peringkat","Top summit, speedrun, dan donasi.","chart"],server:["Restart Server","Restart server","Restart semua server game.","reload"]};
-const NAV=[["UTAMA",["beranda","update"]],["PENGATURAN",["game","checkpoint","event","pengumuman","staff","gamepass","donasi","coil","streamer","discord"]],["ISI GAME",["komunitas","musik","stiker","menu","tampilan"]],["DATA & SERVER",["papan","server"]]];
-let me=null,savedStr="",people={},ROLES=[],music={extra:[],hidden:[]},systemSongs=null;
+const NAV=[["UTAMA",["beranda","update"]],["PENGATURAN",["game","checkpoint","event","pengumuman","staff","gamepass","donasi","coil","streamer","discord"]],["ISI GAME",["komunitas","musik","stiker","race","dance","carry","menu","tampilan"]],["DATA & SERVER",["papan","server"]]];
+let me=null,savedStr="",people={},ROLES=[],music={extra:[],hidden:[]},systemSongs=null,dance={extra:[],hidden:[]},systemMoves=null;
 
 /* susun menu, judul kartu, dan sakelar bagian (sebelum sidebar.js berjalan) */
 NAV.forEach(([label,ids])=>{const side=document.querySelector(".side");side.append(el("div","navlabel",label));
@@ -309,6 +360,8 @@ for(let i=0;i<6;i++){const d=el("div","fx slot"),p=el("div","pic",String(i+1)),w
 [["shop","Shop"],["avatar","Free Avatar"],["title","Title"],["donate","Donate"],["sky","Langit & waktu"],["autoCarry","Auto Carry"],["dance","Dance"],["spectate","Spectate"],["sticker","Stiker"],["updateLog","Update Log"],["freecam","Freecam"],["leaderboard","Leaderboard"],["backToBase","Kembali ke basecamp"]]
   .forEach(([k,n])=>{const l=el("label","anorm"),x=el("input");x.type="checkbox";x.dataset.c="menu."+k;l.append(x,el("span","",n));$("menus").append(l)});
 ["Liquid Glass","Graphite","Midnight","Champagne","Emerald","Bordeaux","Dinamis","Ocean","Amethyst","Sakura","Sunset","Crimson","Arctic","Aurora"].forEach((n,i)=>$("lkTheme").append(new Option(n,i+1)));
+[["Piggyback","Gendong belakang"],["BridalCarry","Gendong depan (bridal)"],["GandenganKiri","Gandeng kiri"],["GandenganKanan","Gandeng kanan"]]
+  .forEach(([k,n])=>{const l=el("label","anorm"),x=el("input");x.type="checkbox";x.dataset.c="carry."+k;l.append(x,el("span","",n));$("carries").append(l)});
 /* label terhubung ke isian di sebelahnya */
 all("label.l:not([for])").forEach((l,i)=>{const x=l.nextElementSibling;if(x&&x.matches("input,textarea,select")){x.id=x.id||"f"+i;l.htmlFor=x.id}});
 
@@ -323,11 +376,11 @@ const empty=t=>el("div","empty",t);
 
 /* config ↔ isian: tiap isian punya data-c="bagian.nama" */
 const FIELDS=all("[data-c]");
-function read(){const c={staff:{roles:people},music:{extra:music.extra,hidden:music.hidden}};
+function read(){const c={staff:{roles:people},music:{extra:music.extra,hidden:music.hidden},dance:{extra:dance.extra,hidden:dance.hidden}};
   FIELDS.forEach(f=>{const k=f.dataset.c.split("."),last=k.pop();let o=c;k.forEach(x=>o=o[x]=o[x]||{});o[last]=f.type==="checkbox"?f.checked:f.value.trim()});return c}
 const snap=()=>JSON.stringify(read());
-function fill(c){FIELDS.forEach(f=>{const v=f.dataset.c.split(".").reduce((o,x)=>o&&o[x],c);if(f.type==="checkbox")f.checked=v===true;else f.value=v===0&&f.inputMode==="numeric"?"":v??""});
-  people=JSON.parse(JSON.stringify(c.staff.roles));music=JSON.parse(JSON.stringify({extra:c.music.extra,hidden:c.music.hidden}));paintRoles();paintMusic();paintSlots();savedStr=snap();refresh()}
+function fill(c){FIELDS.forEach(f=>{const v=f.dataset.c.split(".").reduce((o,x)=>o&&o[x],c);if(f.type==="checkbox")f.checked=v===true;else if(f.dataset.join)f.value=(v||[]).join(f.dataset.join);else f.value=v===0&&f.inputMode==="numeric"?"":v??""});
+  people=JSON.parse(JSON.stringify(c.staff.roles));music=JSON.parse(JSON.stringify({extra:c.music.extra,hidden:c.music.hidden}));dance=JSON.parse(JSON.stringify({extra:c.dance.extra,hidden:c.dance.hidden}));paintRoles();paintMusic();paintDance();paintSlots();savedStr=snap();refresh()}
 function refresh(){if(!me)return;const cur=read(),base=JSON.parse(savedStr||"{}");
   $("savebar").classList.toggle("show",JSON.stringify(cur)!==savedStr);
   all("[data-dot]").forEach(d=>d.classList.toggle("hidden",PAGES[d.dataset.dot][4].every(k=>JSON.stringify(cur[k])===JSON.stringify(base[k]))));
@@ -358,6 +411,20 @@ act("muLoad",async()=>{systemSongs=(await call("/api/anak/music/system")).tracks
 act("muAdd",async()=>{const id=Number($("muId").value.replace(/\D/g,""));if(!Number.isSafeInteger(id)||id<1)throw new Error("Isi ID audio dengan angka.");
   if(music.extra.some(x=>x.id===id))throw new Error("Lagu dengan ID itu sudah ada.");if(music.extra.length>=200)throw new Error("Maksimal 200 lagu tambahan.");
   music.extra.push({id,name:$("muName").value.trim()||"Lagu "+id,artist:$("muArtist").value.trim()});["muId","muName","muArtist"].forEach(i=>$(i).value="");paintMusic();refresh()});
+
+/* dance */
+const MOVES_MAX=100; // baris yang ditampilkan sekaligus
+function paintDance(){const a=$("daExtra");a.innerHTML="";if(!dance.extra.length)a.append(empty("Belum ada gerakan tambahan."));
+  dance.extra.forEach(x=>{const b=el("button","btn","Hapus");b.type="button";b.onclick=()=>{dance.extra=dance.extra.filter(y=>y!==x);paintDance();refresh()};a.append(songRow({...x,artist:x.tab},b))});
+  if(!systemMoves)return;const s=$("daSystem"),q=$("daFind").value.trim().toLowerCase(),f=$("daShow").value,off=new Set(dance.hidden);
+  const list=systemMoves.filter(x=>x.name.toLowerCase().includes(q)&&(!f||(f==="off"?off.has(x.id):x.tab===f)));s.innerHTML="";if(!list.length)s.append(empty("Gerakan tidak ditemukan."));
+  list.slice(0,MOVES_MAX).forEach(x=>{const h=off.has(x.id),b=el("button","btn",h?"Tampilkan":"Sembunyikan");b.type="button";b.onclick=()=>{if(!h&&dance.hidden.length>=1000)return toast("Maksimal 1000 gerakan disembunyikan.",1);const y=s.scrollTop;dance.hidden=h?dance.hidden.filter(i=>i!==x.id):[...dance.hidden,x.id];paintDance();s.scrollTop=y;refresh()};s.append(songRow({...x,artist:x.tab},b,h))});
+  $("daCount").textContent=(list.length>MOVES_MAX?"Menampilkan "+MOVES_MAX+" dari "+list.length+" gerakan. Pakai pencarian untuk yang lain. ":list.length+" gerakan. ")+"Disembunyikan: "+dance.hidden.length+"."}
+$("daFind").oninput=$("daShow").onchange=()=>paintDance();
+act("daLoad",async()=>{systemMoves=(await call("/api/anak/dance/system")).items;paintDance()});
+act("daAdd",async()=>{const id=Number($("daId").value.replace(/\D/g,""));if(!Number.isSafeInteger(id)||id<1)throw new Error("Isi ID animasi dengan angka.");
+  if(dance.extra.some(x=>x.id===id))throw new Error("Gerakan dengan ID itu sudah ada.");if(dance.extra.length>=100)throw new Error("Maksimal 100 gerakan tambahan.");
+  dance.extra.push({id,name:$("daName").value.trim()||"Gerakan "+id,tab:$("daTab").value});$("daId").value=$("daName").value="";paintDance();refresh()});
 
 /* stiker: pratinjau gambar */
 async function paintSlots(){const ids=[...Array(6)].map((_,i)=>Number(document.querySelector('[data-c="stickers.slots.'+i+'.image"]').value)||0);let t={};
