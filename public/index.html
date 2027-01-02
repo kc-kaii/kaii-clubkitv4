@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google" content="notranslate">
 <title>Kaii Panel</title>
-<link rel="icon" id="favi" href="/favicon.svg" type="image/svg+xml"><script>(function(){var i=new Image();i.onload=function(){var l=document.getElementById("favi");l.type="image/png";l.href="/api/logo"};i.src="/api/logo"})()</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="/panel.css"><link rel="stylesheet" href="/sidebar.css"><link rel="stylesheet" href="/tema.css">
+<link rel="icon" id="favi" href="/favicon.svg" type="image/svg+xml"><script>(function(){var i=new Image();i.onload=function(){var l=document.getElementById("favi");l.type="image/png";l.href="/api/logo"};i.src="/api/logo"})()</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="/panel.css"><link rel="stylesheet" href="/sidebar.css"><link rel="stylesheet" href="/tema.css">
 </head>
 <body>
 
@@ -32,21 +32,23 @@
     <div class="brand"><span class="logo"><img src="/api/logo" alt="" onerror="this.remove()">K</span><div><b>Kaii Panel</b><small>Pengaturan system</small></div></div>
     <div class="sidesearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="navQ" placeholder="Cari pengaturan..." autocomplete="off"></div>
     <div class="navlabel">UTAMA</div>
-    <button class="nav on" data-page="beranda"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Beranda</span></button>
+    <button class="nav on" data-page="beranda" data-dock="Beranda"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Beranda</span></button>
     <button class="nav" data-page="update"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg><span>Rbxm File</span><i class="dot hidden" id="updDot"></i></button>
     <div class="navlabel">PENGATURAN</div>
     <button class="nav" data-page="game"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="12" r="1"/><circle cx="18.5" cy="14.5" r="1"/></svg><span>Game</span></button>
+    <button class="nav" data-page="menu" data-dock="Menu"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><circle cx="16.5" cy="16.5" r="3.5"/></svg><span>Menu Game</span><i class="dot hidden" data-dot="menu"></i></button>
     <button class="nav" data-page="pengumuman"><svg viewBox="0 0 24 24"><path d="M4 10v4l12 5V5L4 10z"/><path d="M18 9a4 4 0 010 6"/></svg><span>Pengumuman</span><i class="dot hidden" data-dot="pengumuman"></i></button>
     <button class="nav" data-page="donate"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5C9.5 8.5 10.5 8 12 8s2.5.6 2.5 1.6S13.5 11 12 11.4s-2.5.6-2.5 1.8S10.5 15 12 15s2.5-.5 2.5-1.5"/></svg><span>Donate Cash</span><i class="dot hidden" data-dot="donate"></i></button>
     <button class="nav" data-page="staff"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></svg><span>Staff &amp; Role</span><i class="dot hidden" data-dot="staff"></i></button>
     <button class="nav" data-page="efek"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6L21 10l-5 4.5L17.5 21 12 17.5 6.5 21 8 14.5 3 10l6.5-1z"/></svg><span>Efek Donasi</span><i class="dot hidden" data-dot="efek"></i></button>
     <button class="nav" data-page="vip"><svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg><span>VIP &amp; Title</span><i class="dot hidden" data-dot="vip"></i></button>
     <button class="nav" data-page="sistem"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Sistem Game</span><i class="dot hidden" data-dot="sistem"></i></button>
-    <button class="nav" data-page="musik"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Musik</span><i class="dot hidden" data-dot="musik"></i></button>
+    <button class="nav" data-page="musik" data-dock="Musik"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Musik</span><i class="dot hidden" data-dot="musik"></i></button>
     <button class="nav" data-page="stiker"><svg viewBox="0 0 24 24"><path d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2h7z"/><path d="M20 13h-5a2 2 0 00-2 2v5"/><path d="M9 10h.01M15 10h.01M9 13.5c.8.9 1.8 1.3 3 1.3"/></svg><span>Stiker</span><i class="dot hidden" data-dot="stiker"></i></button>
     <button class="nav" data-page="tampilan"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Tampilan</span><i class="dot hidden" data-dot="tampilan"></i></button>
     <button class="nav" data-page="data"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>Data Game</span></button>
     <div class="navlabel">SERVER</div>
+    <button class="nav" data-page="live" data-dock="Kontrol"><svg viewBox="0 0 24 24"><path d="M12 13v8"/><circle cx="12" cy="10" r="2.5"/><path d="M7 15a7 7 0 010-10M17 5a7 7 0 010 10M4.5 17.5a10.5 10.5 0 010-15M19.5 2.5a10.5 10.5 0 010 15"/></svg><span>Kontrol Langsung</span></button>
     <button class="nav" data-page="server"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 4v4h-4"/></svg><span>Restart Server</span></button>
   </aside>
 
@@ -66,13 +68,17 @@
 
     <!-- BERANDA -->
     <section class="page" data-section="beranda">
-      <div class="card hl">
+      <div class="card hl" id="cepat">
         <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><div><h2>Mulai cepat</h2><p>Ikuti 3 langkah ini supaya pengaturan sampai ke game.</p></div></div>
         <div class="steps">
           <div class="step" id="s1"><span class="n">1</span><div><b>Hubungkan game</b><span>Isi Universe ID dan API key Open Cloud.</span></div><button class="btn" data-go="game">Buka</button></div>
           <div class="step" id="s2"><span class="n">2</span><div><b>Atur pengaturan</b><span>Pengumuman, link Donate Cash, dan staff.</span></div><button class="btn" data-go="pengumuman">Buka</button></div>
           <div class="step" id="s3"><span class="n">3</span><div><b>Kirim ke game</b><span>Tekan “Kirim ke game”. Game menerapkan dalam ±1 menit.</span></div></div>
         </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 12h2M11 12h8M5 17h7M16 17h3"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="17" r="2"/></svg></div><div><h2>Pusat kontrol</h2><p>Ringkasan pengaturanmu. Tekan untuk membuka.</p></div></div>
+        <div class="tiles" id="tiles"></div>
       </div>
       <div class="card">
         <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4"/></svg></div><div><h2>Status</h2><p>Ringkasan akun kamu.</p></div></div>
@@ -100,11 +106,24 @@
             <li>Buka <code>create.roblox.com</code> → <b>Open Cloud → API Keys → Create API Key</b>.</li>
             <li>Access Permissions: pilih <code>universe-datastores</code> → game kamu.</li>
             <li>Operasi: <code>objects:list</code>, <code>objects:read</code>, <code>objects:create</code>, <code>objects:update</code>, dan <code>control:create</code>.</li>
-            <li>Tambah satu lagi: <code>universe-messaging-service</code> → game kamu → operasi <code>publish</code> (untuk notif donasi dan restart server).</li>
+            <li>Tambah satu lagi: <code>universe-messaging-service</code> → game kamu → operasi <code>publish</code> (untuk notif donasi, restart server, dan Kontrol Langsung).</li>
             <li>Security → Accepted IP Addresses: <code>0.0.0.0/0</code>.</li>
             <li><b>Save &amp; Generate Key</b>, salin key-nya, tempel di kolom di atas.</li>
           </ol></div>
         </details>
+      </div>
+    </section>
+
+    <!-- MENU GAME -->
+    <section class="page hidden" data-section="menu">
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><circle cx="16.5" cy="16.5" r="3.5"/></svg></div><div><h2>Menu utama</h2><p>Model menu dan isinya. Mati = pakai bawaan kit.</p></div><label class="sw"><input type="checkbox" id="mnOn" data-on aria-label="Pakai pengaturan Menu utama"><i></i></label></div>
+        <label class="l">Model menu saat pemain masuk</label>
+        <div class="picks" id="mnModes"></div>
+        <label class="app" style="margin-top:14px">Pemain boleh mengganti model di Settings<span class="sw"><input type="checkbox" id="mnChange"><i></i></span></label>
+        <label class="l" style="margin-top:20px">Tombol yang tampil di menu <span class="cnt" id="mnCnt"></span></label>
+        <div class="apps" id="mnItems"></div>
+        <div class="hint">Tombol yang dimatikan hilang dari menu semua pemain.</div>
       </div>
     </section>
 
@@ -165,7 +184,9 @@
     <section class="page hidden" data-section="efek">
       <div class="card">
         <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6L21 10l-5 4.5L17.5 21 12 17.5 6.5 21 8 14.5 3 10l6.5-1z"/></svg></div><div><h2>Efek donasi</h2><p>Atur efek yang muncul menurut jumlah Robux. Maksimal 0 = tanpa batas. Debu Emas sampai Lingkaran Sihir adalah adegan layar penuh: didahulukan kalau rentangnya sama, dan hanya muncul di map yang sudah memasangnya.</p></div></div>
+        <div id="fxNote" class="warnbar hidden" style="margin-bottom:14px"></div>
         <div id="efekList" class="grid3"></div>
+        <button class="btn" id="fxReset" style="margin-top:14px">Pakai rentang bawaan kit</button>
       </div>
     </section>
 
@@ -192,6 +213,23 @@
           <div><label class="l">ID produk Gift Frame</label><input id="sFg" inputmode="numeric" placeholder="Developer Product ID"></div>
           <div><label class="l">Harga Gift Frame (label)</label><input id="sFgP" inputmode="numeric" placeholder="contoh 25"></div>
         </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h2l2 10h9l2-7H7"/><circle cx="9" cy="19" r="1.4"/><circle cx="16" cy="19" r="1.4"/></svg></div><div><h2>Slot title dan slot clan</h2><p>ID Developer Product milik game kamu. Kosong/0 = tidak diubah.</p></div></div>
+        <div class="grid2">
+          <div><label class="l">ID produk Title Slot</label><input id="sTs" inputmode="numeric" placeholder="Developer Product ID"></div>
+          <div><label class="l">ID produk Clan Slot</label><input id="sCs" inputmode="numeric" placeholder="Developer Product ID"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 12h2M11 12h8M5 17h7M16 17h3"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="17" r="2"/></svg></div><div><h2>Aturan title dan Custom Name</h2><p>Berlaku untuk Free Title dan Custom Name. Mati = pakai bawaan kit.</p></div><label class="sw"><input type="checkbox" id="nmOn" data-on aria-label="Pakai pengaturan Aturan title dan Custom Name"><i></i></label></div>
+        <div class="grid2">
+          <div><label class="l">Berapa kali boleh ganti gratis</label><input id="nmLimit" inputmode="numeric"></div>
+          <div><label class="l">Level yang bebas ganti tanpa batas</label><input id="nmLevel" inputmode="numeric"></div>
+        </div>
+        <label class="app" style="margin-top:14px">Pemain boleh memakai Custom Name<span class="sw"><input type="checkbox" id="nmCustom"><i></i></span></label>
+        <label class="l">Kata tambahan yang disensor</label>
+        <textarea id="nmBan" placeholder="Satu kata per baris"></textarea>
       </div>
       <div class="card">
         <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg></div><div><h2>Title Shop</h2><p>Title siap pakai di tab "Siap pakai" menu Title Shop, maks 40. Harganya satu untuk semua, ikut produk Title Slot.</p></div></div>
@@ -245,6 +283,18 @@
 
     <!-- MUSIK -->
     <section class="page hidden" data-section="musik">
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 12h2M11 12h8M5 17h7M16 17h3"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="17" r="2"/></svg></div><div><h2>Aturan panel musik</h2><p>Request, vote, dan antrean di game. Mati = pakai bawaan kit.</p></div><label class="sw"><input type="checkbox" id="muOn" data-on aria-label="Pakai pengaturan Aturan panel musik"><i></i></label></div>
+        <div class="grid2">
+          <div><label class="l">Nama panel</label><input id="muTitle" maxlength="20"></div>
+          <div><label class="l" for="muCool">Jeda request tiap pemain <span class="cnt" id="muCoolV"></span></label><input type="range" id="muCool" min="1" max="60" step="1"></div>
+          <div><label class="l" for="muSec">Lama vote <span class="cnt" id="muSecV"></span></label><input type="range" id="muSec" min="10" max="60" step="5"></div>
+          <div><label class="l" for="muPct">Suara yang dibutuhkan <span class="cnt" id="muPctV"></span></label><input type="range" id="muPct" min="10" max="100" step="5"></div>
+          <div><label class="l" for="muMax">Isi antrean <span class="cnt" id="muMaxV"></span></label><input type="range" id="muMax" min="5" max="50" step="1"></div>
+          <div><label class="l" for="muFade">Perpindahan lagu halus <span class="cnt" id="muFadeV"></span></label><input type="range" id="muFade" min="0" max="10" step="0.5"></div>
+        </div>
+        <label class="app" style="margin-top:14px">Semua pemain boleh mengatur lagu, bukan hanya staff dan DJ<span class="sw"><input type="checkbox" id="muAll"><i></i></span></label>
+      </div>
       <div class="card">
         <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><div><h2>Daftar musik tambahan</h2><p>Lagu di sini ditambahkan ke daftar musik bawaan kit (maks 300). Pakai ID audio yang sah.</p></div></div>
         <div class="trow trk hd"><span>ID audio</span><span>Judul</span><span>Playlist</span><span>Speed</span><span></span></div>
@@ -308,8 +358,7 @@
     <!-- SISTEM GAME -->
     <section class="page hidden" data-section="sistem">
       <div class="card">
-        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><div><h2>Absen harian</h2><p>Siklus absen, syarat bermain, dan hadiah hari terakhir.</p></div></div>
-        <label class="anorm"><input id="abOn" type="checkbox"> Pakai pengaturan ini (kalau mati, game memakai nilai bawaan)</label>
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><div><h2>Absen harian</h2><p>Siklus absen, syarat bermain, dan hadiah hari terakhir. Mati = pakai bawaan kit.</p></div><label class="sw"><input type="checkbox" id="abOn" data-on aria-label="Pakai pengaturan ini"><i></i></label></div>
         <div class="grid3">
           <div><label class="l">Jumlah hari</label><input id="abDays" inputmode="numeric"></div>
           <div><label class="l">Menit main per hari</label><input id="abMin" inputmode="numeric"></div>
@@ -321,8 +370,7 @@
         <label class="anorm"><input id="abGrp" type="checkbox"> Hanya member grup yang bisa absen</label>
       </div>
       <div class="card">
-        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><h2>Level, VIP gratis &amp; Sultan</h2><p>Kecepatan naik level, syarat VIP gratis untuk member komunitas, dan target donasi Sultan.</p></div></div>
-        <label class="anorm"><input id="lvOn" type="checkbox"> Pakai pengaturan ini</label>
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><h2>Level, VIP gratis &amp; Sultan</h2><p>Kecepatan naik level, syarat VIP gratis untuk member komunitas, dan target donasi Sultan. Mati = pakai bawaan kit.</p></div><label class="sw"><input type="checkbox" id="lvOn" data-on aria-label="Pakai pengaturan ini"><i></i></label></div>
         <div class="grid3">
           <div><label class="l">Menit per level</label><input id="lvMin" inputmode="decimal"></div>
           <div><label class="l">Syarat VIP gratis</label><select id="fvTgt"><option value="Level">Level saja (semua pemain)</option><option value="Community">Member komunitas</option></select></div>
@@ -333,8 +381,7 @@
         <label class="anorm"><input id="fvOn" type="checkbox"> VIP gratis aktif</label>
       </div>
       <div class="card">
-        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg></div><div><h2>Daily Spin</h2><p>Hadiah spin harian, spin awal, ganti rugi VIP ganda, dan peluang tiap kotak roda (bobot, makin besar makin sering).</p></div></div>
-        <label class="anorm"><input id="spOn" type="checkbox"> Pakai pengaturan ini</label>
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg></div><div><h2>Daily Spin</h2><p>Hadiah spin harian, spin awal, ganti rugi VIP ganda, dan peluang tiap kotak roda (bobot, makin besar makin sering). Mati = pakai bawaan kit.</p></div><label class="sw"><input type="checkbox" id="spOn" data-on aria-label="Pakai pengaturan ini"><i></i></label></div>
         <div class="grid3">
           <div><label class="l">Spin untuk pemain baru</label><input id="spStart" inputmode="numeric"></div>
           <div><label class="l">Ganti rugi menang VIP lagi</label><input id="spDv" inputmode="numeric"></div>
@@ -457,6 +504,25 @@
     </section>
 
     <!-- SERVER -->
+    <section class="page hidden" data-section="live">
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 10v4l12 5V5L4 10z"/><path d="M18 9a4 4 0 010 6"/></svg></div><div><h2>Pengumuman sekarang</h2><p>Langsung tampil di semua server atas nama pemilik game.</p></div></div>
+        <label class="l" for="lvTxt">Teks <span class="cnt" id="lvCnt">0/200</span></label>
+        <textarea id="lvTxt" maxlength="200" placeholder="Contoh: DJ live mulai 5 menit lagi!"></textarea>
+        <div class="baris"><div class="seg" id="lvMode"><button type="button" data-v="Top" aria-pressed="true">Di atas layar</button><button type="button" data-v="Center" aria-pressed="false">Di tengah layar</button></div><button class="btn gold" id="lvGo">Kirim ke semua server</button></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg></div><div><h2>Waktu dan cuaca</h2><p>Mengubah semua server, termasuk server yang baru dibuka.</p></div></div>
+        <label class="l" for="lvJam">Waktu</label>
+        <div class="jam"><b id="lvJamT">--.--</b><span id="lvJamS"></span></div>
+        <input type="range" id="lvJam" min="0" max="24" step="0.25" value="12">
+        <div class="baris"><button class="btn" id="lvJamSet">Terapkan jam ini</button><button class="btn" data-jam="live">Ikut jam dunia</button><button class="btn" data-jam="">Waktu bawaan map</button></div>
+        <label class="l" style="margin-top:22px">Cuaca</label>
+        <div class="picks kecil" id="lvCuaca"><button type="button" class="pick" data-v="" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1014 0 7 7 0 00-14 0"/><path d="M12 8v4l2.5 2"/></svg>Bawaan</button><button type="button" class="pick" data-v="Sunny" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>Cerah</button><button type="button" class="pick" data-v="Cloudy" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5 1.5A3.3 3.3 0 0 0 7 18z"/></svg>Berawan</button><button type="button" class="pick" data-v="Foggy" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9h16M6 13h12M4 17h16"/></svg>Kabut</button><button type="button" class="pick" data-v="Rain" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 14h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.5 1.2A3 3 0 0 0 7 14zM8 17l-1 3M12 17l-1 3M16 17l-1 3"/></svg>Hujan</button><button type="button" class="pick" data-v="Snow" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9"/></svg>Salju</button></div>
+      </div>
+      <div class="hint">Tidak perlu "Kirim ke game". Perlu script kit terbaru di game dan izin API key <code>universe-messaging-service</code> → <code>publish</code>.</div>
+    </section>
+
     <section class="page hidden" data-section="server">
       <div class="card">
         <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 4v4h-4"/></svg></div><div><h2>Restart semua server</h2><p>Pemain diberi peringatan 30 detik, lalu dipindah ke server baru.</p></div></div>
@@ -484,17 +550,19 @@ const $=id=>document.getElementById(id);
 const PAGES={
   beranda:["Beranda","Panel kamu","Status koneksi dan langkah awal."],
   game:["Game","Hubungkan game","Universe ID dan API key Open Cloud."],
+  menu:["Menu Game","Menu utama game","Model menu dan tombol yang tampil."],
+  live:["Kontrol Langsung","Kontrol langsung","Mengubah semua server saat itu juga."],
   pengumuman:["Pengumuman","Pengumuman","Pesan untuk pemain di game."],
   donate:["Donate Cash","Donate Cash","Setup Saweria dan SociaBuzz dalam 3 langkah."],
   staff:["Staff & Role","Staff & Role","Daftar username Roblox untuk tiap role."],
   efek:["Efek Donasi","Efek donasi","Rentang Robux untuk tiap efek."],
-  vip:["VIP & Title","VIP, Title Shop & Free Title","Gamepass dan daftar title."],
+  vip:["VIP & Title","VIP & title","Gamepass, produk, dan aturan title."],
   tampilan:["Tampilan","Credit & background","Credit map dan gambar layar."],
   server:["Restart Server","Restart server","Restart semua server game."],
   update:["Rbxm File","Rbxm File","Download file kit terbaru dan cek catatan versi."],
-  sistem:["Sistem Game","Absen, Level, Daily Spin","Aturan absen harian, level, VIP gratis, Sultan, dan Daily Spin."],
-  data:["Data Game","Backup, reset, dan data pemain","Backup dan pulihkan semua data, reset papan skor, hapus data pemain."],
-  musik:["Musik","Musik","Daftar lagu dan unggah audio milikmu."],
+  sistem:["Sistem Game","Sistem game","Absen, level, dan Daily Spin."],
+  data:["Data Game","Data game","Backup, pulihkan, dan reset."],
+  musik:["Musik","Musik","Aturan, daftar lagu, dan unggah audio."],
   stiker:["Stiker","Stiker","Tambah, unggah, dan hapus stiker di menu Stickers."]
 };
 const PLAYLISTS=["ORIGINAL TRACK","DJ","BKB","FUNKOT","Dubstep","Indobounce","Hardstyle","TIMOR","EDM","BREAKBEAT"];
@@ -943,12 +1011,28 @@ $("hkLoad").onclick=loadHook;
 $("hkNew").onclick=async()=>{if(!confirm("Buat alamat baru? Alamat lama langsung mati dan harus diganti di Saweria dan SociaBuzz."))return;try{paintHook((await call("/api/anak/donasi/baru","POST",{})).hook);toast("Alamat baru dibuat. Tempel ulang di Saweria dan SociaBuzz.")}catch(e){toast(e.message,1)}};
 $("hkTest").onclick=async()=>{const b=$("hkTest");b.disabled=true;try{await call("/api/anak/donasi/tes","POST",{});toast("Terkirim. Lihat popup di game.")}catch(e){toast(e.message,1)}b.disabled=false};
 
+/* kontrol langsung */
+const jamTeks=n=>{const m=Math.round(n*60)%1440;return String(Math.floor(m/60)).padStart(2,"0")+"."+String(m%60).padStart(2,"0")};
+function paintDunia(d){const j=d.jam;$("lvJamS").textContent=j===""?"Sekarang: bawaan map":j==="live"?"Sekarang: ikut jam dunia":"Sekarang: "+jamTeks(Number(j));
+  if(j!==""&&j!=="live"){$("lvJam").value=j}$("lvJamT").textContent=jamTeks($("lvJam").value);pilih("lvCuaca",d.cuaca)}
+async function loadDunia(){$("lvJamT").textContent=jamTeks($("lvJam").value);if(!me||!me.connected){$("lvJamS").textContent="Hubungkan game dulu di menu Game.";return}
+  try{paintDunia(await call("/api/anak/live/dunia"))}catch(e){$("lvJamS").textContent=e.message}}
+async function kirimDunia(kind,value,btn){btn.disabled=true;try{const d=await call("/api/anak/live/dunia","POST",{kind,value});paintDunia(d);toast(d.instant?"Semua server berubah.":"Tersimpan untuk server baru. Server yang sedang buka belum ikut karena API key belum punya izin publish.",!d.instant)}catch(e){toast(e.message,1)}btn.disabled=false}
+$("lvMode").onclick=e=>{const b=e.target.closest("[data-v]");if(b)pilih("lvMode",b.dataset.v)};
+$("lvJam").oninput=()=>$("lvJamT").textContent=jamTeks($("lvJam").value);
+$("lvJamSet").onclick=e=>kirimDunia("jam",Number($("lvJam").value),e.currentTarget);
+document.querySelectorAll("[data-jam]").forEach(b=>b.onclick=()=>kirimDunia("jam",b.dataset.jam,b));
+$("lvCuaca").onclick=e=>{const b=e.target.closest("[data-v]");if(b)kirimDunia("cuaca",b.dataset.v,b)};
+$("lvGo").onclick=async()=>{const b=$("lvGo"),text=$("lvTxt").value.trim();if(!text)return toast("Tulis pengumumannya dulu.",1);
+  if(!confirm("Kirim ke semua server sekarang?\n\n"+text))return;b.disabled=true;
+  try{await call("/api/anak/live/umum","POST",{text,mode:terpilih("lvMode")});$("lvTxt").value="";refresh();toast("Pengumuman terkirim ke semua server.")}catch(e){toast(e.message,1)}b.disabled=false};
+
 /* navigasi */
 function go(page){
   if(!PAGES[page])page="beranda";
   document.querySelectorAll("[data-section]").forEach(s=>s.classList.toggle("hidden",s.dataset.section!==page));
   document.querySelectorAll(".nav[data-page]").forEach(n=>n.classList.toggle("on",n.dataset.page===page));
-  if(page==="data"){dbLoad();loadBackups()}if(page==="donate")loadHook();const [c,t,s]=PAGES[page];$("crumb").textContent=c;$("ptitle").textContent=t;$("psub").textContent=s;
+  if(page==="data"){dbLoad();loadBackups()}if(page==="donate")loadHook();if(page==="live")loadDunia();const [c,t,s]=PAGES[page];$("crumb").textContent=c;$("ptitle").textContent=t;$("psub").textContent=s;
   if(page==="update"&&window._updNewest){lsSet("kaiiUpdSeen",window._updNewest);$("updDot").classList.add("hidden")}
   if(location.hash!=="#"+page)history.replaceState(null,"","#"+page);
   window.scrollTo(0,0)}
@@ -959,27 +1043,75 @@ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go)
 const FRAMES=[["raja_emas","Raja Emas"],["kristal_es","Kristal Es"],["neon_pelangi","Neon Pelangi"],["api_naga","Api Naga"]];
 $("frameRows").innerHTML=FRAMES.map(([id,n])=>'<div class="trow fr"><b style="align-self:center">'+n+'</b><input data-fid="'+id+'" data-k="passId" inputmode="numeric" placeholder="ID Game Pass"><input data-fid="'+id+'" data-k="price" inputmode="numeric" placeholder="Harga (R$)"></div>').join("");
 function readShop(){const frames={};FRAMES.forEach(([id])=>{frames[id]={passId:num(document.querySelector('[data-fid="'+id+'"][data-k=passId]').value),price:num(document.querySelector('[data-fid="'+id+'"][data-k=price]').value)}});
-  return{giftVip:num($("sGv").value),giftVvip:num($("sGvv").value),frameGift:num($("sFg").value),frameGiftPrice:num($("sFgP").value),frames}}
-function fillShop(s){s=s||{};$("sGv").value=s.giftVip||"";$("sGvv").value=s.giftVvip||"";$("sFg").value=s.frameGift||"";$("sFgP").value=s.frameGiftPrice||"";
+  return{giftVip:num($("sGv").value),giftVvip:num($("sGvv").value),frameGift:num($("sFg").value),frameGiftPrice:num($("sFgP").value),titleSlot:num($("sTs").value),clanSlot:num($("sCs").value),frames}}
+function fillShop(s){s=s||{};$("sGv").value=s.giftVip||"";$("sGvv").value=s.giftVvip||"";$("sFg").value=s.frameGift||"";$("sFgP").value=s.frameGiftPrice||"";$("sTs").value=s.titleSlot||"";$("sCs").value=s.clanSlot||"";
   FRAMES.forEach(([id])=>{const f=(s.frames&&s.frames[id])||{};document.querySelector('[data-fid="'+id+'"][data-k=passId]').value=f.passId||"";document.querySelector('[data-fid="'+id+'"][data-k=price]').value=f.price||""})}
-function readKit(){const g=s=>$(s).value;const sp=[...document.querySelectorAll("[data-spr]")].map(i=>Number(i.value)||0),sw=[...document.querySelectorAll("[data-spw]")].map(i=>Number(i.value)||0);
-  return{absen:{on:$("abOn").checked,days:Number(g("abDays")),playMinutes:Number(g("abMin")),requireGroup:$("abGrp").checked,type:g("abType"),robux:Number(g("abRobux")),assetId:num(g("abAsset")),name:g("abName"),stock:Number(g("abStock"))},
-  level:{on:$("lvOn").checked,minutesPerLevel:Number(g("lvMin")),freeVip:$("fvOn").checked,freeVipTarget:$("fvTgt").value,freeVipRank:Number(g("fvRank")),freeVipLevel:Number(g("fvLvl")),sultanTarget:Number(g("sultan"))},
-  spin:{on:$("spOn").checked,startingSpins:Number(g("spStart")),dupVip:Number(g("spDv")),dupVvip:Number(g("spDvv")),rewards:sp,weights:sw}}}
+/* kosong dikirim sebagai null supaya server memakai nilai bawaan, bukan nol */
+const angka=v=>{v=String(v).trim().replace(",",".");const n=Number(v);return v===""||!Number.isFinite(n)?null:n};
+function readKit(){const g=s=>$(s).value;const sp=[...document.querySelectorAll("[data-spr]")].map(i=>angka(i.value)),sw=[...document.querySelectorAll("[data-spw]")].map(i=>angka(i.value));
+  return{absen:{on:$("abOn").checked,days:angka(g("abDays")),playMinutes:angka(g("abMin")),requireGroup:$("abGrp").checked,type:g("abType"),robux:angka(g("abRobux")),assetId:num(g("abAsset")),name:g("abName"),stock:angka(g("abStock"))},
+  level:{on:$("lvOn").checked,minutesPerLevel:angka(g("lvMin")),freeVip:$("fvOn").checked,freeVipTarget:$("fvTgt").value,freeVipRank:angka(g("fvRank")),freeVipLevel:angka(g("fvLvl")),sultanTarget:angka(g("sultan"))},
+  spin:{on:$("spOn").checked,startingSpins:angka(g("spStart")),dupVip:angka(g("spDv")),dupVvip:angka(g("spDvv")),rewards:sp,weights:sw}}}
 function fillKit(k){const a=k.absen,l=k.level,s=k.spin,v=(i,x)=>$(i).value=x;
   $("abOn").checked=a.on;v("abDays",a.days);v("abMin",a.playMinutes);$("abGrp").checked=a.requireGroup;v("abType",a.type);v("abRobux",a.robux);v("abAsset",a.assetId||"");v("abName",a.name);v("abStock",a.stock);
   $("lvOn").checked=l.on;v("lvMin",l.minutesPerLevel);$("fvOn").checked=l.freeVip;v("fvTgt",l.freeVipTarget);v("fvRank",l.freeVipRank);v("fvLvl",l.freeVipLevel);v("sultan",l.sultanTarget);
   $("spOn").checked=s.on;v("spStart",s.startingSpins);v("spDv",s.dupVip);v("spDvv",s.dupVvip);
   document.querySelectorAll("[data-spr]").forEach(i=>i.value=s.rewards[i.dataset.spr]);document.querySelectorAll("[data-spw]").forEach(i=>i.value=s.weights[i.dataset.spw])}
+/* menu, aturan title, dan aturan musik */
+const K=(x,y,w,h,g,r)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||4)+'"'+(g?' class="g"':'')+'/>';
+const MODES=[["Kontrol","Kontrol",K(8,8,34,26,1,7)+K(46,8,18,12,0,5)+K(68,8,18,12,0,5)+K(46,24,40,10,0,5)+K(8,38,18,12,0,5)+K(30,38,18,12,0,5)+K(52,38,34,12,0,5)],
+  ["Lobi","Lobi",K(8,8,37,19,1)+K(49,8,37,19)+K(8,31,37,19)+K(49,31,37,19)],
+  ["Bento","Bento",K(8,8,38,42,1)+K(50,8,36,19)+K(50,31,16,19)+K(70,31,16,19)],
+  ["Dock","Dock",K(8,36,11,14,1,5)+K(22,36,11,14,0,5)+K(36,36,11,14,0,5)+K(50,36,11,14,0,5)+K(64,36,11,14,0,5)+K(78,36,8,14,0,4)],
+  ["Roda","Roda",[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return'<circle cx="'+(47+Math.sin(a)*20).toFixed(1)+'" cy="'+(29-Math.cos(a)*20).toFixed(1)+'" r="5.5"'+(i?'':' class="g"')+'/>'}).join("")+'<circle cx="47" cy="29" r="8"/>']];
+const ITEMS=[["Shop","#ffb020"],["Donate","#2fd07a"],["Absen","#ff8552"],["Couple","#ff4d6d"],["Clan","#4aa8ff"],["Players","#7c9cff"],["Title","#ff6fb0"],["Custom Name","#5ee2be"],["Stickers","#ffd23f"],["Cinematic","#b07cff"],["FreeCam","#8fd14f"],["Frame","#f08cff"],["Chill","#8ea2ff"],["Server List","#3cc8d8"],["GLights","#ffec82"],["Settings","#aab2c0"],["Credits","#aab2c0"]];
+const ITEM_ICON={"Shop":"M5 9v11h14V9M3 9l2-5h14l2 5zM10 20v-6h4v6","Donate":"M12 3l8 4.5v9L12 21l-8-4.5v-9zM10 10h4v4h-4z","Absen":"M4 6h16v14H4zM4 10.5h16M9 3v4M15 3v4","Couple":"M12 20S4 15 4 9.5A4 4 0 0 1 12 8a4 4 0 0 1 8 1.5C20 15 12 20 12 20z","Clan":"M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z","Players":"M5 20c0-4 3-6 7-6s7 2 7 6M8.5 7.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0","Title":"M4 20l1-4L16 5l3 3L8 19z","Custom Name":"M5 5h14M12 5v14M9 19h6","Stickers":"M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0M9 10h.01M15 10h.01M8.5 14c2 2 5 2 7 0","Cinematic":"M3 7h12v10H3zM15 11l6-3v8l-6-3","FreeCam":"M4 8h4l2-3h4l2 3h4v11H4zM9 13a3 3 0 1 0 6 0 3 3 0 1 0-6 0","Frame":"M4 4h16v16H4zM8 8h8v8H8z","Chill":"M19 14A8 8 0 1 1 10 5a6.5 6.5 0 0 0 9 9z","Server List":"M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16","GLights":"M13 3L6 13h5l-1 8 7-10h-5z","Settings":"M5 7h14M5 12h14M5 17h14M9 5v4M15 10v4M8 15v4","Credits":"M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0M12 11v5M12 8h.01"};
+$("mnModes").innerHTML=MODES.map(([v,n,d])=>'<button type="button" class="pick" data-v="'+v+'" aria-pressed="false"><span class="mock"><svg viewBox="0 0 94 58">'+d+'</svg></span>'+n+'</button>').join("");
+$("mnItems").innerHTML=ITEMS.map(([n,c])=>'<label class="app"><span class="dotc" style="background:linear-gradient(160deg,'+c+',color-mix(in srgb,'+c+' 62%,#000))"><svg viewBox="0 0 24 24"><path d="'+ITEM_ICON[n]+'"/></svg></span>'+n+'<span class="sw"><input type="checkbox" data-item="'+n+'"><i></i></span></label>').join("");
+const pilih=(box,v)=>$(box).querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+const terpilih=box=>{const b=$(box).querySelector('[aria-pressed="true"]');return b?b.dataset.v:""};
+$("mnModes").onclick=e=>{const b=e.target.closest("[data-v]");if(b){pilih("mnModes",b.dataset.v);refresh()}};
+function readRules(){return{
+  menu:{on:$("mnOn").checked,mode:terpilih("mnModes"),change:$("mnChange").checked,hidden:[...document.querySelectorAll("[data-item]")].filter(i=>!i.checked).map(i=>i.dataset.item)},
+  names:{on:$("nmOn").checked,freeLimit:angka($("nmLimit").value),unlimitedLevel:angka($("nmLevel").value),customName:$("nmCustom").checked,banned:$("nmBan").value.split(/\s*\n\s*/).filter(Boolean)},
+  music:{on:$("muOn").checked,title:$("muTitle").value,cooldown:+$("muCool").value,voteSeconds:+$("muSec").value,votePercent:+$("muPct").value,maxQueue:+$("muMax").value,crossfade:+$("muFade").value,anyone:$("muAll").checked}}}
+function fillRules(r){const m=r.menu,n=r.names,u=r.music;
+  $("mnOn").checked=m.on;pilih("mnModes",m.mode);$("mnChange").checked=m.change;document.querySelectorAll("[data-item]").forEach(i=>i.checked=!m.hidden.includes(i.dataset.item));
+  $("nmOn").checked=n.on;$("nmLimit").value=n.freeLimit??"";$("nmLevel").value=n.unlimitedLevel??"";$("nmCustom").checked=n.customName;$("nmBan").value=n.banned.join("\n");
+  $("muOn").checked=u.on;$("muTitle").value=u.title;$("muCool").value=u.cooldown;$("muSec").value=u.voteSeconds;$("muPct").value=u.votePercent;$("muMax").value=u.maxQueue;$("muFade").value=u.crossfade;$("muAll").checked=u.anyone}
+function paintRules(r){
+  document.querySelectorAll("[data-on]").forEach(i=>i.closest(".card").classList.toggle("mati",!i.checked));
+  document.querySelectorAll("[data-item]").forEach(i=>i.closest(".app").classList.toggle("mati",!i.checked));
+  $("mnCnt").textContent=(ITEMS.length-r.menu.hidden.length)+" dari "+ITEMS.length;
+  $("muCoolV").textContent=r.music.cooldown+" menit";$("muSecV").textContent=r.music.voteSeconds+" detik";$("muPctV").textContent=r.music.votePercent+"% pemain";$("muMaxV").textContent=r.music.maxQueue+" lagu";$("muFadeV").textContent=r.music.crossfade?String(r.music.crossfade).replace(".",",")+" detik":"Mati"}
+
+/* efek donasi: bentrok dan celah rentang */
+const FX_KIT={Effect1:[10,49],Effect2:[50,99],Effect3:[100,499],Nuke:[500,999],Smite:[1000,1999],BlackHole:[2000,2999],GoldDust:[3000,3999],SkyRift:[4000,4999],GiantClock:[5000,6999],ThunderFist:[7000,9999],MagicCircle:[10000,0]};
+$("fxReset").onclick=()=>{document.querySelectorAll("[data-fx]").forEach(d=>{const [a,b]=FX_KIT[d.dataset.fx];d.querySelector("[data-f=min]").value=a;d.querySelector("[data-f=max]").value=b});refresh()};
+function paintFx(fx){
+  const on=Object.keys(fx).filter(k=>fx[k].enabled).map(k=>({k,a:fx[k].min,b:fx[k].max||Infinity})).sort((x,y)=>x.a-y.a);
+  const hit=new Set(),gaps=[];let end=-1;
+  on.forEach((x,i)=>{on.slice(i+1).forEach(y=>{if(y.a<=x.b){hit.add(x.k);hit.add(y.k)}});if(end>=0&&x.a>end+1)gaps.push((end+1)+" sampai "+(x.a-1));end=Math.max(end,x.b)});
+  document.querySelectorAll("[data-fx]").forEach(d=>d.querySelectorAll("[data-f=min],[data-f=max]").forEach(i=>i.classList.toggle("bad",hit.has(d.dataset.fx))));
+  const t=[];if(hit.size)t.push("Rentang bertabrakan: "+[...hit].map(k=>FX_LABEL[k]).join(", ")+". Hanya salah satu yang akan muncul.");if(gaps.length)t.push("Tanpa efek: R$ "+gaps.join(", ")+".");if(on.length&&on[0].a>10)t.push("Donasi di bawah R$ "+on[0].a+" tidak memunculkan efek.");
+  $("fxNote").textContent=t.join(" ");$("fxNote").classList.toggle("hidden",!t.length)}
+
+/* pusat kontrol di beranda */
+function paintTiles(c){const r=c.rules,n=Object.values(c.staff).flat().length,fx=Object.values(c.effects).filter(e=>e.enabled).length,tr=c.music.tracks.length,cash=[c.donateCash.saweria&&"Saweria",c.donateCash.sociabuzz&&"SociaBuzz"].filter(Boolean);
+  const kit=[c.kit.absen.on&&"Absen",c.kit.level.on&&"Level",c.kit.spin.on&&"Spin"].filter(Boolean);
+  const T=[["menu",r.menu.on?"Model "+r.menu.mode:"Bawaan kit",r.menu.on],["pengumuman",c.announcement.enabled?c.announcement.text||"Teks kosong":"Mati",c.announcement.enabled],["live","Waktu dan cuaca",false],["musik",tr?tr+" lagu tambahan":"Lagu bawaan",tr>0||r.music.on],["efek",fx+" efek aktif",fx>0],["donate",cash.join(" dan ")||"Belum diisi",cash.length>0],["staff",n?n+" orang":"Staff bawaan",n>0],["vip",c.passes.vip||c.passes.vvip?"Gamepass terisi":"Bawaan kit",!!(c.passes.vip||c.passes.vvip)],["sistem",kit.join(", ")||"Bawaan kit",kit.length>0],["stiker",c.stickers.items.length?c.stickers.items.length+" tambahan":"Stiker bawaan",c.stickers.items.length>0]];
+  const box=$("tiles");if(!box.firstChild)T.forEach(([p])=>{const b=document.createElement("button");b.type="button";b.className="tile";b.innerHTML='<span class="ti">'+document.querySelector('.nav[data-page="'+p+'"] svg').outerHTML+'</span><b></b><small></small>';b.querySelector("b").textContent=PAGES[p][0];b.onclick=()=>go(p);box.append(b)});
+  T.forEach(([,t,on],i)=>{const b=box.children[i];b.classList.toggle("aktif",on);b.querySelector("small").textContent=t})}
+
 function read(){  const staff={};document.querySelectorAll("[data-role]").forEach(t=>staff[t.dataset.role]=t.value.split(/\s*\n\s*/).filter(Boolean));
   return{announcement:{enabled:$("annOn").checked,text:$("annTxt").value},staff,donateCash:{saweria:$("saw").value.trim(),sociabuzz:$("soc").value.trim()},game:{welcome:$("welcome").value},
   effects:readEfek(),passes:{vip:num($("pVip").value),vvip:num($("pVvip").value)},shop:readShop(),kit:readKit(),
   titles:{shop:readTitles($("shopList")),free:readTitles($("freeList"))},
   credits:{text:$("credit").value},screens:{liveScreen:num($("bgLive").value),screenDonor:num($("bgDonor").value)},
-  music:{tracks:readTracks(),...sysRead()},stickers:stRead()}}
+  music:{tracks:readTracks(),...sysRead()},stickers:stRead(),rules:readRules()}}
 function fillConfig(c){
   fillTracks((c.music&&c.music.tracks)||[]);sysFill(c.music);stFill(c.stickers);
-  fillShop(c.shop);fillKit(c.kit);buildEfek(c);$("pVip").value=c.passes.vip||"";$("pVvip").value=c.passes.vvip||"";
+  fillShop(c.shop);fillKit(c.kit);fillRules(c.rules);buildEfek(c);$("pVip").value=c.passes.vip||"";$("pVvip").value=c.passes.vvip||"";
   fillTitles($("shopList"),c.titles.shop);fillTitles($("freeList"),c.titles.free);
   $("credit").value=c.credits.text;$("bgLive").value=c.screens.liveScreen||"";$("bgDonor").value=c.screens.screenDonor||"";
   $("annOn").checked=c.announcement.enabled;$("annTxt").value=c.announcement.text;$("welcome").value=c.game.welcome;
@@ -1003,8 +1135,8 @@ function refresh(){
   // titik penanda di menu
   let base={};try{base=JSON.parse(savedStr)}catch{}
   const ch=k=>JSON.stringify(cur[k])!==JSON.stringify(base[k]);
-  const dots={pengumuman:JSON.stringify([cur.announcement,cur.game])!==JSON.stringify([base.announcement,base.game]),donate:ch("donateCash"),staff:ch("staff"),efek:ch("effects"),vip:JSON.stringify([cur.passes,cur.titles,cur.shop])!==JSON.stringify([base.passes,base.titles,base.shop]),tampilan:JSON.stringify([cur.credits,cur.screens])!==JSON.stringify([base.credits,base.screens])};
-  dots.musik=ch("music");dots.stiker=ch("stickers");dots.sistem=ch("kit");
+  const dots={pengumuman:JSON.stringify([cur.announcement,cur.game])!==JSON.stringify([base.announcement,base.game]),donate:ch("donateCash"),staff:ch("staff"),efek:ch("effects"),vip:JSON.stringify([cur.passes,cur.titles,cur.shop,cur.rules.names])!==JSON.stringify([base.passes,base.titles,base.shop,base.rules&&base.rules.names]),tampilan:JSON.stringify([cur.credits,cur.screens])!==JSON.stringify([base.credits,base.screens])};
+  const cr=k=>JSON.stringify(cur.rules[k])!==JSON.stringify(base.rules&&base.rules[k]);dots.menu=cr("menu");dots.musik=ch("music")||cr("music");paintRules(cur.rules);paintFx(cur.effects);paintTiles(cur);$("lvCnt").textContent=$("lvTxt").value.length+"/200";dots.stiker=ch("stickers");dots.sistem=ch("kit");
   $("crCnt").textContent=$("credit").value.length+"/160";
   Object.entries(dots).forEach(([k,v])=>document.querySelector('[data-dot="'+k+'"]').classList.toggle("hidden",!v))}
 document.addEventListener("input",e=>{if(e.target.closest("#app"))refresh()});
@@ -1016,7 +1148,7 @@ function paintMe(){
   $("st").textContent=c?"Game terhubung":"Belum terhubung";$("st").className="pill "+(c?"ok":"warn");
   $("stGame").textContent=c?"Terhubung":"Belum terhubung";$("stPub").textContent=fmt(me.lastPublish);$("stLabel").textContent=me.label||"—";
   $("who").textContent=me.key;$("whoLabel").textContent=me.label||"Pemilik";$("uid").value=me.universeId||"";
-  $("s1").classList.toggle("done",c);$("s2").classList.toggle("done",!!me.lastPublish);$("s3").classList.toggle("done",!!me.lastPublish)}
+  $("s1").classList.toggle("done",c);$("s2").classList.toggle("done",!!me.lastPublish);$("s3").classList.toggle("done",!!me.lastPublish);$("cepat").classList.toggle("hidden",c&&!!me.lastPublish)}
 
 /* aksi */
 async function saveConfig(){
@@ -1043,5 +1175,6 @@ $("key").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
 call("/api/anak/me").then(()=>enter()).catch(()=>{});
 </script>
 <script src="/sidebar.js"></script>
+<script src="/liquid.js"></script>
 </body>
 </html>

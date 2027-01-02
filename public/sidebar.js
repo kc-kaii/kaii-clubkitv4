@@ -1,4 +1,4 @@
-/* Sidebar kaca biru + rel putih untuk panel pembeli dan panel admin.
+/* Sidebar kaca + rel loncat bagian untuk semua panel, dan menu bawah di HP.
    Hanya menata ulang .side yang sudah ada; pindah halaman tetap memakai go() milik tiap panel. */
 (function () {
   const side = document.querySelector(".side");
@@ -157,6 +157,7 @@
     }
     place();
     paintRail();
+    if (current) quick.forEach(([b, page]) => b.classList.toggle("on", page === current.dataset.page));
   }
   const watch = new MutationObserver(follow);
   items.forEach(n => watch.observe(n, { attributes: true, attributeFilter: ["class"] }));
@@ -165,9 +166,20 @@
   items.forEach(n => n.addEventListener("click", () => { if (phone.matches) setOpen(false); }));
 
   /* ---- buka / ringkas ---- */
-  const menu = el("button", "icbtn sbmenu", icon('<path d="M4 7h16M4 12h10M4 17h16"/>'));
-  menu.setAttribute("aria-label", "Buka menu");
-  document.querySelector(".topbar").prepend(menu);
+  const dock = el("nav", "dock");
+  dock.setAttribute("aria-label", "Menu cepat");
+  const marked = items.filter(n => n.dataset.dock);
+  const quick = (marked.length ? marked : items).slice(0, 4).map(n => {
+    const b = el("button", "", n.querySelector("svg").outerHTML);
+    b.append(n.dataset.dock || n.dataset.tip);
+    b.onclick = () => openPage(n.dataset.page);
+    dock.append(b);
+    return [b, n.dataset.page];
+  });
+  const menu = el("button", "", icon('<path d="M5 7h14M5 12h14M5 17h9"/>') + "Semua");
+  menu.setAttribute("aria-label", "Buka semua menu");
+  dock.append(menu);
+  document.getElementById("app").append(dock);
   const dim = el("button", "sbdim");
   dim.setAttribute("aria-label", "Tutup menu");
   dim.tabIndex = -1;

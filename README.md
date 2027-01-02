@@ -41,5 +41,14 @@ dan dibaca `DonateCashServer`. Donasi dengan ID yang sama hanya diteruskan sekal
 Halaman "Stiker" memakai izin DataStore yang sama: game menulis daftar stikernya ke key `stickerList`, dan pilihan web dikirim lewat `config.stickers`
 (`items` = tambahan, `removed` = disembunyikan), diterapkan oleh `StickerServer`.
 
+Halaman "Menu Game", "VIP & Title", dan "Musik" menyimpan aturan di `config.rules` (`menu`, `names`, `music`, masing-masing punya `on`)
+serta `config.shop.titleSlot` / `config.shop.clanSlot`. Di game diterapkan oleh modul `KaiiWebRules`.
+
+Halaman "Kontrol Langsung" tidak lewat `config`:
+- `POST /api/anak/live/umum` mengirim pengumuman ke topik `KaiiGlobalAnnounce` (dibaca `AnnounceServerHandler`, disensor di game).
+- `GET/POST /api/anak/live/dunia` membaca dan menulis DataStore `KaiiWorldControl_v1` key `Global`, lalu memberi tahu topik `KaiiWorldControl`.
+
+Tampilan Liquid Glass: `public/tema.css` (dimuat paling akhir) dan `public/liquid.js` (efek lensa, hanya Chrome dan Edge).
+
 Semua pengaturan web tersimpan di web dan di DataStore, bukan di script. Kalau kit di-update atau script diganti
 (ID bawaan script berbeda), `KaiiWebConfig` tetap membaca DataStore yang sama dan menimpa ID/role script dengan nilai dari web.
