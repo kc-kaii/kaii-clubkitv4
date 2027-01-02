@@ -112,6 +112,55 @@ function APPLY.streamer(t, d, c)
 	t.Runner.Cooldown, t.Runner.DefaultValue, t.Runner.MaxValue, t.Runner.AllowSpam = s.cooldown, s.defaultValue, s.maxValue, s.allowSpam
 end
 
+-- bagian isi game: hanya dipakai kit yang punya CommunityConfig, MusicData, StickerData, MenuConfig, dan LookConfig
+function APPLY.community(t, d, c)
+	local o = c.community
+	t.GroupId = o and o.on and o.group and o.group > 0 and o.group or d.GroupId
+end
+
+function APPLY.music(t, d, c)
+	local o = c.music
+	local on = o and o.on
+	local hidden, list = {}, {}
+	for _, id in on and o.hidden or {} do hidden[string.format("rbxassetid://%d", id)] = true end
+	for _, x in on and o.extra or {} do
+		table.insert(list, { Name = x.name, Artist = x.artist, ID = string.format("rbxassetid://%d", x.id) })
+	end
+	for _, track in d.Tracks do
+		if not hidden[track.ID] then table.insert(list, copy(track)) end
+	end
+	table.clear(t.Tracks)
+	for _, track in #list > 0 and list or d.Tracks do table.insert(t.Tracks, copy(track)) end
+end
+
+function APPLY.stickers(t, d, c)
+	restore(t, d, "Slots")
+	local o = c.stickers
+	if not (o and o.on) then return end
+	for i, slot in t.Slots do
+		local w = o.slots and o.slots[i]
+		if w then
+			if w.image > 0 then
+				slot.ImageId = string.format("rbxthumb://type=Asset&id=%d&w=420&h=420", w.image)
+				slot.Custom = true
+			end
+			slot.SoundId = asset(w.sound, slot.SoundId)
+		end
+	end
+end
+
+function APPLY.menu(t, d, c)
+	local o = c.menu
+	for key in d do t[key] = not (o and o.on and o[key] == false) end
+end
+
+function APPLY.look(t, d, c)
+	local o = c.look
+	local on = o and o.on
+	t.Theme = on and o.theme or d.Theme
+	t.AirControl = on and o.air or d.AirControl
+end
+
 local function apply(name)
 	local b = bound[name]
 	if not (b and Web.Config) then return end
@@ -193,6 +242,11 @@ function Web.webhook()
 	if RunService:IsServer() then load() end
 	local url = Web.Config and Web.Config.discord and Web.Config.discord.webhook
 	return url ~= "" and url or nil
+end
+
+function Web.default(name)
+	local b = bound[name]
+	return b and copy(b.d) or nil
 end
 
 Web._apply = APPLY
@@ -324,6 +378,29 @@ local function report()
 	end)
 end
 
+-- ID group untuk JoinGroup (script itu sandbox, tidak boleh memuat modul)
+local function shareGroup()
+	local module = KaiiModule.Kaii_Module:FindFirstChild("CommunityConfig")
+	if module then ReplicatedStorage:SetAttribute("KaiiCommunityGroup", require(module).GroupId) end
+end
+shareGroup()
+
+-- daftar lagu bawaan untuk halaman "Musik" di web
+local function reportMusic()
+	local module = KaiiModule.Kaii_Module:FindFirstChild("MusicData")
+	if not module then return end
+	require(module)
+	local base = Web.default and Web.default("music")
+	if not base then return end
+	local tracks = {}
+	for _, track in base.Tracks do
+		table.insert(tracks, { id = tonumber(string.match(track.ID, "%d+")), name = track.Name, playlist = track.Artist })
+	end
+	local ok, old = pcall(Store.GetAsync, Store, "systemMusic")
+	if not ok or (type(old) == "table" and type(old.tracks) == "table" and HttpService:JSONEncode(old.tracks) == HttpService:JSONEncode(tracks)) then return end
+	pcall(Store.SetAsync, Store, "systemMusic", { version = os.time(), tracks = tracks })
+end
+
 lastText = announcement() -- pemain yang masuk menerimanya lewat greet
 Players.PlayerAdded:Connect(greet)
 for _, player in Players:GetPlayers() do task.spawn(greet, player) end
@@ -331,11 +408,13 @@ for _, player in Players:GetPlayers() do task.spawn(greet, player) end
 task.wait(5) -- AdminServerSystem mengosongkan event saat mulai
 readEvent()
 report()
+task.spawn(reportMusic)
 local minutes = 0
 while true do
 	task.wait(60)
 	minutes += 1
 	Web.Refresh()
+	shareGroup()
 	checkAnnouncement()
 	readEvent()
 	if minutes % 5 == 0 then report() end

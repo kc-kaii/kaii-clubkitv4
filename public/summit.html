@@ -16,6 +16,9 @@
 .person{display:inline-flex;align-items:center;gap:7px;background:#24242e;border-radius:99px;padding:4px 5px 4px 12px;font-size:12px;font-weight:600}
 .person small{color:var(--sub);font-weight:500}
 .person button{width:22px;height:22px;border:0;border-radius:50%;background:transparent;color:var(--red);cursor:pointer;font:inherit}
+.songs{max-height:380px;overflow:auto;margin-top:10px}.song{display:flex;align-items:center;gap:10px;padding:8px 4px;border-top:1px solid var(--line)}.song:first-child{border-top:0}
+.song div{flex:1;min-width:0}.song b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.song small{color:var(--sub)}.song.off b{text-decoration:line-through;opacity:.5}
+.slot{display:flex;gap:12px;align-items:center}.slot .pic{width:64px;height:64px;flex:none;border-radius:12px;background:#24242e center/contain no-repeat;display:grid;place-items:center;color:var(--sub);font-weight:700}.slot .in{flex:1;min-width:0}
 .addrow{display:flex;gap:8px}.addrow input{flex:1;min-width:0}
 .top{width:100%;border-collapse:collapse}.top td{padding:9px 6px;border-top:1px solid var(--line)}.top tr:first-child td{border-top:0}
 .top td:first-child{color:var(--sub);width:44px}.top td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
@@ -183,6 +186,55 @@
       </div>
     </section>
 
+    <section class="page hidden" data-section="komunitas">
+      <div class="card" data-sec="community" data-h="Komunitas|Group Roblox untuk ajakan gabung, title, dan coil komunitas.|people">
+        <label class="l">ID group Roblox</label><input inputmode="numeric" data-c="community.group" placeholder="kosong = group di dalam kit">
+        <div class="hint">Angka di alamat group: <code>roblox.com/communities/<b>12345678</b>/…</code>. Berlaku di server yang baru dibuka.</div>
+      </div>
+    </section>
+
+    <section class="page hidden" data-section="musik">
+      <div class="card" data-sec="music" data-h="Lagu tambahan|Muncul paling atas di menu musik dan diputar lebih dulu.|note">
+        <div class="grid3">
+          <div><label class="l" for="muId">ID audio</label><input id="muId" inputmode="numeric" placeholder="contoh 136743160834490"></div>
+          <div><label class="l" for="muName">Judul</label><input id="muName" maxlength="60" placeholder="Judul lagu"></div>
+          <div><label class="l" for="muArtist">Artis</label><input id="muArtist" maxlength="40" placeholder="Nama artis"></div>
+        </div>
+        <div style="margin-top:12px"><button id="muAdd" class="btn" type="button">Tambah lagu</button></div>
+        <div id="muExtra" class="songs"></div>
+        <div class="hint">Audio harus milikmu atau sudah diberi izin untuk game ini. Kalau tidak, Roblox tidak memutarnya.</div>
+      </div>
+      <div class="card" data-h="Lagu bawaan kit|Sembunyikan lagu yang tidak kamu mau. Ikut sakelar Lagu tambahan di atas.|note">
+        <div class="addrow"><input id="muFind" placeholder="Cari lagu" aria-label="Cari lagu"><button id="muLoad" class="btn" type="button">Muat daftar</button></div>
+        <div id="muSystem" class="songs"><div class="empty">Tekan Muat daftar. Game menulis daftarnya saat server dibuka.</div></div>
+        <div class="hint">Perlu kit versi terbaru. Berlaku untuk pemain yang masuk setelah pengaturan dikirim.</div>
+      </div>
+    </section>
+
+    <section class="page hidden" data-section="stiker">
+      <div class="card" data-sec="stickers" data-h="Stiker|Enam tombol stiker di game. Kosong = pakai bawaan kit.|smile">
+        <div class="grid2" id="slots"></div>
+        <div class="hint">Perlu kit versi terbaru. Berlaku untuk pemain yang masuk setelah pengaturan dikirim.</div>
+      </div>
+    </section>
+
+    <section class="page hidden" data-section="menu">
+      <div class="card" data-sec="menu" data-h="Menu Game|Pilih tombol yang terlihat oleh pemain.|grid">
+        <div class="grid3" id="menus"></div>
+        <div class="hint">Perlu kit versi terbaru. Berlaku untuk pemain yang masuk setelah pengaturan dikirim.</div>
+      </div>
+    </section>
+
+    <section class="page hidden" data-section="tampilan">
+      <div class="card" data-sec="look" data-h="Tampilan awal|Untuk pemain yang belum pernah mengubah pengaturannya sendiri.|drop">
+        <div class="grid2">
+          <div><label class="l">Tema menu</label><select data-c="look.theme" id="lkTheme"></select></div>
+          <div><label class="l">Kontrol di udara</label><select data-c="look.air"><option value="Mobile">Mobile: belokan tajam</option><option value="Linear">Linear: stabil</option><option value="Mumbul">Mumbul: membal</option></select></div>
+        </div>
+        <div class="hint">Pemain tetap bisa memilih tema dan kontrolnya sendiri di menu Settings. Perlu kit versi terbaru.</div>
+      </div>
+    </section>
+
     <section class="page hidden" data-section="discord">
       <div class="card" data-h="Laporan Discord|Pemain masuk, keluar, dan jam dikirim ke channel Discord kamu.|horn">
         <label class="l">URL webhook</label><input type="password" autocomplete="off" data-c="discord.webhook" placeholder="https://discord.com/api/webhooks/...">
@@ -219,6 +271,7 @@ const $=id=>document.getElementById(id),all=(q,r=document)=>[...r.querySelectorA
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const IC={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',file:'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/>',
   game:'<rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4"/>',flag:'<path d="M3 20l6-10 4 6 2-3 6 7z"/><path d="M9 10V3l5 2-5 2"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  note:'<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 007 0M9 9.5v.01M15 9.5v.01"/>',grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',drop:'<path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 01-13 0C5.5 10 12 3 12 3z"/>',
   horn:'<path d="M4 10v4l12 5V5L4 10z"/><path d="M18 9a4 4 0 010 6"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .6 3.2 2.3 3.5 5.2"/>',
   crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/>',run:'<path d="M4 17h9M2 12h9M5 7h7"/><path d="M15 6l6 6-6 6"/>',live:'<circle cx="12" cy="12" r="3"/><path d="M6 6a8.5 8.5 0 000 12M18 6a8.5 8.5 0 010 12"/>',
   chart:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',reload:'<path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 4v4h-4"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3A4 4 0 0011 18.7l1-1"/>',check:'<path d="M5 12l5 5L20 7"/>',send:'<path d="M5 12l14-7-5 14-2-6-7-1z"/>'};
@@ -231,9 +284,11 @@ const PAGES={
   staff:["Staff & Role","Staff & Role","Admin game kamu.","people",["staff"]],gamepass:["Gamepass","Gamepass & produk","VIP, gift VIP, dan tool.","crown",["passes"]],
   donasi:["Donasi","Donasi","Efek dan pengumuman donasi.","coin",["donation"]],coil:["Coil","Kecepatan coil","Kecepatan jalan dan coil.","run",["coil"]],
   streamer:["Streamer Pro","Streamer Pro","Aturan efek streamer.","live",["streamer"]],discord:["Discord","Laporan Discord","Webhook milikmu.","horn",["discord"]],
+  komunitas:["Komunitas","Komunitas","Group Roblox game kamu.","people",["community"]],musik:["Musik","Musik","Lagu di menu musik game.","note",["music"]],
+  stiker:["Stiker","Stiker","Gambar dan suara stiker.","smile",["stickers"]],menu:["Menu Game","Menu Game","Tombol yang terlihat pemain.","grid",["menu"]],tampilan:["Tampilan","Tampilan awal","Tema dan kontrol bawaan pemain.","drop",["look"]],
   papan:["Papan Peringkat","Papan peringkat","Top summit, speedrun, dan donasi.","chart"],server:["Restart Server","Restart server","Restart semua server game.","reload"]};
-const NAV=[["UTAMA",["beranda","update"]],["PENGATURAN",["game","checkpoint","event","pengumuman","staff","gamepass","donasi","coil","streamer","discord"]],["DATA & SERVER",["papan","server"]]];
-let me=null,savedStr="",people={},ROLES=[];
+const NAV=[["UTAMA",["beranda","update"]],["PENGATURAN",["game","checkpoint","event","pengumuman","staff","gamepass","donasi","coil","streamer","discord"]],["ISI GAME",["komunitas","musik","stiker","menu","tampilan"]],["DATA & SERVER",["papan","server"]]];
+let me=null,savedStr="",people={},ROLES=[],music={extra:[],hidden:[]},systemSongs=null;
 
 /* susun menu, judul kartu, dan sakelar bagian (sebelum sidebar.js berjalan) */
 NAV.forEach(([label,ids])=>{const side=document.querySelector(".side");side.append(el("div","navlabel",label));
@@ -249,6 +304,11 @@ all(".card[data-h]").forEach(c=>{const [t,p,ic]=c.dataset.h.split("|"),h=el("div
 [["Hammer","Palu"],["Nuke","Nuklir"],["BlackHole","Lubang hitam"]].forEach(([k,n])=>{const d=el("div","fx"),q="donation.effects."+k+".";
   d.innerHTML='<div class="rh"><b></b><label class="sw"><input type="checkbox" data-c="'+q+'enabled"><i></i></label></div><div class="two"><div><label class="l">Minimal (R$)</label><input type="number" min="1" data-c="'+q+'min"></div><div><label class="l">Maksimal (R$)</label><input type="number" min="0" data-c="'+q+'max"></div></div><label class="l">Lama efek (detik)</label><input type="number" min="5" max="600" data-c="'+q+'duration">';
   d.querySelector("b").textContent=n;d.querySelector(".sw input").setAttribute("aria-label","Efek "+n);$("fx").append(d)});
+for(let i=0;i<6;i++){const d=el("div","fx slot"),p=el("div","pic",String(i+1)),w=el("div","in");p.id="pic"+i;
+  w.innerHTML='<label class="l">ID gambar</label><input inputmode="numeric" data-c="stickers.slots.'+i+'.image" placeholder="bawaan kit"><label class="l">ID suara</label><input inputmode="numeric" data-c="stickers.slots.'+i+'.sound" placeholder="bawaan kit">';d.append(p,w);$("slots").append(d)}
+[["shop","Shop"],["avatar","Free Avatar"],["title","Title"],["donate","Donate"],["sky","Langit & waktu"],["autoCarry","Auto Carry"],["dance","Dance"],["spectate","Spectate"],["sticker","Stiker"],["updateLog","Update Log"],["freecam","Freecam"],["leaderboard","Leaderboard"],["backToBase","Kembali ke basecamp"]]
+  .forEach(([k,n])=>{const l=el("label","anorm"),x=el("input");x.type="checkbox";x.dataset.c="menu."+k;l.append(x,el("span","",n));$("menus").append(l)});
+["Liquid Glass","Graphite","Midnight","Champagne","Emerald","Bordeaux","Dinamis","Ocean","Amethyst","Sakura","Sunset","Crimson","Arctic","Aurora"].forEach((n,i)=>$("lkTheme").append(new Option(n,i+1)));
 /* label terhubung ke isian di sebelahnya */
 all("label.l:not([for])").forEach((l,i)=>{const x=l.nextElementSibling;if(x&&x.matches("input,textarea,select")){x.id=x.id||"f"+i;l.htmlFor=x.id}});
 
@@ -263,11 +323,11 @@ const empty=t=>el("div","empty",t);
 
 /* config ↔ isian: tiap isian punya data-c="bagian.nama" */
 const FIELDS=all("[data-c]");
-function read(){const c={staff:{roles:people}};
+function read(){const c={staff:{roles:people},music:{extra:music.extra,hidden:music.hidden}};
   FIELDS.forEach(f=>{const k=f.dataset.c.split("."),last=k.pop();let o=c;k.forEach(x=>o=o[x]=o[x]||{});o[last]=f.type==="checkbox"?f.checked:f.value.trim()});return c}
 const snap=()=>JSON.stringify(read());
 function fill(c){FIELDS.forEach(f=>{const v=f.dataset.c.split(".").reduce((o,x)=>o&&o[x],c);if(f.type==="checkbox")f.checked=v===true;else f.value=v===0&&f.inputMode==="numeric"?"":v??""});
-  people=JSON.parse(JSON.stringify(c.staff.roles));paintRoles();savedStr=snap();refresh()}
+  people=JSON.parse(JSON.stringify(c.staff.roles));music=JSON.parse(JSON.stringify({extra:c.music.extra,hidden:c.music.hidden}));paintRoles();paintMusic();paintSlots();savedStr=snap();refresh()}
 function refresh(){if(!me)return;const cur=read(),base=JSON.parse(savedStr||"{}");
   $("savebar").classList.toggle("show",JSON.stringify(cur)!==savedStr);
   all("[data-dot]").forEach(d=>d.classList.toggle("hidden",PAGES[d.dataset.dot][4].every(k=>JSON.stringify(cur[k])===JSON.stringify(base[k]))));
@@ -286,6 +346,24 @@ function paintRoles(){$("roles").innerHTML="";ROLES.forEach(role=>{const list=pe
       r.users.forEach(u=>{ROLES.forEach(x=>people[x]=(people[x]||[]).filter(y=>y.id!==u.id));people[role].push(u)});
       if(r.missing.length)toast("Tidak ditemukan: "+r.missing.join(", "),1);paintRoles();refresh()}catch(e){toast(e.message,1)}b.disabled=false};
   i.onkeydown=e=>{if(e.key==="Enter")b.click()};a.append(i,b);d.append(h,p,a);$("roles").append(d)})}
+
+/* musik */
+function songRow(x,right,off){const r=el("div","song"+(off?" off":"")),w=el("div");w.append(el("b","",x.name),el("small","",[x.artist||x.playlist,x.id].filter(Boolean).join(" • ")));r.append(w,right);return r}
+function paintMusic(){const a=$("muExtra");a.innerHTML="";if(!music.extra.length)a.append(empty("Belum ada lagu tambahan."));
+  music.extra.forEach(x=>{const b=el("button","btn","Hapus");b.type="button";b.onclick=()=>{music.extra=music.extra.filter(y=>y!==x);paintMusic();refresh()};a.append(songRow(x,b))});
+  if(!systemSongs)return;const s=$("muSystem"),q=$("muFind").value.trim().toLowerCase(),list=systemSongs.filter(x=>x.name.toLowerCase().includes(q));s.innerHTML="";if(!list.length)s.append(empty("Lagu tidak ditemukan."));
+  list.forEach(x=>{const off=music.hidden.includes(x.id),b=el("button","btn",off?"Tampilkan":"Sembunyikan");b.type="button";b.onclick=()=>{const y=s.scrollTop;music.hidden=off?music.hidden.filter(i=>i!==x.id):[...music.hidden,x.id];paintMusic();s.scrollTop=y;refresh()};s.append(songRow(x,b,off))})}
+$("muFind").oninput=()=>paintMusic();
+act("muLoad",async()=>{systemSongs=(await call("/api/anak/music/system")).tracks;paintMusic()});
+act("muAdd",async()=>{const id=Number($("muId").value.replace(/\D/g,""));if(!Number.isSafeInteger(id)||id<1)throw new Error("Isi ID audio dengan angka.");
+  if(music.extra.some(x=>x.id===id))throw new Error("Lagu dengan ID itu sudah ada.");if(music.extra.length>=200)throw new Error("Maksimal 200 lagu tambahan.");
+  music.extra.push({id,name:$("muName").value.trim()||"Lagu "+id,artist:$("muArtist").value.trim()});["muId","muName","muArtist"].forEach(i=>$(i).value="");paintMusic();refresh()});
+
+/* stiker: pratinjau gambar */
+async function paintSlots(){const ids=[...Array(6)].map((_,i)=>Number(document.querySelector('[data-c="stickers.slots.'+i+'.image"]').value)||0);let t={};
+  if(ids.some(Boolean))try{t=await call("/api/anak/stickers/thumbs","POST",{ids:ids.filter(Boolean)})}catch{}
+  ids.forEach((id,i)=>{const p=$("pic"+i),u=t[id];p.style.backgroundImage=u?'url("'+u+'")':"";p.textContent=u?"":String(i+1)})}
+document.addEventListener("change",e=>{if(e.target.dataset.c?.startsWith("stickers.slots")&&e.target.dataset.c.endsWith("image"))paintSlots()});
 
 /* navigasi */
 function go(page){if(!Object.hasOwn(PAGES,page))page="beranda";
